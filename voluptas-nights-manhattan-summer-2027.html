@@ -244,6 +244,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   .hero > img,.hero-copy > *{animation:none;}
   .reveal{opacity:1;transform:none;transition:none;}
 }
+
+.vn-title{font-family:var(--display);font-style:italic;font-weight:400;font-size:40px;line-height:1.1;margin-bottom:10px}
+.vn-intro{margin-bottom:22px;font-size:18px;color:var(--umber)}
+.vn-field-label{display:block;font-family:var(--label);font-size:10.5px;letter-spacing:.28em;color:var(--umber);margin-bottom:8px}
+.vn-input{display:block;width:100%;min-height:56px;padding:0 16px;background:var(--ivory);border:1px solid var(--stone);color:var(--ink);font-family:inherit;font-size:19px}
+.vn-input:focus{outline:none;border-color:var(--gold)}
+.vn-msg{min-height:1.4em;margin-top:12px;font-size:16px;color:#9a5b2a}
+#vn-email-form .vn-go{margin-top:14px;border:0;cursor:pointer}
+.vn-go.busy{opacity:.6;pointer-events:none}
+.vn-strong{font-weight:500;color:var(--gold)}
+.vn-rate{display:flex;flex-direction:column;gap:6px;margin-bottom:30px;padding:22px 24px;border:1px solid var(--stone);text-align:center;background:var(--ivory)}
+.vn-rate-inner{border-color:var(--brass);background:#F4EAD2}
+.vn-rate-label{font-family:var(--deco);font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.vn-rate-price{font-family:var(--display);font-size:46px;line-height:1.1;color:var(--ink)}
+.vn-rate-price s{font-size:26px;color:var(--umber);margin-right:8px}
+.vn-rate-note{font-size:16px;color:var(--umber)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -447,51 +464,110 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="vn-wallpaper" aria-hidden="true"></div>
 
 <div class="vn-modal" id="vn-modal" role="dialog" aria-modal="true" aria-labelledby="vn-modal-title">
-  <div class="vn-card">
-    <button type="button" class="vn-close" aria-label="Close" data-vn-close>&times;</button>
-    <span class="vn-kicker">VOLUPTAS NIGHTS · MANHATTAN</span>
-    <h2 id="vn-modal-title">Before you step in</h2>
-    <p class="intro">A few understandings we share with every couple in the room.</p>
-    <form id="vn-form">
-      <label class="vn-check"><input type="checkbox" required> <span>We are a married couple, both members of the Society, and both 21 or older.</span></label>
-      <label class="vn-check"><input type="checkbox" required> <span>We understand this is an adult evening with erotic elements, and each of us chooses our own level of participation.</span></label>
-      <label class="vn-check"><input type="checkbox" required> <span>Discretion is absolute. Who we see and what we see stays with us. No photos, no names, no stories.</span></label>
-      <label class="vn-check"><input type="checkbox" required> <span>After payment, we will both sign the participant agreement. Our place is held once it is signed.</span></label>
-      <label class="vn-check"><input type="checkbox" required> <span>On the payment receipt, we will look for the link at the top that reads <strong style="font-weight:500;color:var(--gold)">Continue to sign the agreement</strong> and click it.</span></label>
-      <a class="vn-go" id="vn-go" href="#" aria-disabled="true">Continue to payment · $1,200</a>
-    </form>
-    <p class="vn-foot">Questions first? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>.</p>
-  </div>
+<div class="vn-card">
+<button type="button" class="vn-close" aria-label="Close" data-vn-close>&times;</button>
+<span class="vn-kicker">VOLUPTAS NIGHTS · MANHATTAN</span>
+<div id="vn-step-email">
+<h2 id="vn-modal-title" class="vn-title">Your Society email</h2>
+<p class="vn-intro">Enter the email you use for the Society. We will confirm your place and your rate.</p>
+<form id="vn-email-form" novalidate>
+<label for="vn-email" class="vn-field-label">SOCIETY EMAIL</label>
+<input type="email" id="vn-email" class="vn-input" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+<p class="vn-msg" id="vn-msg" role="status" aria-live="polite"></p>
+<button type="submit" class="vn-go" id="vn-email-go">CONTINUE</button>
+</form>
 </div>
-
+<div id="vn-step-terms" hidden>
+<div id="vn-rate"></div>
+<h2 class="vn-title">Before you step in</h2>
+<p class="vn-intro">A few understandings we share with every couple in the room.</p>
+<form id="vn-form">
+<label class="vn-check"><input type="checkbox" required> <span>We are a married couple, both members of the Society, and both 21 or older.</span></label>
+<label class="vn-check"><input type="checkbox" required> <span>We understand this is an adult evening with erotic elements, and each of us chooses our own level of participation.</span></label>
+<label class="vn-check"><input type="checkbox" required> <span>Discretion is absolute. Who we see and what we see stays with us. No photos, no names, no stories.</span></label>
+<label class="vn-check"><input type="checkbox" required> <span>After payment, we will both sign the participant agreement. Our place is held once it is signed.</span></label>
+<label class="vn-check"><input type="checkbox" required> <span>On the payment receipt, we will look for the link at the top that reads <strong class="vn-strong">Continue to sign the agreement</strong> and click it.</span></label>
+<a class="vn-go" id="vn-go" href="#" aria-disabled="true">CONTINUE TO PAYMENT</a>
+</form>
+</div>
+<p class="vn-foot">Questions first? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>.</p>
+</div>
+</div>
 <script>
-/* PAYMENT LINK
-   Leave empty until the June Authorize.net link exists: "Request your invitation" opens a DM to Jenn.
-   Paste the link between the quotes and the button opens the "Before you step in" checklist,
-   then continues to payment, exactly as in 2026. */
-var VN_PAYMENT_LINK = "";
-
+/* VOLUPTAS NIGHTS BOOKING
+   Request your invitation -> Society email -> counter.clubvoluptas.com/api/nights-check
+     not in the Society -> asked to use the email they sign in with
+     member             -> their rate ($1,080 for The Inner Ring (2026 tiers) paywall, otherwise $1,200)
+                           -> the checklist -> the matching Authorize.net link from the server
+   The payment links live on the server, never in this page. */
+var VN_EVENT = "manhattan-2027-06-12";
+var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
 (function(){
-  var req=document.getElementById('vn-request');
-  var m=document.getElementById('vn-modal'),go=document.getElementById('vn-go');
-  var boxes=m.querySelectorAll('input[type=checkbox]'),last=null;
-  if(VN_PAYMENT_LINK){
-    go.href=VN_PAYMENT_LINK;
-    req.href=VN_PAYMENT_LINK;req.removeAttribute('target');
-    req.addEventListener('click',function(e){e.preventDefault();last=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';boxes[0].focus();});
+  var m=document.getElementById('vn-modal'), req=document.getElementById('vn-request');
+  var stepEmail=document.getElementById('vn-step-email'), stepTerms=document.getElementById('vn-step-terms');
+  var emailForm=document.getElementById('vn-email-form'), emailIn=document.getElementById('vn-email');
+  var emailGo=document.getElementById('vn-email-go'), msg=document.getElementById('vn-msg');
+  var rateBox=document.getElementById('vn-rate'), go=document.getElementById('vn-go');
+  var boxes=m.querySelectorAll('#vn-form input[type=checkbox]'), last=null, verified=null;
+
+  function fmt(n){return '$'+Number(n).toLocaleString('en-US');}
+  function show(step){
+    stepEmail.hidden = step!=='email'; stepTerms.hidden = step!=='terms';
+    m.querySelector('.vn-card').scrollTop=0;
+    setTimeout(function(){ (step==='email'?emailIn:boxes[0]).focus(); },50);
   }
-  function sync(){var ok=Array.prototype.every.call(boxes,function(b){return b.checked});go.setAttribute('aria-disabled',ok?'false':'true');}
+  function sync(){
+    var ok=verified && Array.prototype.every.call(boxes,function(b){return b.checked});
+    go.setAttribute('aria-disabled',ok?'false':'true');
+  }
+  function open(e){
+    if(e)e.preventDefault();
+    last=document.activeElement; m.classList.add('open'); document.body.style.overflow='hidden';
+    show(verified?'terms':'email');
+  }
   function close(){m.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
+
+  function confirmRate(d){
+    verified=d;
+    go.href=d.link;
+    go.textContent='CONTINUE TO PAYMENT · '+fmt(d.price);
+    if(d.rate==='inner'){
+      rateBox.className='vn-rate vn-rate-inner';
+      rateBox.innerHTML='<span class="vn-rate-label">YOUR INNER RING RATE</span>'+
+        '<span class="vn-rate-price"><s>$1,200</s> '+fmt(d.price)+'</span>'+
+        '<span class="vn-rate-note">Per couple. Your Inner Ring membership takes ten percent off.</span>';
+    } else {
+      rateBox.className='vn-rate';
+      rateBox.innerHTML='<span class="vn-rate-label">YOUR PLACE IS CONFIRMED</span>'+
+        '<span class="vn-rate-price">'+fmt(d.price)+'</span>'+
+        '<span class="vn-rate-note">Per couple.</span>';
+    }
+    boxes.forEach(function(b){b.checked=false}); sync(); show('terms');
+  }
+
+  emailForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailIn.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent='Enter the email you use for the Society.'; return; }
+    msg.textContent=''; emailGo.classList.add('busy'); emailGo.textContent='CHECKING';
+    fetch(VN_CHECK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,event:VN_EVENT})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(res){
+        if(!res.ok||!res.d||!res.d.ok) throw new Error('check failed');
+        if(!res.d.found){ msg.textContent='We do not see that email in the Society. Use the one you sign in with.'; return; }
+        if(!res.d.link) throw new Error('no link');
+        confirmRate(res.d);
+      })
+      .catch(function(){ msg.textContent='We could not confirm that just now. Try again in a moment, or DM Jenn in the Society.'; })
+      .then(function(){ emailGo.classList.remove('busy'); emailGo.textContent='CONTINUE'; });
+  });
+
+  req.removeAttribute('target'); req.setAttribute('href','#'); req.addEventListener('click',open);
   boxes.forEach(function(b){b.addEventListener('change',sync)});
   m.querySelector('[data-vn-close]').addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
   go.addEventListener('click',function(e){if(go.getAttribute('aria-disabled')==='true')e.preventDefault()});
-
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
