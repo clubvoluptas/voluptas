@@ -78,7 +78,8 @@ h1,h2,h3,.big{font-weight:400;color:var(--ink);text-wrap:balance;}
 .hero-copy > :nth-child(3){animation-delay:.65s;}
 .hero-copy > :nth-child(4){animation-delay:.8s;}
 .hero-copy > :nth-child(5){animation-delay:.95s;}
-.hero .label{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);}
+.hero .label{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);font-size:clamp(14px,1.35vw,19px);letter-spacing:.3em;gap:22px;}
+.hero .label::after{flex-basis:80px;}
 .hero .label::after{background:rgba(255,255,255,.5);}
 .hero h1{font-family:var(--deco);font-weight:500;font-size:clamp(50px,8.4vw,128px);line-height:.92;letter-spacing:.02em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25);}
 .hero-when{text-shadow:0 1px 14px rgba(0,0,0,.35);text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(26px,2.8vw,38px);line-height:1.2;color:#fff;}
