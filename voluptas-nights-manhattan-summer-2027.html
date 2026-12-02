@@ -31,7 +31,7 @@
   --gutter:clamp(20px,5vw,72px);
   --max:1320px;
   /* HERO PHOTO: swap the file and adjust the focal point here */
-  --hero-pos:50% 22%;
+  --hero-pos:30% 55%;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
@@ -59,7 +59,7 @@ h1,h2,h3,.big{font-weight:400;color:var(--ink);text-wrap:balance;}
 /* ── HERO: full bleed ── */
 .hero{position:relative;min-height:min(94vh,1000px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#3a3029;color:#fff;}
 .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos);animation:photo-in 2.4s cubic-bezier(.2,.7,.2,1) both;}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.38) 0%,rgba(20,15,12,0) 24%,rgba(20,15,12,0) 46%,rgba(20,15,12,.5) 76%,rgba(20,15,12,.72) 100%);}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,12,.55) 0%,rgba(20,15,12,.28) 42%,rgba(20,15,12,0) 68%),linear-gradient(180deg,rgba(20,15,12,.22) 0%,rgba(20,15,12,0) 18%,rgba(20,15,12,0) 55%,rgba(20,15,12,.45) 100%);}
 .hero > *:not(img){position:relative;z-index:1;}
 .hero > .wrap{width:100%;}
 @keyframes photo-in{from{opacity:0;transform:scale(1.05);}to{opacity:1;transform:none;}}
@@ -78,11 +78,11 @@ h1,h2,h3,.big{font-weight:400;color:var(--ink);text-wrap:balance;}
 .hero-copy > :nth-child(3){animation-delay:.65s;}
 .hero-copy > :nth-child(4){animation-delay:.8s;}
 .hero-copy > :nth-child(5){animation-delay:.95s;}
-.hero .label{color:#E8CF95;}
+.hero .label{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);}
 .hero .label::after{background:rgba(255,255,255,.5);}
 .hero h1{font-family:var(--deco);font-weight:500;font-size:clamp(50px,8.4vw,128px);line-height:.92;letter-spacing:.02em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25);}
-.hero-when{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(26px,2.8vw,38px);line-height:1.2;color:#fff;}
-.hero-lede{font-size:clamp(19px,1.6vw,22px);color:rgba(255,255,255,.92);max-width:34em;}
+.hero-when{text-shadow:0 1px 14px rgba(0,0,0,.35);text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(26px,2.8vw,38px);line-height:1.2;color:#fff;}
+.hero-lede{text-shadow:0 1px 12px rgba(0,0,0,.35);font-size:clamp(19px,1.6vw,22px);color:rgba(255,255,255,.92);max-width:34em;}
 .hero-actions{margin-top:6px;}
 
 /* ── MARQUEE ── */
@@ -229,6 +229,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 @media (max-width:560px){
   body{font-size:19.5px;}
   .hero{min-height:92vh;}
+  .hero > img{object-position:18% 55%;}
+  .hero-when .sep{display:none;}
+  .hero-when span{display:block;}
+  .hero .label::after{display:none;}
+  .hero .label{display:block;text-wrap:balance;}
   .hero::after{background:linear-gradient(180deg,rgba(20,15,12,.4) 0%,rgba(20,15,12,.1) 22%,rgba(20,15,12,.55) 52%,rgba(20,15,12,.8) 100%);}
   .topbar-note{display:none;}
   .tiles-2 .tile{min-height:540px;}
@@ -266,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <body>
 
 <header class="hero">
-  <img src="images/nights-manhattan/summer-hero.jpg" alt="Manhattan on a summer evening">
+  <img src="images/nights-manhattan/summer-hero.jpg" alt="The Manhattan skyline at golden hour, the Empire State Building against a gold sky above the Hudson">
   <div class="wrap topbar">
     <span class="mark" aria-label="Voluptas Nights">
       <span class="mark-v">VOLUPTAS</span>
@@ -278,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <div class="hero-copy">
       <div class="label">Voluptas Nights · Summer in the City</div>
       <h1>MANHATTAN</h1>
-      <p class="hero-when">Saturday, June 12 · Nine until two</p>
+      <p class="hero-when"><span>Saturday, June 12</span><span class="sep"> · </span><span>Nine until two</span></p>
       <p class="hero-lede">The longest days of the year, and one of the best nights. A private Art Deco address in the Flatiron District, ours for the night. Champagne, a DJ, a dance floor, an erotic undercurrent, and private rooms for the two of you.</p>
       <div class="hero-actions"><a class="btn btn-light" href="#book">Request your invitation</a></div>
     </div>
