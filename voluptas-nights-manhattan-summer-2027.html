@@ -219,8 +219,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .vn-go[aria-disabled="true"]{opacity:.3;pointer-events:none;}
 .vn-foot{margin-top:18px;font-size:15px;color:var(--umber);text-align:center;}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
-.reveal.in{opacity:1;transform:none;}
+html.vn-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+html.vn-reveal .reveal.in{opacity:1;transform:none;}
 
 @media (max-width:900px){
   .watched img{width:100%;opacity:.28;}
@@ -574,6 +574,17 @@ var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
   m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
   go.addEventListener('click',function(e){if(go.getAttribute('aria-disabled')==='true')e.preventDefault()});
+})();
+</script>
+<script>
+/* Scroll reveal. Kept separate from the booking script so one can never break the other.
+   Sections only start hidden once this script runs, so the page shows even without it. */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||!els.length) return;
+  document.documentElement.classList.add('vn-reveal');
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
