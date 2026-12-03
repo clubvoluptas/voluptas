@@ -85,12 +85,8 @@ img{display:block}
 .vn-tri p{margin:0;color:var(--muted)}
 .vn-tri .copy{display:flex;flex-direction:column;gap:22px}
 .vn-tri .copy em{font-family:var(--italic);font-size:1.18em;color:var(--ivory)}
-.vn-tri-art{position:relative;height:620px}
-.vn-tri-art figure{position:absolute;margin:0;border:1px solid var(--line);overflow:hidden;background:var(--lacquer)}
-.vn-tri-art figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.04)}
-.vn-tri-art .a{left:0;top:0;width:78%;height:58%}
-.vn-tri-art .b{right:0;bottom:0;width:62%;height:50%}
-.vn-tri-art .tri{position:absolute;left:8%;bottom:6%;width:120px;height:104px;opacity:.9}
+.vn-tri-art{display:flex;justify-content:center;align-items:center}
+.vn-tri-art .tri-big{width:100%;max-width:540px;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
 .vn-tri-streets{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
 .vn-tri-streets span{font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.28em;color:var(--dim)}
 
@@ -212,7 +208,6 @@ img{display:block}
 
 @media (max-width:1000px){
   .vn-tri-grid{grid-template-columns:minmax(0,1fr);gap:56px}
-  .vn-tri-art{height:520px}
   .vn-hotels .top{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
@@ -221,8 +216,6 @@ img{display:block}
   .vn-hero>img{object-position:62% 30%}
   .vn-hero-copy{padding-bottom:64px}
   .vn-hero p.lede{font-size:19px}
-  .vn-tri-art{height:420px}
-  .vn-tri-art .tri{width:84px;height:73px}
   .vn-grid-2 .vn-tile{min-height:540px}
   .vn-grid-2 .vn-tile .t,.vn-tile .t{padding:30px 26px 32px}
   .vn-grid-2 .vn-tile h3{font-size:42px}
@@ -317,9 +310,16 @@ img{display:block}
 <div class="vn-tri-streets"><span>SANTA MONICA</span><span>·</span><span>WILSHIRE</span><span>·</span><span>CAÑON</span></div>
 </div>
 <div class="vn-tri-art reveal" aria-hidden="true">
-<figure class="a"><img src="images/nights-beverly-hills/detail-1.jpg" alt="" loading="lazy"></figure>
-<figure class="b"><img src="images/nights-beverly-hills/detail-2.jpg" alt="" loading="lazy"></figure>
-<svg class="tri" viewBox="0 0 120 104" fill="none"><path d="M60 4 L116 100 L4 100 Z" stroke="#c9a86a" stroke-width="1.2"/><path d="M60 30 L94 88 L26 88 Z" stroke="#c9a86a" stroke-width=".8" opacity=".55"/></svg>
+<svg class="tri-big" viewBox="0 0 520 452" fill="none">
+<defs><clipPath id="vn-tri-clip"><polygon points="260,10 510,442 10,442"/></clipPath>
+<linearGradient id="vn-tri-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110807" stop-opacity="0"/><stop offset="1" stop-color="#110807" stop-opacity=".55"/></linearGradient></defs>
+<g clip-path="url(#vn-tri-clip)">
+<image href="images/nights-beverly-hills/texture.jpg" x="-70" y="0" width="660" height="452" preserveAspectRatio="xMidYMin slice"/>
+<rect x="0" y="0" width="520" height="452" fill="url(#vn-tri-shade)"/>
+</g>
+<polygon points="260,10 510,442 10,442" stroke="#c9a86a" stroke-width="1.4"/>
+<polygon points="260,132 404,382 116,382" stroke="#e6cf9a" stroke-width=".9" opacity=".6"/>
+</svg>
 </div>
 </div>
 </section>
