@@ -585,6 +585,11 @@ var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
   document.documentElement.classList.add('vn-reveal');
   var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(el){io.observe(el)});
+  // Second trigger: reveal by position on scroll and load, in case the observer never fires.
+  function sweep(){var h=window.innerHeight*0.95;els.forEach(function(el){if(!el.classList.contains('in')&&el.getBoundingClientRect().top<h)el.classList.add('in');});}
+  window.addEventListener('scroll',sweep,{passive:true});
+  window.addEventListener('load',sweep);
+  setTimeout(sweep,1200);
 })();
 </script>
 </body>
