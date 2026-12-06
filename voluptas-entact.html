@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Entact · To Touch Within · Voluptas</title>
+<link rel="icon" href="images/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{color:inherit;}
+:root{
+  --bone:#F7F4EF;--linen:#EFEBE4;--mist:#E7EAE3;--lav-tint:#ECEAF1;--blush-tint:#F4EAE4;
+  --sage:#9FAE98;--sage-deep:#56644F;--lavender:#B9B4C9;--lav-deep:#6E6886;--blush:#E2C6B8;
+  --ink:#2C3135;--ink-soft:#4A5055;--pewter:#7A8085;--rule:rgba(44,49,53,.13);--rule-strong:rgba(44,49,53,.24);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Lato',Helvetica,Arial,sans-serif;--display:'Playfair Display',Georgia,serif;
+}
+body{background:var(--bone);color:var(--ink);font-family:var(--serif);font-weight:300;overflow-x:hidden;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 48px;}
+.wrap-mid{max-width:860px;margin:0 auto;padding:0 40px;}
+.wrap-text{max-width:660px;margin:0 auto;padding:0 32px;}
+.label{display:block;font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:26px;}
+.label.lav{color:var(--lav-deep);}
+.label.center{text-align:center;}
+h2.display{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.015em;color:var(--ink);}
+h2.display.center{text-align:center;}
+.lede{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(20px,2.4vw,25px);line-height:1.6;color:var(--ink-soft);}
+.body{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:20px;}
+.body:last-child{margin-bottom:0;}
+.thin-rule{width:40px;height:1px;background:var(--rule-strong);margin:40px 0;}
+.thin-rule.center{margin:40px auto;}
+.fade{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease;}
+.fade.in{opacity:1;transform:none;}
+.fade.d1{transition-delay:.12s;}.fade.d2{transition-delay:.24s;}.fade.d3{transition-delay:.36s;}
+
+/* RIPPLE MOTIF */
+.ripple{position:relative;width:120px;height:120px;margin:0 auto;}
+.ripple span{position:absolute;inset:0;border:1px solid var(--sage-deep);border-radius:50%;opacity:0;animation:ripple 6s ease-out infinite;}
+.ripple span:nth-child(2){animation-delay:1.5s;}.ripple span:nth-child(3){animation-delay:3s;}.ripple span:nth-child(4){animation-delay:4.5s;}
+.ripple::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--sage-deep);}
+@keyframes ripple{0%{transform:scale(.1);opacity:.55;}100%{transform:scale(1);opacity:0;}}
+@media (prefers-reduced-motion:reduce){.ripple span{animation:none;opacity:.25;}.ripple span:nth-child(2){transform:scale(.7);}.ripple span:nth-child(3){transform:scale(.45);}.ripple span:nth-child(4){transform:scale(.2);}.fade{opacity:1;transform:none;transition:none;}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:96px 32px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 22% 78%,rgba(185,180,201,.55),transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 70%,rgba(226,198,184,.55),transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 20%,rgba(159,174,152,.45),transparent 70%),
+    var(--linen);}
+.hero-bg{position:absolute;inset:0;background-image:url('images/hc27-aerial.jpg');background-size:cover;background-position:center 45%;transform:scale(1.04);will-change:transform;}
+.hero-veil{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 52%,rgba(20,24,22,.42),transparent 75%),linear-gradient(to bottom,rgba(24,28,26,.50) 0%,rgba(24,28,26,.20) 40%,rgba(24,28,26,.30) 66%,rgba(24,28,26,.72) 100%);}
+.hero-inner{position:relative;z-index:2;max-width:760px;}
+.hero-mark{font-family:var(--sans);font-size:10px;letter-spacing:.6em;text-transform:uppercase;color:rgba(247,244,239,.82);display:block;margin-bottom:64px;opacity:0;animation:rise 1.2s ease forwards .2s;}
+.hero h1{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(76px,14vw,176px);line-height:.92;letter-spacing:-.01em;color:#F7F4EF;text-shadow:0 2px 30px rgba(0,0,0,.25);opacity:0;animation:rise 1.4s ease forwards .45s;}
+.hero-phon{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:34px;font-family:var(--sans);font-size:12px;letter-spacing:.26em;color:rgba(247,244,239,.85);opacity:0;animation:rise 1.2s ease forwards .9s;}
+.hero-phon i{font-style:normal;color:rgba(247,244,239,.5);}
+.hero-meaning{margin-top:30px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.8vw,32px);color:#F7F4EF;opacity:0;animation:rise 1.2s ease forwards 1.15s;}
+.hero-meta{margin-top:64px;font-family:var(--sans);font-size:11px;text-shadow:0 1px 12px rgba(0,0,0,.5);letter-spacing:.38em;text-transform:uppercase;color:rgba(247,244,239,.85);line-height:2.3;opacity:0;animation:rise 1.2s ease forwards 1.4s;}
+.hero-scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(to bottom,transparent,#F7F4EF);z-index:2;opacity:.6;}
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* DEFINITION */
+.definition{padding:128px 0 112px;background:var(--bone);}
+.def-card{border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);padding:56px 0;}
+.def-word{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(40px,6vw,68px);letter-spacing:-.01em;color:var(--ink);}
+.def-sub{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 34px;font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pewter);}
+.def-text{font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.3vw,26px);line-height:1.6;color:var(--ink);max-width:640px;}
+.def-roots{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:48px;border:1px solid var(--rule);}
+.def-root{background:var(--bone);padding:30px 26px;}
+.def-root b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--ink);margin-bottom:8px;}
+.def-root span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--pewter);margin-bottom:6px;}
+.def-root p{font-family:var(--serif);font-size:19px;color:var(--ink-soft);}
+
+/* THREE USES */
+.uses{background:var(--linen);padding:120px 0;}
+.uses-head{text-align:center;margin-bottom:72px;}
+.uses-head .lede{margin-top:24px;}
+.uses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.use{padding:44px 36px;border:1px solid var(--rule);background:transparent;}
+.use .num{font-family:var(--sans);font-size:10px;letter-spacing:.4em;color:var(--pewter);display:block;margin-bottom:26px;}
+.use h3{font-family:var(--serif);font-weight:300;font-size:28px;color:var(--pewter);margin-bottom:16px;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(122,128,133,.55);}
+.use p{font-family:var(--serif);font-size:19px;line-height:1.75;color:var(--pewter);}
+.use.chosen{background:var(--bone);border-color:var(--sage);box-shadow:0 30px 60px -40px rgba(86,100,79,.45);}
+.use.chosen .num{color:var(--sage-deep);}
+.use.chosen h3{color:var(--ink);text-decoration:none;}
+.use.chosen p{color:var(--ink-soft);}
+.uses-close{max-width:700px;margin:80px auto 0;text-align:center;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.5;color:var(--ink);}
+
+/* RESEARCH */
+.research{background:var(--bone);padding:128px 0 112px;}
+.research-intro{max-width:680px;}
+.research-intro .lede{margin-top:28px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);margin:84px 0 24px;}
+.stat{padding:44px 26px 40px;border-right:1px solid var(--rule);}
+.stat:last-child{border-right:none;}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(48px,6vw,76px);line-height:1;color:var(--sage-deep);letter-spacing:-.02em;}
+.stat b small{font-size:.42em;color:var(--pewter);letter-spacing:0;margin-left:4px;}
+.stat p{margin-top:18px;font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--ink-soft);}
+.stats-cap{font-family:var(--sans);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--pewter);margin-bottom:96px;}
+.timeline{position:relative;max-width:820px;}
+.timeline::before{content:'';position:absolute;left:118px;top:8px;bottom:8px;width:1px;background:var(--rule-strong);}
+.tl{display:grid;grid-template-columns:118px 1fr;gap:0 48px;padding:0 0 52px;position:relative;}
+.tl:last-child{padding-bottom:0;}
+.tl::before{content:'';position:absolute;left:114px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bone);border:1px solid var(--sage-deep);}
+.tl-year{font-family:var(--sans);font-size:12px;letter-spacing:.24em;color:var(--sage-deep);padding-top:4px;}
+.tl h4{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-bottom:10px;}
+.tl p{font-family:var(--serif);font-size:19px;line-height:1.8;color:var(--ink-soft);}
+.mechanism{margin-top:120px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.chem{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.chem div{background:var(--bone);padding:28px 24px;}
+.chem b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--ink);margin-bottom:6px;}
+.chem span{font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--pewter);}
+.refs{margin-top:110px;border-top:1px solid var(--rule);padding-top:40px;}
+.refs ol{list-style:none;counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;}
+.refs li{counter-increment:r;font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--pewter);padding-left:30px;position:relative;}
+.refs li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:10px;letter-spacing:.1em;color:var(--sage-deep);}
+.refs a{text-decoration:none;border-bottom:1px solid var(--rule-strong);transition:border-color .3s,color .3s;}
+.refs a:hover{color:var(--ink);border-color:var(--ink);}
+
+/* QUESTION */
+.question{background:var(--mist);padding:132px 32px;text-align:center;}
+.question p{max-width:820px;margin:44px auto 0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1.35;letter-spacing:-.01em;color:var(--ink);}
+
+/* DAYS */
+.days{background:var(--bone);padding:128px 0 120px;}
+.days-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:72px;flex-wrap:wrap;}
+.days-head .lede{max-width:380px;}
+.days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.day{background:var(--bone);padding:44px 30px 48px;transition:background .4s ease;}
+.day:hover{background:var(--linen);}
+.day.journey{background:var(--lav-tint);}
+.day-date{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--pewter);display:block;margin-bottom:34px;}
+.day-num{font-family:var(--display);font-style:italic;font-weight:400;font-size:64px;line-height:1;color:var(--sage);display:block;margin-bottom:22px;}
+.day.journey .day-num{color:var(--lav-deep);}
+.day h3{font-family:var(--serif);font-weight:400;font-size:25px;color:var(--ink);margin-bottom:18px;}
+.day p{font-family:var(--serif);font-size:18.5px;line-height:1.8;color:var(--ink-soft);margin-bottom:14px;}
+.day p:last-child{margin-bottom:0;}
+
+/* JOURNEY */
+.journey-sec{background:var(--lav-tint);padding:132px 0;}
+.journey-grid{display:grid;grid-template-columns:5fr 6fr;gap:84px;align-items:center;}
+.journey-photo{aspect-ratio:4/5;background:linear-gradient(160deg,#DAD6E4,#C9C4D8 60%,#BDB7CE);position:relative;overflow:hidden;}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(44,49,53,.34);line-height:2;}
+.journey-copy .body{color:var(--ink-soft);}
+
+/* CARE */
+.care{background:var(--bone);padding:128px 0;}
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:64px;}
+.care-points{list-style:none;border-top:1px solid var(--rule-strong);}
+.care-points li{padding:24px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:28px 1fr;gap:14px;font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--ink-soft);}
+.care-points li::before{content:'';width:9px;height:9px;border:1px solid var(--sage-deep);border-radius:50%;margin-top:9px;}
+
+/* NOURISH */
+.nourish{background:var(--blush-tint);padding:128px 0;}
+.nourish-head{text-align:center;max-width:640px;margin:0 auto 72px;}
+.nourish-head .lede{margin-top:24px;}
+.nourish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.meal{background:var(--bone);padding:0 0 40px;border:1px solid rgba(226,198,184,.7);}
+.meal-photo{height:220px;position:relative;background:linear-gradient(150deg,#EEDDD3,#E2C6B8);}
+.meal-body{padding:34px 32px 0;}
+.meal-day{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--pewter);display:block;margin-bottom:14px;}
+.meal h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);margin-bottom:14px;}
+.meal p{font-family:var(--serif);font-size:18.5px;line-height:1.8;color:var(--ink-soft);}
+.meal .pour{display:block;margin-top:18px;font-family:var(--sans);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage-deep);}
+.nourish-note{text-align:center;margin-top:56px;font-family:var(--serif);font-size:20px;color:var(--ink-soft);}
+
+/* ESTATE */
+.estate{background:var(--bone);}
+.estate-bleed{height:68vh;min-height:420px;max-height:720px;position:relative;background:linear-gradient(170deg,#DCE2D6,#C8D1C0 55%,#B5C0AC);}
+.estate-copy{padding:112px 0 96px;}
+.estate-cols{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:8px;}
+.amenities{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);}
+.amenity{padding:32px 18px;text-align:center;border-right:1px solid var(--rule);}
+.amenity:last-child{border-right:none;}
+.amenity b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink);margin-bottom:6px;}
+.amenity span{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--pewter);}
+
+/* SUITES */
+.suites{background:var(--linen);padding:128px 0 112px;}
+.suites-head{margin-bottom:64px;}
+.suites-head .lede{margin-top:24px;max-width:560px;}
+.suites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.suite{background:var(--bone);border:1px solid var(--rule);display:flex;flex-direction:column;transition:transform .5s ease,box-shadow .5s ease;}
+.suite:hover{transform:translateY(-4px);box-shadow:0 30px 60px -44px rgba(44,49,53,.5);}
+.suite-photo{height:210px;position:relative;background:linear-gradient(160deg,#E6E2DA,#D7D1C6);}
+.suite-body{padding:32px 30px 34px;display:flex;flex-direction:column;flex:1;}
+.suite-tier{font-family:var(--sans);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--sage-deep);display:block;margin-bottom:12px;}
+.suite h3{font-family:var(--serif);font-weight:400;font-size:25px;color:var(--ink);margin-bottom:12px;}
+.suite p{font-family:var(--serif);font-size:18px;line-height:1.75;color:var(--ink-soft);flex:1;}
+.suite-price{display:block;margin-top:26px;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--ink);}
+.suite-price small{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pewter);margin-left:8px;}
+.suite-btn{margin-top:24px;align-self:flex-start;font-family:var(--sans);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:15px 26px;border:1px solid var(--rule-strong);transition:all .35s ease;}
+.suite-btn:hover{background:var(--ink);color:var(--bone);border-color:var(--ink);}
+.suites-note{margin-top:44px;text-align:center;font-family:var(--serif);font-size:18px;color:var(--pewter);}
+
+/* INCLUDED */
+.included{background:var(--bone);padding:128px 0;}
+.inc-list{list-style:none;margin-top:56px;border-top:1px solid var(--rule-strong);}
+.inc-list li{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--rule);}
+.inc-list b{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage-deep);padding-top:5px;}
+.inc-list span{font-family:var(--serif);font-size:20px;line-height:1.75;color:var(--ink-soft);}
+
+/* CLOSE */
+.close{position:relative;padding:150px 32px 130px;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(185,180,201,.45),transparent 70%),radial-gradient(ellipse 50% 60% at 15% 20%,rgba(159,174,152,.35),transparent 70%),var(--linen);}
+.close-word{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(64px,11vw,140px);line-height:1;letter-spacing:-.02em;color:var(--ink);margin-top:48px;}
+.close-sub{margin-top:24px;font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);color:var(--ink-soft);}
+.close-btn{display:inline-block;margin-top:56px;padding:20px 58px;background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:10px;letter-spacing:.42em;text-transform:uppercase;text-decoration:none;transition:background .35s ease;}
+.close-btn:hover{background:var(--sage-deep);}
+.close-meta{margin-top:40px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--pewter);line-height:2.3;}
+
+/* FOOTER */
+.foot{background:var(--bone);border-top:1px solid var(--rule);padding:48px 32px;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.06em;line-height:2.2;color:var(--pewter);}
+.foot a{text-decoration:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .uses-grid,.nourish-grid,.suites-grid{grid-template-columns:1fr 1fr;}
+  .days-grid{grid-template-columns:1fr 1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .stat:nth-child(2){border-right:none;}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--rule);}
+  .amenities{grid-template-columns:repeat(3,1fr);}
+  .amenity:nth-child(3){border-right:none;}
+  .amenity:nth-child(-n+3){border-bottom:1px solid var(--rule);}
+}
+@media(max-width:760px){
+  .wrap,.wrap-mid,.wrap-text{padding:0 24px;}
+  .uses-grid,.nourish-grid,.suites-grid,.days-grid,.journey-grid,.care-grid,.mechanism,.estate-cols,.refs ol{grid-template-columns:1fr;}
+  .journey-grid,.care-grid,.mechanism,.estate-cols{gap:48px;}
+  .def-roots{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr;}
+  .stat{border-right:none;border-bottom:1px solid var(--rule);}
+  .stat:last-child{border-bottom:none;}
+  .timeline::before{left:6px;}
+  .tl{grid-template-columns:1fr;padding-left:34px;}
+  .tl::before{left:2px;}
+  .tl-year{margin-bottom:8px;}
+  .amenities{grid-template-columns:1fr 1fr;}
+  .amenity{border-bottom:1px solid var(--rule);}
+  .amenity:nth-child(odd){border-right:1px solid var(--rule);}
+  .amenity:nth-child(even){border-right:none;}
+  .inc-list li{grid-template-columns:1fr;gap:10px;}
+  .definition,.research,.days,.care,.nourish,.suites,.included{padding:96px 0;}
+  .uses,.journey-sec{padding:96px 0;}
+}
+.photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:56vh;min-height:340px;}
+.photo-pair div{position:relative;overflow:hidden;}
+.photo-pair img{transition:transform 1s ease;}
+.photo-pair div:hover img{transform:scale(1.03);}
+@media(max-width:760px){.photo-pair{grid-template-columns:1fr;height:auto;}.photo-pair div{height:300px;}}
+
+/* ROOM CARDS + MODALS (from the Hill Country page, restyled light) */
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.room-card{background:var(--bone);border:1px solid var(--rule);padding:0 0 30px;cursor:pointer;display:flex;flex-direction:column;transition:transform .5s ease,box-shadow .5s ease;}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -44px rgba(44,49,53,.5);}
+.room-photo{height:220px;overflow:hidden;margin-bottom:26px;}
+.room-photo img{transition:transform .8s ease;}
+.room-card:hover .room-photo img{transform:scale(1.04);}
+.room-tier{font-family:var(--sans);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--sage-deep);display:block;margin:0 28px 10px;}
+.room-card h4{font-family:var(--display);font-style:italic;font-weight:400;font-size:23px;color:var(--ink);margin:0 28px 12px;}
+.room-features{font-family:var(--serif);font-size:17px;line-height:1.65;color:var(--ink-soft);margin:0 28px;flex:1;display:block;}
+.room-price{display:block;margin:22px 28px 0;font-family:var(--serif);font-size:28px;color:var(--ink);}
+.room-price small{font-family:var(--sans);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter);margin-left:6px;}
+.room-cta{display:block;margin:16px 28px 0;font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-deep);}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(44,49,53,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;padding:40px 20px;}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;}
+.modal{background:var(--bone);max-width:820px;width:100%;padding:52px;position:relative;margin:auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.35);}
+.modal-close{position:absolute;top:20px;right:22px;background:none;border:none;color:var(--pewter);font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;}
+.modal-close:hover{color:var(--ink);}
+.modal-photos{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:40px;}
+.modal-photo{height:200px;overflow:hidden;}
+.modal .eyebrow{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:12px;}
+.modal-h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:34px;color:var(--ink);margin-bottom:6px;}
+.modal-price{font-family:var(--serif);font-size:28px;color:var(--ink);display:block;margin:10px 0 24px;}
+.modal-price small{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--pewter);}
+.modal-features{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.feature-tag{font-family:var(--sans);font-size:9px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--rule-strong);padding:6px 12px;color:var(--ink-soft);}
+.modal p{font-family:var(--serif);font-size:19px;line-height:1.8;color:var(--ink-soft);margin-bottom:18px;}
+.modal-apply{margin-top:14px;display:inline-block;padding:18px 48px;background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:10px;letter-spacing:.38em;text-transform:uppercase;text-decoration:none;transition:background .35s ease;}
+.modal-apply:hover{background:var(--sage-deep);}
+#lightbox{display:none;position:fixed;inset:0;z-index:900;background:rgba(20,22,24,.94);align-items:center;justify-content:center;cursor:pointer;}
+#lightbox img{max-width:92vw;max-height:92vh;width:auto;height:auto;object-fit:contain;}
+.lb-close{position:absolute;top:20px;right:24px;background:none;border:none;color:rgba(247,244,239,.7);font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;}
+@media(max-width:960px){.rooms-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:760px){.rooms-grid,.modal-photos{grid-template-columns:1fr !important;}.modal{padding:56px 22px 32px;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <span class="hero-mark">Voluptas</span>
+    <h1>Entact</h1>
+    <div class="hero-phon"><span>en·tact·o·gen</span><i>/</i><span>en-TAK-tuh-jun</span></div>
+    <p class="hero-meaning">to touch within</p>
+    <p class="hero-meta"><span style="white-space:nowrap;">April 29 to May 2, 2027</span> &nbsp;·&nbsp; <span style="white-space:nowrap;">Texas Hill Country</span><br>Nine Couples &nbsp;·&nbsp; Inner Ring</p>
+  </div>
+  <div class="hero-scroll"></div>
+</header>
+
+<!-- DEFINITION -->
+<section class="definition">
+  <div class="wrap-mid">
+    <div class="def-card fade">
+      <div class="def-word">en·tact·o·gen</div>
+      <div class="def-sub"><span>noun</span><span>en-TAK-tuh-jun</span></div>
+      <p class="def-text">A substance associated with heightened emotional openness, empathy, self-awareness and interpersonal connection.</p>
+      <div class="def-roots">
+        <div class="def-root"><span>Greek</span><b>en</b><p>within</p></div>
+        <div class="def-root"><span>Latin</span><b>tactus</b><p>touch</p></div>
+        <div class="def-root"><span>Greek</span><b>gen</b><p>to produce</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE USES -->
+<section class="uses">
+  <div class="wrap">
+    <div class="uses-head fade">
+      <span class="label center">Why We Gather</span>
+      <h2 class="display center">Not recreation.<br>Not therapy.</h2>
+      <p class="lede">There are three reasons people have turned to MDMA. Only one of them interests us.</p>
+    </div>
+    <div class="uses-grid">
+      <div class="use fade d1"><span class="num">01</span><h3>Recreation</h3><p>Pleasure. An altered night out. A party drug, which is how most people first heard of it.</p></div>
+      <div class="use fade d2"><span class="num">02</span><h3>Therapy</h3><p>Treating trauma, emotional distress or dysfunction. Important work. Not ours.</p></div>
+      <div class="use chosen fade d3"><span class="num">03</span><h3>Marital Enhancement</h3><p>Deliberately deepening the emotional, sensual and intimate connection of a marriage that is already healthy. Already extraordinary. This is Entact.</p></div>
+    </div>
+    <p class="uses-close fade">The value is not in discovering something new about your spouse. It is in feeling what you already know about them, with far greater depth.</p>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="research-intro fade">
+      <span class="label">The Research</span>
+      <h2 class="display">Older than its reputation.</h2>
+      <p class="lede">Before it was ever a party drug, MDMA was being quietly shared among therapists, and some of its very first uses were with couples. Then the door closed for decades. It is opening again.</p>
+    </div>
+
+    <div class="stats fade d1">
+      <div class="stat"><b>29<small>of 29</small></b><p>reported some benefit from their session.</p></div>
+      <div class="stat"><b>27</b><p>felt closer and more intimate with whoever was present.</p></div>
+      <div class="stat"><b>21<small>of 21</small></b><p>in couple or group sessions reported more closeness, better communication, or both.</p></div>
+      <div class="stat"><b>23</b><p>described positive changes in attitude lasting from a week to the two-year follow-up.</p></div>
+    </div>
+    <p class="stats-cap fade">Greer &amp; Tolbert · Journal of Psychoactive Drugs · 1986</p>
+
+    <div class="timeline">
+      <div class="tl fade"><span class="tl-year">1912</span><div><h4>A footnote at Merck</h4><p>First synthesized by the German pharmaceutical company as an intermediate chemical. Nobody tested what it did.</p></div></div>
+      <div class="tl fade"><span class="tl-year">Late 1970s</span><div><h4>Shulgin, Zeff and the therapists</h4><p>Chemist Alexander Shulgin introduces it to psychotherapist Leo Zeff, who shares it with a network of therapists. Some of its earliest uses are with couples, as a tool for communication.</p></div></div>
+      <div class="tl fade"><span class="tl-year">1985</span><div><h4>Schedule I</h4><p>By then a nightclub fixture, MDMA is placed on the most restrictive federal schedule. Research into its potential largely stops.</p></div></div>
+      <div class="tl fade"><span class="tl-year">1986</span><div><h4>The first clinical report</h4><p>Psychiatrist George Greer and psychiatric nurse Requa Tolbert publish what they observed in the first 29 people given MDMA in a clinical setting. They saw its ability to open communication between people in close relationships as one of its most promising uses.</p></div></div>
+      <div class="tl fade"><span class="tl-year">2014</span><div><h4>Measured, not just felt</h4><p>A placebo-controlled study of 32 healthy adults at the University of Basel finds that MDMA raises emotional empathy, increases oxytocin, and makes the men in the study measurably more generous toward others.</p></div></div>
+      <div class="tl fade"><span class="tl-year">2019</span><div><h4>A window reopened</h4><p>Johns Hopkins neuroscientists report in Nature that a single dose reopens a critical period for social reward learning in adult mice, a window that normally closes after adolescence, and that the effect depends on oxytocin. Mice are not marriages. It does raise a real question about how open adults can become to new emotional learning.</p></div></div>
+      <div class="tl fade"><span class="tl-year">2023</span><div><h4>Evenings with Molly</h4><p>Researchers Robert Colbert and Shannon Hughes interview eight committed couples who use MDMA privately, together and on purpose. The couples describe better communication and deeper intimate bonding, and the authors propose relationship enhancement as its own model, separate from both recreation and medicine.</p></div></div>
+      <div class="tl fade"><span class="tl-year">2026</span><div><h4>The field turns toward couples</h4><p>MAPS and Columbia University announce a first-of-its-kind study of how practitioners are guiding couples through MDMA in real-world settings: the training, the screening, the safety, and what seems to help most.</p></div></div>
+    </div>
+
+    <div class="mechanism">
+      <div class="fade">
+        <span class="label">How It Works</span>
+        <p class="body">MDMA is an entactogen. It acts on the brain's serotonin, dopamine and norepinephrine systems and prompts the release of oxytocin, the chemistry behind emotional processing, reward, arousal and bonding.</p>
+        <p class="body">In controlled studies with healthy adults it produces stronger feelings of closeness, more emotional empathy, more willingness to share what you feel, and a quieter response to emotional threat. The part of you that braces, softens.</p>
+      </div>
+      <div class="chem fade d1">
+        <div><b>Serotonin</b><span>Mood · openness</span></div>
+        <div><b>Oxytocin</b><span>Bonding · trust</span></div>
+        <div><b>Dopamine</b><span>Reward · pleasure</span></div>
+        <div><b>Norepinephrine</b><span>Arousal · presence</span></div>
+      </div>
+    </div>
+
+    <div class="refs fade">
+      <span class="label">Further Reading</span>
+      <ol>
+        <li><a href="https://bibliography.maps.org/resources/download/7642" target="_blank" rel="noopener">Greer &amp; Tolbert. Subjective Reports of the Effects of MDMA in a Clinical Setting. Journal of Psychoactive Drugs, 1986.</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4221206/" target="_blank" rel="noopener">Hysek et al. MDMA Enhances Emotional Empathy and Prosocial Behavior. Social Cognitive and Affective Neuroscience, 2014.</a></li>
+        <li><a href="https://www.nature.com/articles/s41586-019-1075-9" target="_blank" rel="noopener">Nardou, Dölen et al. Oxytocin-Dependent Reopening of a Social Reward Learning Critical Period with MDMA. Nature, 2019.</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/35031922/" target="_blank" rel="noopener">Colbert &amp; Hughes. Evenings with Molly: Adult Couples' Use of MDMA for Relationship Enhancement. Culture, Medicine and Psychiatry, 2023.</a></li>
+        <li><a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.733456/full" target="_blank" rel="noopener">Wagner. Couple Therapy with MDMA: Proposed Pathways of Action. Frontiers in Psychology, 2021.</a></li>
+        <li><a href="https://maps.org/?p=357358" target="_blank" rel="noopener">MAPS and Columbia University Partner on First-of-its-Kind Study of MDMA-Assisted Couples Therapy, 2026.</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION -->
+<section class="question">
+  <div class="ripple fade" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <p class="fade d1">What if one extraordinary shared day could enrich a marriage for months, or years, afterward?</p>
+</section>
+
+<!-- DAYS -->
+<section class="days" id="days">
+  <div class="wrap">
+    <div class="days-head fade">
+      <div><span class="label">The Shape of It</span><h2 class="display">Four days.<br>One of them matters.</h2></div>
+      <p class="lede">Everything else is built to hold it. Arrive gently. Go in together. Come back slowly.</p>
+    </div>
+    <div class="days-grid">
+      <div class="day fade"><span class="day-date">Thursday · April 29</span><span class="day-num">I</span><h3>Arrive</h3><p>The estate opens at 4pm. Your suite, the pool, the quiet.</p><p>A welcome reception with champagne and wine, then a chef-prepared dinner, the one sit-down meal of the weekend. You meet the eight couples who chose this too.</p></div>
+      <div class="day journey fade d1"><span class="day-date">Friday · April 30</span><span class="day-num">II</span><h3>The Journey</h3><p>A dedicated, professionally guided day. The estate closed to the world. Music chosen for it. Nothing to perform and nowhere to be.</p><p>No alcohol. Light nourishment laid out all day.</p></div>
+      <div class="day fade d2"><span class="day-date">Saturday · May 1</span><span class="day-num">III</span><h3>The Return</h3><p>Nothing on the schedule, on purpose. The pool. The sun. The sauna. Long, unhurried conversation. Each other.</p><p>An easy, help-yourself dinner whenever you get hungry.</p></div>
+      <div class="day fade d3"><span class="day-date">Sunday · May 2</span><span class="day-num">IV</span><h3>Depart</h3><p>Coffee. Slow goodbyes. A relaxed checkout by 11am.</p><p>You take it home with you. That was always the point.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE JOURNEY -->
+<section class="journey-sec">
+  <div class="wrap">
+    <div class="journey-grid">
+      <div class="journey-photo fade"><img class="photo-img" src="images/hc27-porch-view.jpg" alt="The deck, where the hills fall away" loading="lazy"></div>
+      <div class="journey-copy fade d1">
+        <span class="label lav">Friday</span>
+        <h2 class="display">One day,<br>held entirely.</h2>
+        <div class="thin-rule"></div>
+        <p class="body">The Journey is professionally guided from beginning to end. You are never navigating it alone, and you never need to think about logistics, timing or what comes next. That is held for you.</p>
+        <p class="body">What you do inside it is yours. Some couples talk for hours. Some say very little. Some lie in the sun with their hands barely touching and feel more than they have in years. The estate gives you room for all of it: soft spaces indoors, the terraces, the water, your own door.</p>
+        <p class="body">You will be with your spouse, in a place built for exactly this, surrounded by couples who are walking the same path beside you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARE -->
+<section class="care">
+  <div class="wrap">
+    <div class="fade">
+      <span class="label">Care &amp; Responsibility</span>
+      <h2 class="display">Legality, morality<br>and responsibility.</h2>
+    </div>
+    <div class="care-grid">
+      <div class="fade d1">
+        <p class="body">Voluptas does not promote illicit drug use. Most of us understand that legality and morality are separate questions. Being illegal does not make something immoral, and being legal does not make it safe.</p>
+        <p class="body">MDMA carries real physiological and psychological risks. The same heightened sense of connection can make it harder to notice discomfort in someone else. That is exactly why this day is guided, and why we treat every detail around it with the seriousness it deserves.</p>
+      </div>
+      <ul class="care-points fade d2">
+        <li>We work with a U.S.-based organization operating within a religious framework.</li>
+        <li>Domestically manufactured compounds, with verified manufacturing standards and safety protocols.</li>
+        <li>A professionally guided Journey, start to finish.</li>
+        <li>Preparation, screening and the full details of the day are shared privately with confirmed couples.</li>
+        <li>Each spouse decides for themselves. Always.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NOURISHMENT -->
+<section class="nourish">
+  <div class="wrap">
+    <div class="nourish-head fade">
+      <span class="label center">Nourishment</span>
+      <h2 class="display center">No bar.<br>No courses.</h2>
+      <p class="lede">Food here is about care, not ceremony. One beautiful dinner to begin, then whatever your body asks for.</p>
+    </div>
+    <div class="nourish-grid">
+      <div class="meal fade d1"><div class="meal-photo"><img class="photo-img" src="images/dinner-table.jpg" alt="Dinner table on the deck overlooking the hills" loading="lazy"></div><div class="meal-body"><span class="meal-day">Thursday</span><h3>The Welcome Dinner</h3><p>Chef-prepared from Hill Country farms and growers. The one time everyone sits down together.</p><span class="pour">Champagne · Wine · Cold beer</span></div></div>
+      <div class="meal fade d2"><div class="meal-photo"><img class="photo-img" src="images/food-plated.jpg" alt="Light plate with citrus and radish" loading="lazy"></div><div class="meal-body"><span class="meal-day">Friday</span><h3>The Journey Table</h3><p>Fresh fruit, citrus, cool water and warm broth, laid out all day. Simple things that are easy to say yes to.</p><span class="pour">No alcohol</span></div></div>
+      <div class="meal fade d3"><div class="meal-photo"><img class="photo-img" src="images/food-spread.jpg" alt="Chef-prepared spread" loading="lazy"></div><div class="meal-body"><span class="meal-day">Saturday</span><h3>The Return Table</h3><p>An easy, help-yourself spread through the afternoon and into the evening. Eat when you are hungry, wherever you like.</p><span class="pour">A glass of wine, if you want one</span></div></div>
+    </div>
+    <p class="nourish-note fade">Every dietary need accommodated.</p>
+  </div>
+</section>
+
+<!-- ESTATE -->
+<section class="estate">
+  <div class="estate-bleed"><img class="photo-img" src="images/hc27-oaks-lounge.jpg" alt="Golden hour under the oaks" loading="lazy"></div>
+  <div class="estate-copy">
+    <div class="wrap">
+      <div class="estate-cols">
+        <div class="fade"><span class="label">The Estate</span><h2 class="display">Private.<br>Quiet. Yours.</h2></div>
+        <div class="fade d1">
+          <p class="body">A luxury private estate deep in the Texas Hill Country, about forty minutes from Austin. Nine suites, stone terraces, open sky, and no other guests. Nobody can see in, and nobody needs to.</p>
+          <p class="body">In late April the hills are green and the wildflowers are still out. Mornings are cool, afternoons are warm, and the water is ready for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="amenities fade">
+      <div class="amenity"><b>Pool</b><span>Terrace · views</span></div>
+      <div class="amenity"><b>Hot Tub</b><span>Morning to late</span></div>
+      <div class="amenity"><b>Cold Plunge</b><span>Reset</span></div>
+      <div class="amenity"><b>Sauna</b><span>See out, not in</span></div>
+      <div class="amenity"><b>Fire Pits</b><span>Stone terraces</span></div>
+    </div>
+  </div>
+  <div style="height:112px;"></div>
+  <div class="photo-pair">
+    <div><img class="photo-img" src="images/pool-warm.jpg" alt="Glass sauna and cold plunge at sunset" loading="lazy"></div>
+    <div><img class="photo-img" src="images/terrace-dusk.jpg" alt="A corner to disappear into" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- SUITES -->
+<section class="suites" id="suites">
+  <div class="wrap">
+    <div class="suites-head fade">
+      <span class="label">Your Suite</span>
+      <h2 class="display">Nine suites.<br>Nine couples.</h2>
+      <p class="lede">Every couple has a private ensuite room to return to. Click any suite for photos and full details.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card" onclick="openModal('r-corner')">
+        <div class="room-photo"><img src="images/room-corner.thumb.jpg" alt="The Premier Corner Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">The Signature Suite</span>
+        <h4>The Premier Corner Suite</h4>
+        <span class="room-features">Wrap-around windows · freestanding soaking tub with panoramic hill views · private corner terrace · expansive dressing suite</span>
+        <span class="room-price">$8,500 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-overlook')">
+        <div class="room-photo"><img src="images/room-overlook.thumb.jpg" alt="The Terrace Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Soaking Tub</span>
+        <h4>The Terrace Suite</h4>
+        <span class="room-features">Freestanding soaking tub · dual-head marble shower · direct terrace access · expansive bath suite</span>
+        <span class="room-price">$8,000 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-threshold')">
+        <div class="room-photo"><img src="images/room-threshold.thumb.jpg" alt="The Veranda Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Double Doors to a Deck</span>
+        <h4>The Veranda Suite</h4>
+        <span class="room-features">Private en-suite bath · double doors to the shared terrace · elevated hill views</span>
+        <span class="room-price">$7,700 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-swing')">
+        <div class="room-photo"><img src="images/room-swing.thumb.jpg" alt="The Cypress Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Deck Swings</span>
+        <h4>The Cypress Suite</h4>
+        <span class="room-features">Private en-suite bath · terrace access · outdoor hanging swings · hill views</span>
+        <span class="room-price">$7,700 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-vista')">
+        <div class="room-photo"><img src="images/room-vista.thumb.jpg" alt="The Horizon Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Unobstructed Views</span>
+        <h4>The Horizon Suite</h4>
+        <span class="room-features">Private en-suite bath · uninterrupted Hill Country views · terrace access · double doors</span>
+        <span class="room-price">$7,700 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-cedar')">
+        <div class="room-photo"><img src="images/room-cedar.thumb.jpg" alt="The Residence Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Villa-Style Living</span>
+        <h4>The Residence Suite</h4>
+        <span class="room-features">Expansive villa-style layout · private en-suite bath · terrace access · elevated hill views</span>
+        <span class="room-price">$7,700 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-connected')">
+        <div class="room-photo"><img src="images/room-connected.thumb.jpg" alt="The Juniper Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Quiet Retreat</span>
+        <h4>The Juniper Suite</h4>
+        <span class="room-features">Private en-suite bath · quiet estate setting · understated residential comfort · king bed</span>
+        <span class="room-price">$7,300 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-havan')">
+        <div class="room-photo"><img src="images/room-havan.thumb.jpg" alt="The Sage Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Serene Setting</span>
+        <h4>The Sage Suite</h4>
+        <span class="room-features">Private en-suite bath · serene estate setting · understated luxury · king bed</span>
+        <span class="room-price">$7,300 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+
+      <div class="room-card" onclick="openModal('r-loft')">
+        <div class="room-photo"><img src="images/room-loft.thumb.jpg" alt="The Loft Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <span class="room-tier">Private Upstairs Suite</span>
+        <h4>The Loft Suite</h4>
+        <span class="room-features">Private upstairs retreat · oversized residential layout · quiet estate setting · ensuite bath</span>
+        <span class="room-price">$7,700 <small>per couple · all-inclusive</small></span>
+        <span class="room-cta">View Suite &#8594;</span>
+      </div>
+    </div>
+    <p class="suites-note fade">All prices per couple, all-inclusive: the estate, every meal and the guided Journey. Inner Ring only.</p>
+  </div>
+</section>
+
+
+
+<!-- SUITE MODALS -->
+<div class="modal-overlay" id="modal-r-corner"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos" style="grid-template-columns:1fr 1fr 1fr;">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-corner-1.jpg" alt="room-corner-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-corner-2.jpg" alt="room-corner-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-corner-3.jpg" alt="room-corner-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-corner-4.jpg" alt="room-corner-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-corner-5.jpg" alt="room-corner-5.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-corner-6.jpg" alt="room-corner-6.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">The Signature Suite</span><h3 class="modal-h3">The Premier Corner Suite</h3>
+<span class="modal-price">$8,500 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Wrap-Around Windows</span><span class="feature-tag">Freestanding Soaking Tub</span><span class="feature-tag">Panoramic Hill Views</span><span class="feature-tag">Private Corner Terrace</span><span class="feature-tag">Separate Marble Shower</span><span class="feature-tag">Expansive Dressing Suite</span><span class="feature-tag">King Bed</span></div>
+<p>Positioned at the corner of the villa with dramatic wrap-around windows, the Premier Corner Suite is the most spacious and light-filled accommodation on the property. From the king bed, the Hill Country unfolds in every direction, while a freestanding soaking tub sits quietly beside the view.</p>
+<p>Just beyond the glass, a private corner terrace offers an intimate outdoor space for slow mornings and unhurried evenings.</p>
+<p>Thoughtfully appointed with a separate marble shower, expansive dressing suite, and an uncommon sense of privacy throughout. One suite. One couple. Quietly exceptional.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-overlook"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-overlook-1.jpg" alt="room-overlook-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-overlook-2.jpg" alt="room-overlook-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-overlook-3.jpg" alt="room-overlook-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-overlook-4.jpg" alt="room-overlook-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Soaking Tub</span><h3 class="modal-h3">The Terrace Suite</h3>
+<span class="modal-price">$8,000 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Freestanding Soaking Tub</span><span class="feature-tag">Dual-Head Marble Shower</span><span class="feature-tag">Built-In Shower Seating</span><span class="feature-tag">Direct Terrace Access</span><span class="feature-tag">Expansive Bath Suite</span><span class="feature-tag">King Bed</span></div>
+<p>Positioned just off the estate's main gathering spaces, the Terrace Suite offers an effortless connection between private retreat and the energy of the house beyond. Direct terrace access allows for seamless indoor-outdoor flow throughout the weekend.</p>
+<p>Inside, a freestanding soaking tub, expansive bath suite, and dual-head marble shower create a room designed as much for lingering as for unwinding.</p>
+<p>Relaxed. Refined. Perfectly placed.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-threshold"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-threshold-1.jpg" alt="room-threshold-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-threshold-2.jpg" alt="room-threshold-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-threshold-3.jpg" alt="room-threshold-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-threshold-4.jpg" alt="room-threshold-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Double Doors to a Deck</span><h3 class="modal-h3">The Veranda Suite</h3>
+<span class="modal-price">$7,700 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Private En-Suite Bath</span><span class="feature-tag">Double Doors to Terrace</span><span class="feature-tag">Shared Outdoor Deck</span><span class="feature-tag">Hill Country Views</span><span class="feature-tag">King Bed</span></div>
+<p>Positioned along the estate's upper terrace, the Veranda Suite opens through elegant double doors onto a shared outdoor deck overlooking the surrounding hills.</p>
+<p>Warm, understated, and quietly comfortable, the suite offers an intimate retreat with easy access to the outdoor spaces woven throughout the property.</p>
+<p>Relaxed luxury, designed for lingering.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-swing"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-swing-1.jpg" alt="room-swing-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-swing-2.jpg" alt="room-swing-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-swing-3.jpg" alt="room-swing-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-swing-4.jpg" alt="room-swing-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Deck Swings</span><h3 class="modal-h3">The Cypress Suite</h3>
+<span class="modal-price">$7,700 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Private En-Suite Bath</span><span class="feature-tag">Double Doors to Terrace</span><span class="feature-tag">Outdoor Hanging Swings</span><span class="feature-tag">Shared Outdoor Deck</span><span class="feature-tag">King Bed</span></div>
+<p>Opening directly onto the estate's upper terrace, the Cypress Suite offers a quieter, more playful expression of the property's indoor-outdoor design.</p>
+<p>Just beyond the double doors, suspended swings create an intimate space to slow down, settle in, and take in the surrounding Hill Country views.</p>
+<p>Effortless. Airy. Unexpectedly charming.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-vista"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-vista-1.jpg" alt="room-vista-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-vista-2.jpg" alt="room-vista-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-vista-3.jpg" alt="room-vista-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-vista-4.jpg" alt="room-vista-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Unobstructed Views</span><h3 class="modal-h3">The Horizon Suite</h3>
+<span class="modal-price">$7,700 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Private En-Suite Bath</span><span class="feature-tag">Double Doors to Terrace</span><span class="feature-tag">Unobstructed Hill Country Views</span><span class="feature-tag">Shared Outdoor Deck</span><span class="feature-tag">King Bed</span></div>
+<p>With some of the clearest views on the property, the Horizon Suite is designed around light, openness, and the landscape beyond.</p>
+<p>Elegant double doors open directly onto the terrace, allowing the Hill Country to feel ever-present throughout the space. Calm and understated, the suite offers a quieter pace while remaining connected to the rhythm of the estate.</p>
+<p>Open skies. Unhurried mornings. Complete ease.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-cedar"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-cedar-1.jpg" alt="room-cedar-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-cedar-2.jpg" alt="room-cedar-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-cedar-3.jpg" alt="room-cedar-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-cedar-4.jpg" alt="room-cedar-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Villa-Style Living</span><h3 class="modal-h3">The Residence Suite</h3>
+<span class="modal-price">$7,700 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Expansive Villa-Style Layout</span><span class="feature-tag">Private En-Suite Bath</span><span class="feature-tag">Direct Terrace Access</span><span class="feature-tag">Elevated Hill Country Views</span><span class="feature-tag">King Bed</span></div>
+<p>Set apart from the estate's primary bedroom wing, the Residence Suite offers a more expansive and independent atmosphere while remaining closely connected to the heart of the property.</p>
+<p>Designed with space, comfort, and flexibility in mind, the suite features an oversized layout, private bath, and direct access to the terrace beyond. Large windows and elevated views bring natural light into the space throughout the day.</p>
+<p>Relaxed, spacious, and quietly tucked away.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-connected"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-connected-1.jpg" alt="room-connected-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-connected-2.jpg" alt="room-connected-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-connected-3.jpg" alt="room-connected-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-connected-4.jpg" alt="room-connected-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Quiet Retreat</span><h3 class="modal-h3">The Juniper Suite</h3>
+<span class="modal-price">$7,300 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Private En-Suite Bath</span><span class="feature-tag">Quiet Estate Setting</span><span class="feature-tag">Residential-Style Comfort</span><span class="feature-tag">King Bed</span></div>
+<p>Set within a quieter corner of the estate, the Juniper Suite offers a more relaxed and residential atmosphere while remaining fully connected to the experience of the property.</p>
+<p>Warm, understated, and intentionally comfortable, the suite is designed for couples who appreciate privacy, ease, and a slower rhythm throughout the weekend.</p>
+<p>Understated. Private. Effortlessly relaxed.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-havan"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-havan-1.jpg" alt="room-havan-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-havan-2.jpg" alt="room-havan-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-havan-3.jpg" alt="room-havan-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-havan-4.jpg" alt="room-havan-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Serene Setting</span><h3 class="modal-h3">The Sage Suite</h3>
+<span class="modal-price">$7,300 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Private En-Suite Bath</span><span class="feature-tag">Serene Estate Setting</span><span class="feature-tag">Residential-Style Comfort</span><span class="feature-tag">King Bed</span></div>
+<p>Tucked into a quieter section of the estate, the Sage Suite offers a calm and comfortable retreat with an atmosphere that feels both intimate and understated.</p>
+<p>Thoughtfully designed for couples who value ease, privacy, and quiet luxury, the suite provides a softer, slower pace throughout the weekend.</p>
+<p>Warm light. Quiet mornings. Complete comfort.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<div class="modal-overlay" id="modal-r-loft"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
+<div class="modal-photos">
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-loft-1.jpg" alt="room-loft-1.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-loft-2.jpg" alt="room-loft-2.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-loft-3.jpg" alt="room-loft-3.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+  <div class="modal-photo" onclick="openLightbox(this)" style="cursor:zoom-in;"><img src="images/room-loft-4.jpg" alt="room-loft-4.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"></div>
+</div>
+<span class="eyebrow">Private Upstairs Suite</span><h3 class="modal-h3">The Loft Suite</h3>
+<span class="modal-price">$7,700 <small>per couple · all-inclusive</small></span>
+<div class="modal-features"><span class="feature-tag">Private Upstairs Setting</span><span class="feature-tag">Oversized Residential Layout</span><span class="feature-tag">Ensuite Bath</span><span class="feature-tag">Quiet Estate Setting</span><span class="feature-tag">King Bed</span></div>
+<p>The Loft Suite is the estate's only upstairs accommodation, offering a quieter and more tucked-away atmosphere above the property below.</p>
+<p>Designed with a relaxed residential feel, the suite pairs generous sleeping space with warm natural light, soft textures, and a calming sense of separation from the main flow of the house. A ensuite bath completes the experience.</p>
+<p>Comfortable. Quiet. Effortlessly easy.</p>
+<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src="" alt=""><button class="lb-close" onclick="closeLightbox()">&#10005; Close</button></div>
+
+<!-- INCLUDED -->
+<section class="included">
+  <div class="wrap-mid">
+    <div class="fade"><span class="label">Included</span><h2 class="display">What is held for you.</h2></div>
+    <ul class="inc-list fade d1">
+      <li><b>The Estate</b><span>Three nights in a private, gated luxury property. Pool, hot tub, cold plunge, sauna, terraces and grounds from Thursday at 4pm through Sunday at 11am.</span></li>
+      <li><b>The Journey</b><span>A dedicated, professionally guided day on Friday, with preparation shared privately ahead of time.</span></li>
+      <li><b>Nourishment</b><span>A chef-prepared welcome dinner Thursday. Light, nourishing food all day Friday. An easy, help-yourself table Saturday.</span></li>
+      <li><b>The Pour</b><span>Champagne, wine and beer at Thursday's welcome, and a glass on Saturday if you want one. Nothing on Friday. No bar, by design.</span></li>
+      <li><b>The Return</b><span>A full day with nothing scheduled, so the weekend lands before you leave.</span></li>
+      <li><b>The Company</b><span>Eight other Inner Ring couples who chose this for the same reason you did.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="ripple fade" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="close-word fade d1">Entact</div>
+  <p class="close-sub fade d2">To touch within.</p>
+  <a class="close-btn fade d3" href="#suites">Request a Suite</a>
+  <p class="close-meta fade d3">Nine Couples &nbsp;·&nbsp; April 29 to May 2, 2027 &nbsp;·&nbsp; Inner Ring Only</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <p>&#169; 2026 June One, LLC &nbsp;·&nbsp; All experiences are adult, consensual, and for married couples only.</p>
+  <p>This invitation is private. Not for public distribution. Inner Ring access only.</p>
+  <p><a href="mailto:jenn@clubvoluptas.com">jenn@clubvoluptas.com</a></p>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.fade');
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){obs.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+
+  var bg=document.getElementById('heroBg'),hero=document.querySelector('.hero'),ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){var s=window.scrollY,h=hero.offsetHeight;if(s<=h&&bg){bg.style.transform='scale(1.04) translateY('+(s/h*8)+'%)';}ticking=false;});
+  },{passive:true});
+
+})();
+
+function openModal(id){var m=document.getElementById('modal-'+id);if(m){m.classList.add('open');document.body.style.overflow='hidden';}}
+function closeModal(){document.querySelectorAll('.modal-overlay').forEach(function(m){m.classList.remove('open');});document.body.style.overflow='';}
+function openLightbox(el){var img=el.querySelector('img');if(!img)return;document.getElementById('lightbox-img').src=img.src;document.getElementById('lightbox').style.display='flex';}
+function closeLightbox(){document.getElementById('lightbox').style.display='none';}
+document.querySelectorAll('.modal-overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeModal();});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLightbox();closeModal();}});
+</script>
+</body>
+</html>
