@@ -54,28 +54,30 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
 /* ── HERO ── */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
-.hero-copy{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 48px;background:var(--milk)}
-.hero-copy .vine{width:min(260px,62%);height:56px}
-.hero-copy .vine.top{margin-bottom:46px}
-.hero-copy .vine.bottom{margin-top:46px;transform:scaleX(-1) scaleY(-1)}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,128px);letter-spacing:.24em;margin-right:-.24em;line-height:1;color:var(--ink);margin-top:26px}
-.say{font-family:var(--serif);font-style:italic;font-weight:300;font-size:19px;letter-spacing:.14em;color:var(--rose);margin-top:16px}
-.hero .rule{width:44px;height:1px;background:var(--honey);opacity:.7;margin:34px auto 30px}
-.hero .when{font-family:var(--label);font-weight:300;font-size:11.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--umber);line-height:2.2}
-.hero .tag{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,28px);color:var(--ink);margin-top:26px}
-.btn{display:inline-block;margin-top:40px;font-family:var(--label);font-weight:400;font-size:11px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:var(--milk);background:var(--ink);border:1px solid var(--ink);padding:18px 34px;cursor:pointer;transition:background .4s,color .4s}
-.btn:hover{background:transparent;color:var(--ink)}
-.hero-img{position:relative;overflow:hidden;background:var(--blush)}
-.hero-img img{object-position:center 30%;animation:drift 18s ease-out both}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--blush)}
+.hero-bg{position:absolute;top:0;bottom:0;left:0;width:124%}
+.hero-bg img{object-position:0% 50%;animation:drift 18s ease-out both}
 @keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.hero-img img{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,248,243,.62) 0%,rgba(251,248,243,.38) 34%,rgba(251,248,243,0) 58%)}
+.hero-copy{position:relative;z-index:2;width:min(560px,46%);margin-left:6vw;text-align:center;padding:96px 0}
+.hero-copy .vine{width:min(240px,62%);height:52px;margin:0 auto}
+.hero-copy .vine.top{margin-bottom:40px}
+.hero-copy .vine.bottom{margin-top:40px;transform:scaleX(-1) scaleY(-1)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.6vw,128px);letter-spacing:.24em;margin-right:-.24em;line-height:1;color:var(--ink);margin-top:26px}
+.say{font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;letter-spacing:.14em;color:var(--rose);margin-top:16px}
+.hero .rule{width:44px;height:1px;background:var(--honey);opacity:.8;margin:32px auto 28px}
+.hero .when{font-family:var(--label);font-weight:400;font-size:11.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink);line-height:2.2}
+.hero .tag{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2.4vw,28px);color:var(--ink);margin-top:24px}
+.btn{display:inline-block;margin-top:38px;font-family:var(--label);font-weight:400;font-size:11px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:var(--milk);background:var(--ink);border:1px solid var(--ink);padding:18px 34px;cursor:pointer;transition:background .4s,color .4s}
+.btn:hover{background:transparent;color:var(--ink)}
 
 /* ── STORY ── */
 .story{padding:136px 0 120px;text-align:center}
 .story .h2{margin:22px 0 48px}
 .story .body{text-align:left}
 .story .vine{width:150px;height:34px;margin:56px auto}
+.onward{font-family:var(--label);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;line-height:2.1;color:var(--honey);max-width:560px;margin:44px auto 0}
 .pull{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.5;color:var(--ink);max-width:640px;margin:0 auto}
 
 /* ── SPLITS ── */
@@ -120,6 +122,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .stay .top{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;align-items:end;margin-bottom:46px}
 .stay .h2{margin-top:20px}
 .stay .top p{font-size:19.5px;line-height:1.8;color:var(--umber)}
+.stay-img{height:360px;overflow:hidden;margin-bottom:40px;background:var(--blush)}
+.stay-img img{object-position:center 45%}
 .hotels{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px}
 .hotel{display:flex;flex-direction:column;gap:8px;padding:24px 0 6px;border-top:1px solid var(--hair)}
 .hotel .tier{font-family:var(--label);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--honey)}
@@ -180,11 +184,13 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
 /* ── RESPONSIVE ── */
 @media (max-width:900px){
   .wrap{padding:0 26px}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-img{order:-1;height:62vh;min-height:380px}
-  .hero-copy{padding:64px 28px 84px}
-  .hero-copy .vine.top{display:none}
-  .hero h1{margin-top:12px}
+  .hero{align-items:flex-start}
+  .hero-bg{width:100%}
+  .hero-bg img{object-position:30% 100%}
+  .hero-veil{background:linear-gradient(180deg,rgba(251,248,243,.66) 0%,rgba(251,248,243,.4) 46%,rgba(251,248,243,0) 70%)}
+  .hero-copy{width:100%;margin:0;padding:64px 24px 0}
+  .hero-copy .vine.top,.hero-copy .vine.bottom{display:none}
+  .hero h1{margin-top:14px}
   .story{padding:64px 0 88px}
   .split,.pour{grid-template-columns:1fr;min-height:0}
   .split-img{min-height:0;height:58vh}
@@ -200,6 +206,7 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
   .stay{padding:88px 0 80px}
   .stay .top{grid-template-columns:1fr;margin-bottom:30px}
   .hotels{grid-template-columns:1fr}
+  .stay-img{height:240px;margin-bottom:24px}
   .reserve{padding:84px 14px}
   .card{padding:56px 22px 44px}
   .options{grid-template-columns:1fr}
@@ -235,6 +242,8 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
 
 <!-- HERO -->
 <header class="hero">
+  <div class="hero-bg"><img src="images/damia/hero-palms.jpg" alt="Tall palms against a blush and blue Beverly Hills sky at dusk"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-copy">
     <span class="vine top" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
     <span class="label">A Voluptas evening for women</span>
@@ -244,16 +253,14 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
     <p class="when">Beverly Hills<br>Friday, January 15, 2027</p>
     <p class="tag">For women who desire women.</p>
     <a href="#reserve" class="btn">Request your place</a>
-    <span class="vine bottom" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   </div>
-  <div class="hero-img"><img src="images/damia/hero.jpg" alt="A woman's bare back, a white sheet gathered at her waist"></div>
 </header>
 
 <!-- STORY -->
 <section class="story">
   <div class="narrow">
-    <span class="label reveal">The night Rome kept</span>
-    <h2 class="h2 reveal">Once a year, the women of Rome closed the door.</h2>
+    <span class="label reveal">Where Damia comes from</span>
+    <h2 class="h2 reveal">In Rome, the women closed the door.</h2>
     <div class="body reveal">
       <p>One evening each December, the women of the city gathered in the house of one of Rome's highest officials. Every man left. The husband of the house left. The rooms were dressed in vine leaves, the doors were shut, and the night belonged to a goddess Rome called Bona Dea, the Good Goddess. One of her other names was Damia.</p>
       <p>There was music, and dancing, and wine, which Roman women were not supposed to drink. So inside those walls the wine was called milk, and the jar it came from was called the honey pot. Everyone understood. Nobody said a word.</p>
@@ -261,12 +268,13 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
     </div>
     <span class="vine reveal" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
     <p class="pull reveal">Women have been closing the door and pouring the wine for as long as there have been doors and wine. Rome just wrote it down.</p>
+    <p class="onward reveal">Rome gathered once a year. Damia gathers throughout the year, in the cities we love, beginning in Beverly Hills.</p>
   </div>
 </section>
 
 <!-- WHO -->
 <section class="split blush">
-  <div class="split-img"><img src="images/damia/hands.jpg" alt="Two women's hands, little fingers linked" loading="lazy"></div>
+  <div class="split-img"><img src="images/damia/hero.jpg" alt="A woman's bare back, a white sheet gathered at her waist" loading="lazy" style="object-position:center 30%"></div>
   <div class="split-copy">
     <span class="label reveal">For the woman who already knows</span>
     <h2 class="h2 reveal">You have known for some time.</h2>
@@ -297,12 +305,12 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
       <div class="move reveal">
         <span class="num">I</span>
         <h3>The door closes</h3>
-        <p>Arrivals between eight and nine. Every man has left the building. The light is low, the room is warm, and the first glass is already poured.</p>
+        <p>Arrivals between eight and nine. The light is low, the room is warm, and the first glass is waiting. Once the last woman is inside, the door closes behind her.</p>
       </div>
       <div class="move reveal">
         <span class="num">II</span>
         <h3>The honey pot</h3>
-        <p>Champagne and the kind of conversation that only happens among women. Introductions come easily here. Everyone in the room arrived for the same reason.</p>
+        <p>Champagne, and the kind of conversation that only happens among women. Somewhere along the way, a little entertainment to set the mood. Everyone in the room arrived for the same reason.</p>
       </div>
       <div class="move reveal">
         <span class="num">III</span>
@@ -316,7 +324,7 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
 
 <!-- DISCRETION -->
 <section class="split flip cream">
-  <div class="split-img"><img src="images/damia/glass.jpg" alt="A trace of lipstick on the rim of a glass" loading="lazy"></div>
+  <div class="split-img"><img src="images/damia/goddess.jpg" alt="A marble goddess at night, her hand raised to her lips" loading="lazy" style="object-position:42% 40%"></div>
   <div class="split-copy">
     <span class="label reveal">Behind closed doors</span>
     <h2 class="h2 reveal">In Rome, the temple of Voluptas held a goddess with her finger to her lips.</h2>
@@ -346,6 +354,7 @@ footer .label{margin-top:14px;color:var(--umber);letter-spacing:.3em}
       </div>
       <p class="reveal">Four of Beverly Hills' finest hotels, all close to the evening. They are the same four we suggest for Voluptas Nights, so a couple staying through Saturday checks in once and makes a weekend of it.</p>
     </div>
+    <div class="stay-img reveal"><img src="images/damia/palm-wall.jpg" alt="Palm fronds casting shadows on a warm rose wall" loading="lazy"></div>
     <div class="hotels">
       <div class="hotel reveal"><span class="tier">Five-star</span><a href="https://www.maybourne.com/our-hotels/maybourne-beverly-hills/" target="_blank" rel="noopener">The Maybourne Beverly Hills</a><span>Forbes Five-Star, a block off Rodeo Drive.</span></div>
       <div class="hotel reveal"><span class="tier">Five-star</span><a href="https://www.fourseasons.com/beverlywilshire/" target="_blank" rel="noopener">Beverly Wilshire, A Four Seasons Hotel</a><span>The landmark at Wilshire and Rodeo.</span></div>
