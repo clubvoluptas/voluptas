@@ -184,6 +184,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .presale .btn { margin-top: 26px; }
 
 /* ══ CLOSE ══ */
+/* ── BURNING WOMAN ── */
+.burning { position: relative; padding: 128px 0 120px; text-align: center; background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(196,113,26,0.22), rgba(196,113,26,0) 70%), var(--forest-deep); overflow: hidden; }
+.burning .eyebrow { color: var(--gold-light); letter-spacing: 0.55em; }
+.burning-headline { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(32px, 5vw, 56px); color: var(--cream); line-height: 1.2; margin-bottom: 44px; }
+.burning-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 2.2vw, 22px); line-height: 1.95; color: var(--cream-dim); margin: 0 auto; max-width: 620px; }
+.burning-final { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(26px, 3.6vw, 38px); color: #E9A86A; letter-spacing: 0.04em; margin: 40px 0 0; text-shadow: 0 0 28px rgba(196,113,26,0.45); }
+.burning .rule { margin: 48px auto 32px; }
+.burning-note { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-light); line-height: 2.2; }
+@media (max-width: 767px) { .burning { padding: 96px 0 88px; } .burning-note { letter-spacing: 0.2em; font-size: 10px; } }
 .close { padding: 116px 0 108px; text-align: center; }
 .close-body { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: clamp(19px, 2.4vw, 25px); color: var(--brown); line-height: 1.8; margin: 0 auto 26px; max-width: 580px; }
 .close-sig { font-family: 'Playfair Display', serif; font-style: italic; font-size: 30px; color: var(--gold); margin: 18px 0 30px; }
@@ -290,6 +299,18 @@ footer { background: var(--forest-deep); padding: 58px 0; text-align: center; }
 <div class="bleed">
   <img src="images/Cabininterior.png" alt="Cabin living room, leather sofa, live edge table, mountain sunset through the glass" loading="lazy" style="object-position:center 40%;">
 </div>
+
+<!-- BURNING WOMAN -->
+<section class="burning" aria-labelledby="burnHead">
+  <div class="wrap-narrow">
+    <span class="eyebrow fade-up">Burning Woman</span>
+    <h2 class="burning-headline fade-up delay-1" id="burnHead">The mountain keeps<br>its own terms.</h2>
+    <p class="burning-body fade-up delay-2">The linens are beautiful. The champagne is cold. And this is the wild. Your boots will find the dirt. Your hair will smell of woodsmoke. You will stand in a wet meadow with nothing to fix and nobody to answer to, and feel the polished version of yourself come off layer by layer, until what&rsquo;s left is the woman underneath.</p>
+    <p class="burning-final fade-up delay-3">Warm. Bare. Burning.</p>
+    <div class="rule fade-up delay-4"></div>
+    <p class="burning-note fade-up delay-4">Bring shoes you don&rsquo;t mind ruining.<br>Leave everything else at home.</p>
+  </div>
+</section>
 
 <!-- ARRIVAL -->
 <section class="split reverse warm" aria-label="Arrival">
@@ -531,7 +552,7 @@ footer { background: var(--forest-deep); padding: 58px 0; text-align: center; }
 <section class="close">
   <div class="wrap-narrow">
     <p class="close-body fade-up">Last summer I built this because I needed it too.</p>
-    <p class="close-body fade-up delay-1">Then I read what those women wrote afterwards, and I laughed and cried through most of it. So we are going back. Same mountain. Same fires. Same hot tubs under the same stars.</p>
+    <p class="close-body fade-up delay-1">Then I read what those women wrote afterwards, and I laughed and cried through most of it. So we are going back. Same mountain. Same fires. Same hot tubs under the same stars. Same mud, probably. Burning Woman, year two.</p>
     <p class="close-body fade-up delay-2">Four days. The right women. A sauna where nobody performs. A long table where the wine flows and the truth comes out and nobody flinches.</p>
     <p class="close-body fade-up delay-3">I will be there. Not as a host with a clipboard. Just as a woman who lives in the same world you do.</p>
     <p class="close-body fade-up delay-4">Come join me.</p>
