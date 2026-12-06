@@ -270,7 +270,7 @@ h2.display.center{text-align:center;}
 .room-price{display:block;margin:22px 28px 0;font-family:var(--serif);font-size:28px;color:var(--ink);}
 .room-price small{font-family:var(--sans);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter);margin-left:6px;}
 .room-cta{display:block;margin:16px 28px 0;font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-deep);}
-.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(44,49,53,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;padding:40px 20px;}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(44,49,53,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;padding:40px 20px;}
 .modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;}
 .modal{background:var(--bone);max-width:820px;width:100%;padding:52px;position:relative;margin:auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.35);}
 .modal-close{position:absolute;top:20px;right:22px;background:none;border:none;color:var(--pewter);font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;}
@@ -302,9 +302,22 @@ h2.display.center{text-align:center;}
 .close .close-btn{background:#F7F4EF;color:var(--ink);}
 .close .close-btn:hover{background:var(--sage);color:#fff;}
 .close .close-meta{color:rgba(247,244,239,.85);text-shadow:0 1px 10px rgba(0,0,0,.5);}
+
+/* FULLY COMMITTED */
+.fully-committed-bar{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,239,.94);border-bottom:1px solid var(--rule);padding:14px 24px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.fully-committed-bar span{font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink);}
+.room-photo{position:relative;}
+.reserved-band{position:absolute;left:0;right:0;top:18px;z-index:2;background:rgba(44,49,53,.82);color:#F7F4EF;text-align:center;padding:9px 12px;font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.5em;text-transform:uppercase;pointer-events:none;}
+.modal-reserved{margin-top:14px;display:inline-block;padding:18px 48px;border:1px solid var(--rule-strong);color:var(--pewter);font-family:var(--sans);font-size:10px;letter-spacing:.38em;text-transform:uppercase;cursor:default;}
+.close .close-btn.close-committed{cursor:default;background:rgba(247,244,239,.12);color:#F7F4EF;border:1px solid rgba(247,244,239,.6);}
+.close .close-btn.close-committed:hover{background:rgba(247,244,239,.12);color:#F7F4EF;}
+@media(max-width:760px){.fully-committed-bar span{font-size:9px;letter-spacing:.24em;line-height:1.8;}}
 </style>
 </head>
 <body>
+
+<!-- FULLY COMMITTED BAR -->
+<div class="fully-committed-bar"><span>Entact &nbsp;·&nbsp; April 29 to May 2, 2027 &nbsp;·&nbsp; Fully Committed &nbsp;·&nbsp; All 9 Suites Reserved</span></div>
 
 <!-- HERO -->
 <header class="hero">
@@ -525,11 +538,11 @@ h2.display.center{text-align:center;}
     <div class="suites-head fade">
       <span class="label">Your Suite</span>
       <h2 class="display">Nine suites.<br>Nine couples.</h2>
-      <p class="lede">Every couple has a private ensuite room to return to. Click any suite for photos and full details.</p>
+      <p class="lede">All nine suites are reserved. Click any suite for photos and full details.</p>
     </div>
     <div class="rooms-grid">
       <div class="room-card" onclick="openModal('r-corner')">
-        <div class="room-photo"><img src="images/room-corner.thumb.jpg" alt="The Premier Corner Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-corner.thumb.jpg" alt="The Premier Corner Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">The Signature Suite</span>
         <h4>The Premier Corner Suite</h4>
         <span class="room-features">Wrap-around windows · freestanding soaking tub with panoramic hill views · private corner terrace · expansive dressing suite</span>
@@ -538,7 +551,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-overlook')">
-        <div class="room-photo"><img src="images/room-overlook.thumb.jpg" alt="The Terrace Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-overlook.thumb.jpg" alt="The Terrace Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Soaking Tub</span>
         <h4>The Terrace Suite</h4>
         <span class="room-features">Freestanding soaking tub · dual-head marble shower · direct terrace access · expansive bath suite</span>
@@ -547,7 +560,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-threshold')">
-        <div class="room-photo"><img src="images/room-threshold.thumb.jpg" alt="The Veranda Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-threshold.thumb.jpg" alt="The Veranda Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Double Doors to a Deck</span>
         <h4>The Veranda Suite</h4>
         <span class="room-features">Private en-suite bath · double doors to the shared terrace · elevated hill views</span>
@@ -556,7 +569,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-swing')">
-        <div class="room-photo"><img src="images/room-swing.thumb.jpg" alt="The Cypress Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-swing.thumb.jpg" alt="The Cypress Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Deck Swings</span>
         <h4>The Cypress Suite</h4>
         <span class="room-features">Private en-suite bath · terrace access · outdoor hanging swings · hill views</span>
@@ -565,7 +578,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-vista')">
-        <div class="room-photo"><img src="images/room-vista.thumb.jpg" alt="The Horizon Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-vista.thumb.jpg" alt="The Horizon Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Unobstructed Views</span>
         <h4>The Horizon Suite</h4>
         <span class="room-features">Private en-suite bath · uninterrupted Hill Country views · terrace access · double doors</span>
@@ -574,7 +587,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-cedar')">
-        <div class="room-photo"><img src="images/room-cedar.thumb.jpg" alt="The Residence Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-cedar.thumb.jpg" alt="The Residence Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Villa-Style Living</span>
         <h4>The Residence Suite</h4>
         <span class="room-features">Expansive villa-style layout · private en-suite bath · terrace access · elevated hill views</span>
@@ -583,7 +596,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-connected')">
-        <div class="room-photo"><img src="images/room-connected.thumb.jpg" alt="The Juniper Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-connected.thumb.jpg" alt="The Juniper Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Quiet Retreat</span>
         <h4>The Juniper Suite</h4>
         <span class="room-features">Private en-suite bath · quiet estate setting · understated residential comfort · king bed</span>
@@ -592,7 +605,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-havan')">
-        <div class="room-photo"><img src="images/room-havan.thumb.jpg" alt="The Sage Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-havan.thumb.jpg" alt="The Sage Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Serene Setting</span>
         <h4>The Sage Suite</h4>
         <span class="room-features">Private en-suite bath · serene estate setting · understated luxury · king bed</span>
@@ -601,7 +614,7 @@ h2.display.center{text-align:center;}
       </div>
 
       <div class="room-card" onclick="openModal('r-loft')">
-        <div class="room-photo"><img src="images/room-loft.thumb.jpg" alt="The Loft Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
+        <div class="room-photo"><span class="reserved-band">Reserved</span><img src="images/room-loft.thumb.jpg" alt="The Loft Suite" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none';this.parentElement.style.marginBottom='0'"></div>
         <span class="room-tier">Private Upstairs Suite</span>
         <h4>The Loft Suite</h4>
         <span class="room-features">Private upstairs retreat · oversized residential layout · quiet estate setting · ensuite bath</span>
@@ -631,7 +644,7 @@ h2.display.center{text-align:center;}
 <p>Positioned at the corner of the villa with dramatic wrap-around windows, the Premier Corner Suite is the most spacious and light-filled accommodation on the property. From the king bed, the Hill Country unfolds in every direction, while a freestanding soaking tub sits quietly beside the view.</p>
 <p>Just beyond the glass, a private corner terrace offers an intimate outdoor space for slow mornings and unhurried evenings.</p>
 <p>Thoughtfully appointed with a separate marble shower, expansive dressing suite, and an uncommon sense of privacy throughout. One suite. One couple. Quietly exceptional.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-overlook"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -646,7 +659,7 @@ h2.display.center{text-align:center;}
 <p>Positioned just off the estate's main gathering spaces, the Terrace Suite offers an effortless connection between private retreat and the energy of the house beyond. Direct terrace access allows for seamless indoor-outdoor flow throughout the weekend.</p>
 <p>Inside, a freestanding soaking tub, expansive bath suite, and dual-head marble shower create a room designed as much for lingering as for unwinding.</p>
 <p>Relaxed. Refined. Perfectly placed.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-threshold"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -661,7 +674,7 @@ h2.display.center{text-align:center;}
 <p>Positioned along the estate's upper terrace, the Veranda Suite opens through elegant double doors onto a shared outdoor deck overlooking the surrounding hills.</p>
 <p>Warm, understated, and quietly comfortable, the suite offers an intimate retreat with easy access to the outdoor spaces woven throughout the property.</p>
 <p>Relaxed luxury, designed for lingering.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-swing"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -676,7 +689,7 @@ h2.display.center{text-align:center;}
 <p>Opening directly onto the estate's upper terrace, the Cypress Suite offers a quieter, more playful expression of the property's indoor-outdoor design.</p>
 <p>Just beyond the double doors, suspended swings create an intimate space to slow down, settle in, and take in the surrounding Hill Country views.</p>
 <p>Effortless. Airy. Unexpectedly charming.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-vista"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -691,7 +704,7 @@ h2.display.center{text-align:center;}
 <p>With some of the clearest views on the property, the Horizon Suite is designed around light, openness, and the landscape beyond.</p>
 <p>Elegant double doors open directly onto the terrace, allowing the Hill Country to feel ever-present throughout the space. Calm and understated, the suite offers a quieter pace while remaining connected to the rhythm of the estate.</p>
 <p>Open skies. Unhurried mornings. Complete ease.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-cedar"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -706,7 +719,7 @@ h2.display.center{text-align:center;}
 <p>Set apart from the estate's primary bedroom wing, the Residence Suite offers a more expansive and independent atmosphere while remaining closely connected to the heart of the property.</p>
 <p>Designed with space, comfort, and flexibility in mind, the suite features an oversized layout, private bath, and direct access to the terrace beyond. Large windows and elevated views bring natural light into the space throughout the day.</p>
 <p>Relaxed, spacious, and quietly tucked away.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-connected"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -721,7 +734,7 @@ h2.display.center{text-align:center;}
 <p>Set within a quieter corner of the estate, the Juniper Suite offers a more relaxed and residential atmosphere while remaining fully connected to the experience of the property.</p>
 <p>Warm, understated, and intentionally comfortable, the suite is designed for couples who appreciate privacy, ease, and a slower rhythm throughout the weekend.</p>
 <p>Understated. Private. Effortlessly relaxed.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-havan"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -736,7 +749,7 @@ h2.display.center{text-align:center;}
 <p>Tucked into a quieter section of the estate, the Sage Suite offers a calm and comfortable retreat with an atmosphere that feels both intimate and understated.</p>
 <p>Thoughtfully designed for couples who value ease, privacy, and quiet luxury, the suite provides a softer, slower pace throughout the weekend.</p>
 <p>Warm light. Quiet mornings. Complete comfort.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <div class="modal-overlay" id="modal-r-loft"><div class="modal"><button class="modal-close" onclick="closeModal()">&#10005; Close</button>
 <div class="modal-photos">
@@ -751,7 +764,7 @@ h2.display.center{text-align:center;}
 <p>The Loft Suite is the estate's only upstairs accommodation, offering a quieter and more tucked-away atmosphere above the property below.</p>
 <p>Designed with a relaxed residential feel, the suite pairs generous sleeping space with warm natural light, soft textures, and a calming sense of separation from the main flow of the house. A ensuite bath completes the experience.</p>
 <p>Comfortable. Quiet. Effortlessly easy.</p>
-<a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" class="modal-apply">DM Jenn to Request</a></div></div>
+<span class="modal-reserved">Reserved</span></div></div>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src="" alt=""><button class="lb-close" onclick="closeLightbox()">&#10005; Close</button></div>
@@ -778,7 +791,7 @@ h2.display.center{text-align:center;}
   <div class="close-inner">
   <div class="close-word fade d1">Entact</div>
   <p class="close-sub fade d2">To touch within.</p>
-  <a class="close-btn fade d3" href="#suites">Request a Suite</a>
+  <span class="close-btn close-committed fade d3">Fully Committed</span>
   <p class="close-meta fade d3">Nine Couples &nbsp;·&nbsp; April 29 to May 2, 2027 &nbsp;·&nbsp; Inner Ring Only</p>
   </div>
 </section>
