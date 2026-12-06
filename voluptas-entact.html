@@ -291,6 +291,17 @@ h2.display.center{text-align:center;}
 .lb-close{position:absolute;top:20px;right:24px;background:none;border:none;color:rgba(247,244,239,.7);font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;}
 @media(max-width:960px){.rooms-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:760px){.rooms-grid,.modal-photos{grid-template-columns:1fr !important;}.modal{padding:56px 22px 32px;}}
+
+/* CLOSE WITH IMAGE */
+.close{background:#2a2c26 !important;min-height:92vh;display:flex;align-items:center;justify-content:center;padding:160px 32px 140px;}
+.close-bg{position:absolute;inset:0;background:url('images/entact-bluebonnets.jpg') center 12%/cover no-repeat;}
+.close-veil{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 48%,rgba(20,22,20,.45),transparent 75%),linear-gradient(to bottom,rgba(20,22,20,.35),rgba(20,22,20,.15) 45%,rgba(20,22,20,.55));}
+.close-inner{position:relative;z-index:2;}
+.close .close-word{color:#F7F4EF;margin-top:0;text-shadow:0 2px 30px rgba(0,0,0,.3);}
+.close .close-sub{color:rgba(247,244,239,.92);font-style:italic;}
+.close .close-btn{background:#F7F4EF;color:var(--ink);}
+.close .close-btn:hover{background:var(--sage);color:#fff;}
+.close .close-meta{color:rgba(247,244,239,.85);text-shadow:0 1px 10px rgba(0,0,0,.5);}
 </style>
 </head>
 <body>
@@ -470,9 +481,9 @@ h2.display.center{text-align:center;}
       <p class="lede">Food here is about care, not ceremony. One beautiful dinner to begin, then whatever your body asks for.</p>
     </div>
     <div class="nourish-grid">
-      <div class="meal fade d1"><div class="meal-photo"><img class="photo-img" src="images/dinner-table.jpg" alt="Dinner table on the deck overlooking the hills" loading="lazy"></div><div class="meal-body"><span class="meal-day">Thursday</span><h3>The Welcome Dinner</h3><p>Chef-prepared from Hill Country farms and growers. The one time everyone sits down together.</p><span class="pour">Champagne · Wine · Cold beer</span></div></div>
-      <div class="meal fade d2"><div class="meal-photo"><img class="photo-img" src="images/food-plated.jpg" alt="Light plate with citrus and radish" loading="lazy"></div><div class="meal-body"><span class="meal-day">Friday</span><h3>The Journey Table</h3><p>Fresh fruit, citrus, cool water and warm broth, laid out all day. Simple things that are easy to say yes to.</p><span class="pour">No alcohol</span></div></div>
-      <div class="meal fade d3"><div class="meal-photo"><img class="photo-img" src="images/food-spread.jpg" alt="Chef-prepared spread" loading="lazy"></div><div class="meal-body"><span class="meal-day">Saturday</span><h3>The Return Table</h3><p>An easy, help-yourself spread through the afternoon and into the evening. Eat when you are hungry, wherever you like.</p><span class="pour">A glass of wine, if you want one</span></div></div>
+      <div class="meal fade d1"><div class="meal-photo"><img class="photo-img" src="images/entact-toast.jpg" alt="A champagne toast outdoors" loading="lazy"></div><div class="meal-body"><span class="meal-day">Thursday</span><h3>The Welcome Dinner</h3><p>Chef-prepared from Hill Country farms and growers. The one time everyone sits down together.</p><span class="pour">Champagne · Wine · Cold beer</span></div></div>
+      <div class="meal fade d2"><div class="meal-photo"><img class="photo-img" src="images/entact-fruit.jpg" alt="A platter of fresh fruit" loading="lazy"></div><div class="meal-body"><span class="meal-day">Friday</span><h3>The Journey Table</h3><p>Fresh fruit, citrus, cool water and warm broth, laid out all day. Simple things that are easy to say yes to.</p><span class="pour">No alcohol</span></div></div>
+      <div class="meal fade d3"><div class="meal-photo"><img class="photo-img" src="images/entact-charcuterie.jpg" alt="A charcuterie board with cheeses, meats and bread" loading="lazy"></div><div class="meal-body"><span class="meal-day">Saturday</span><h3>The Return Table</h3><p>Charcuterie, cheeses, bread and fruit, laid out through the afternoon and into the evening. Eat when you are hungry, wherever you like.</p><span class="pour">Champagne · Wine · Cold beer</span></div></div>
     </div>
     <p class="nourish-note fade">Every dietary need accommodated.</p>
   </div>
@@ -753,7 +764,7 @@ h2.display.center{text-align:center;}
       <li><b>The Estate</b><span>Three nights in a private, gated luxury property. Pool, hot tub, cold plunge, sauna, terraces and grounds from Thursday at 4pm through Sunday at 11am.</span></li>
       <li><b>The Journey</b><span>A dedicated, professionally guided day on Friday, with a DJ through the night and preparation shared privately ahead of time.</span></li>
       <li><b>Nourishment</b><span>A chef-prepared welcome dinner Thursday. Light, nourishing food all day Friday. An easy, help-yourself table Saturday.</span></li>
-      <li><b>The Pour</b><span>Champagne, wine and beer at Thursday's welcome, and a glass on Saturday if you want one. Nothing on Friday. No bar, by design.</span></li>
+      <li><b>The Pour</b><span>Champagne, wine and cold beer at Thursday's welcome and again on Saturday. Nothing on Friday. No full bar, by design.</span></li>
       <li><b>The Return</b><span>A full day with nothing scheduled, so the weekend lands before you leave.</span></li>
       <li><b>The Company</b><span>Eight other Inner Ring couples who chose this for the same reason you did.</span></li>
     </ul>
@@ -762,11 +773,14 @@ h2.display.center{text-align:center;}
 
 <!-- CLOSE -->
 <section class="close">
-  <div class="ripple fade" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="close-bg" aria-hidden="true"></div>
+  <div class="close-veil" aria-hidden="true"></div>
+  <div class="close-inner">
   <div class="close-word fade d1">Entact</div>
   <p class="close-sub fade d2">To touch within.</p>
   <a class="close-btn fade d3" href="#suites">Request a Suite</a>
   <p class="close-meta fade d3">Nine Couples &nbsp;·&nbsp; April 29 to May 2, 2027 &nbsp;·&nbsp; Inner Ring Only</p>
+  </div>
 </section>
 
 <!-- FOOTER -->
