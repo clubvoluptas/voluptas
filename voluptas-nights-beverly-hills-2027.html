@@ -143,6 +143,23 @@ img{display:block}
 .vn-watch p:nth-child(4){margin-left:15%}
 .vn-watch p:nth-child(5){margin-left:20%;color:var(--gold-hi)}
 
+/* Damia, the night before */
+.vn-damia{padding-top:130px}
+.vn-damia-card{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:linear-gradient(135deg,#21100d 0%,#170a08 60%)}
+.vn-damia-card .img{flex:2 1 340px;min-height:620px;position:relative;overflow:hidden}
+.vn-damia-card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.vn-damia-card .txt{flex:3 1 440px;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.vn-damia-card .label{color:#e3b9a8}
+.vn-damia-card h2{font-size:clamp(52px,6vw,84px);line-height:1;letter-spacing:.14em}
+.vn-damia-card .sub{margin:0;font-family:var(--italic);font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--ivory)}
+.vn-damia-card p{margin:0;color:var(--muted)}
+.vn-damia-card .price{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.26em;color:var(--gold-hi)}
+.vn-damia-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:6px}
+.vn-damia-actions .vn-cta{min-height:56px;padding:0 34px;font-size:13px}
+.vn-damia-actions a.more{color:var(--ivory);text-decoration:none;border-bottom:1px solid rgba(227,185,168,.6);padding-bottom:2px}
+.vn-damia-actions a.more:hover{color:#e3b9a8}
+.vn-damia-card .fine{font-size:16px;color:var(--dim)}
+
 /* Attire + hotels */
 .vn-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:130px;padding-bottom:130px}
 .vn-card-row{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--lacquer)}
@@ -223,7 +240,9 @@ img{display:block}
   .vn-band::before{background:linear-gradient(90deg,rgba(17,8,7,.9) 0%,rgba(17,8,7,.6) 70%,rgba(17,8,7,.35) 100%)}
   .vn-watch>img{width:100%;opacity:.4}
   .vn-watch .inner{padding-top:110px;padding-bottom:110px}
-  .vn-attire .txt,.vn-hotels .txt{padding:40px 26px 44px}
+  .vn-attire .txt,.vn-hotels .txt,.vn-damia-card .txt{padding:40px 26px 44px}
+  .vn-damia{padding-top:90px}
+  .vn-damia-card .img{min-height:440px}
   .vn-hotels .img{aspect-ratio:auto;min-height:260px}
   .vn-hotels .img img{object-position:62% 50%}
   .vn-book .frame{padding:56px 22px 48px}
@@ -262,6 +281,19 @@ img{display:block}
 .vn-rate-price s{font-size:26px;color:var(--dim);margin-right:8px}
 .vn-rate-note{font-size:16px;color:var(--muted)}
 .vn-foot{margin:18px 0 0;font-size:15px;color:var(--dim);text-align:center}
+.vn-opts{display:flex;flex-direction:column;gap:12px;margin:0 0 30px}
+.vn-opt{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.vn-opt:hover{border-color:rgba(201,168,106,.6)}
+.vn-opt.on{border-color:var(--gold);background:rgba(201,168,106,.09)}
+.vn-opt input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;margin-top:4px;border:1px solid var(--gold);border-radius:50%;display:grid;place-content:center;cursor:pointer}
+.vn-opt input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.vn-opt input:focus-visible{outline:2px solid var(--ivory);outline-offset:2px}
+.vn-opt-body{flex:1;display:flex;flex-direction:column;gap:2px}
+.vn-opt-name{font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.vn-opt-price{font-family:var(--italic);font-size:34px;line-height:1.15;color:var(--ivory)}
+.vn-opt-price s{font-size:21px;color:var(--dim);margin-right:6px}
+.vn-opt-note{font-size:16px;line-height:1.45;color:var(--muted)}
+.vn-opts-note{margin:-18px 0 26px;font-size:15px;color:var(--muted);text-align:center}
 @media (max-width:560px){.vn-mcard{padding:44px 24px 28px}}
 [hidden]{display:none!important}
 </style>
@@ -415,6 +447,24 @@ img{display:block}
 </div>
 </section>
 
+<section class="wrap vn-damia" id="damia">
+<div class="vn-damia-card reveal">
+<div class="img"><img src="images/damia/hero.jpg" alt="A woman's bare back, a white sheet gathered at her waist, in warm low light" loading="lazy"></div>
+<div class="txt">
+<span class="label">The night before · For her</span>
+<h2 class="h-display">DAMIA</h2>
+<p class="sub">A Voluptas evening for women who desire women. Friday, January 15.</p>
+<p>Before the couples' night, the women's night. The door closes, the wine pours, and the evening belongs to the women of the Society. Arrivals between eight and nine. Carriages at two.</p>
+<span class="price">BOTH EVENINGS · $1,500 PER COUPLE</span>
+<div class="vn-damia-actions">
+<a href="#book" class="vn-cta" id="vn-request-both">RESERVE BOTH EVENINGS</a>
+<a class="more" href="damia.html" target="_blank" rel="noopener">Discover Damia &rarr;</a>
+</div>
+<p class="fine">Already reserved for Saturday? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">Message Jenn</a> to add Damia for $300. Questions about Damia? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>.</p>
+</div>
+</div>
+</section>
+
 <section class="wrap vn-cards">
 <div class="vn-card-row vn-attire reveal">
 <div class="img"><img src="images/nights-beverly-hills/attire.jpg" alt="A woman in a beaded backless gown, one hand in her hair, in warm golden light" loading="lazy"></div>
@@ -470,7 +520,7 @@ img{display:block}
 <span>Beverly Hills</span>
 </div>
 <a href="https://society.clubvoluptas.com/messages/" id="vn-request" class="vn-cta" target="_blank" rel="noopener">REQUEST YOUR INVITATION</a>
-<p class="vn-price">$1,200 PER COUPLE</p>
+<p class="vn-price">$1,200 PER COUPLE · WITH DAMIA, $1,500</p>
 <p class="vn-ask">A closer look first? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>. She reads every word.</p>
 </div>
 </div>
@@ -500,6 +550,7 @@ img{display:block}
 </div>
 <div id="vn-step-terms" hidden>
 <div id="vn-rate"></div>
+<div id="vn-opts" class="vn-opts" role="radiogroup" aria-label="Choose your evenings" hidden></div>
 <h2 class="vn-title">Before you step in</h2>
 <p class="vn-intro">A few understandings we share with every couple in the room.</p>
 <form id="vn-form">
@@ -508,6 +559,8 @@ img{display:block}
 <label class="vn-check"><input type="checkbox" required> <span>Discretion is absolute. Who we see and what we see stays with us. No photos, no names, no stories.</span></label>
 <label class="vn-check"><input type="checkbox" required> <span>After payment, we will both sign the participant agreement. Our place is held once it is signed.</span></label>
 <label class="vn-check"><input type="checkbox" required> <span>On the payment receipt, we will look for the link at the top that reads <strong class="vn-strong">Continue to sign the agreement</strong> and click it.</span></label>
+<label class="vn-check" data-only="bundle" hidden><input type="checkbox"> <span>We understand Damia is an adult evening for women who desire women, with erotic and sexual elements, and she chooses her own level of participation, moment by moment.</span></label>
+<label class="vn-check" data-only="bundle" hidden><input type="checkbox"> <span>After payment, Jenn will reach out privately with the Damia details.</span></label>
 <a class="vn-go" id="vn-go" href="#" aria-disabled="true">CONTINUE TO PAYMENT</a>
 </form>
 </div>
@@ -519,53 +572,102 @@ img{display:block}
 /* VOLUPTAS NIGHTS BOOKING
    Request your invitation -> Society email -> counter.clubvoluptas.com/api/nights-check
      not in the Society -> asked to use the email they sign in with
-     member             -> their rate ($1,080 for The Inner Ring (2026 tiers) paywall, otherwise $1,200)
-                           -> the checklist -> the matching Authorize.net link from the server
+     member             -> two checks in parallel: Voluptas Nights alone, and Nights + Damia
+                           ($1,200 / $1,500, or $1,080 / $1,380 for The Inner Ring (2026 tiers) paywall)
+                           -> choose the evenings -> the checklist -> the matching Authorize.net link from the server
    The payment links live on the server, never in this page.
-   This event's key must exist on the server: beverly-hills-2027-01-16 */
+   These event keys must exist on the server: beverly-hills-2027-01-16, damia-nights-beverly-hills-2027 */
 var VN_EVENT = "beverly-hills-2027-01-16";
+var VN_BUNDLE_EVENT = "damia-nights-beverly-hills-2027";
 var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
 (function(){
-  var m=document.getElementById('vn-modal'), req=document.getElementById('vn-request');
+  var m=document.getElementById('vn-modal');
   var stepEmail=document.getElementById('vn-step-email'), stepTerms=document.getElementById('vn-step-terms');
   var emailForm=document.getElementById('vn-email-form'), emailIn=document.getElementById('vn-email');
   var emailGo=document.getElementById('vn-email-go'), msg=document.getElementById('vn-msg');
-  var rateBox=document.getElementById('vn-rate'), go=document.getElementById('vn-go');
-  var boxes=m.querySelectorAll('#vn-form input[type=checkbox]'), last=null, verified=null;
+  var rateBox=document.getElementById('vn-rate'), optsBox=document.getElementById('vn-opts'), go=document.getElementById('vn-go');
+  var kicker=m.querySelector('.vn-kicker');
+  var allBoxes=Array.prototype.slice.call(m.querySelectorAll('#vn-form input[type=checkbox]'));
+  var bundleLabels=Array.prototype.slice.call(m.querySelectorAll('#vn-form [data-only="bundle"]'));
+  var last=null, results=null, choice='nights', wanted='nights';
 
   function fmt(n){return '$'+Number(n).toLocaleString('en-US');}
+  function activeBoxes(){return allBoxes.filter(function(b){return !b.closest('label').hidden;});}
   function show(step){
     stepEmail.hidden = step!=='email'; stepTerms.hidden = step!=='terms';
     m.querySelector('.vn-mcard').scrollTop=0;
-    setTimeout(function(){ (step==='email'?emailIn:boxes[0]).focus(); },50);
+    setTimeout(function(){ if(step==='email'){emailIn.focus();} else { var f=optsBox.hidden?activeBoxes()[0]:optsBox.querySelector('input:checked'); if(f)f.focus(); } },50);
   }
   function sync(){
-    var ok=verified && Array.prototype.every.call(boxes,function(b){return b.checked});
+    var r=results&&results[choice];
+    var ok=!!(r&&r.link) && activeBoxes().every(function(b){return b.checked});
     go.setAttribute('aria-disabled',ok?'false':'true');
   }
-  function open(e){
+  function applyChoice(c){
+    choice=c;
+    var r=results[c];
+    var bundle=(c==='bundle');
+    bundleLabels.forEach(function(l){ l.hidden=!bundle; l.querySelector('input').required=bundle; if(!bundle) l.querySelector('input').checked=false; });
+    kicker.textContent = bundle ? 'VOLUPTAS NIGHTS + DAMIA · BEVERLY HILLS' : 'VOLUPTAS NIGHTS · BEVERLY HILLS';
+    go.href=r.link; go.textContent='CONTINUE TO PAYMENT · '+fmt(r.price);
+    Array.prototype.forEach.call(optsBox.querySelectorAll('.vn-opt'),function(el){ el.classList.toggle('on', el.getAttribute('data-opt')===c); });
+    sync();
+  }
+  function priceHtml(r,full){
+    return r.rate==='inner' ? '<s>'+fmt(full)+'</s> '+fmt(r.price) : fmt(r.price);
+  }
+  function render(){
+    var n=results.nights, b=results.bundle, inner=(n.rate==='inner');
+    if(b && b.link){
+      rateBox.className=''; rateBox.innerHTML='';
+      optsBox.hidden=false;
+      optsBox.innerHTML=
+        '<label class="vn-opt" data-opt="nights"><input type="radio" name="vn-opt" value="nights"><span class="vn-opt-body">'+
+          '<span class="vn-opt-name">VOLUPTAS NIGHTS · SATURDAY</span>'+
+          '<span class="vn-opt-price">'+priceHtml(n,1200)+'</span>'+
+          '<span class="vn-opt-note">Per couple. The women’s afternoon and the night.</span></span></label>'+
+        '<label class="vn-opt" data-opt="bundle"><input type="radio" name="vn-opt" value="bundle"><span class="vn-opt-body">'+
+          '<span class="vn-opt-name">VOLUPTAS NIGHTS + DAMIA · FRIDAY AND SATURDAY</span>'+
+          '<span class="vn-opt-price">'+priceHtml(b,1500)+'</span>'+
+          '<span class="vn-opt-note">Per couple. Damia for her on Friday, then Voluptas Nights together on Saturday.</span></span></label>'+
+        (inner?'<p class="vn-opts-note">Your Inner Ring membership takes ten percent off Voluptas Nights.</p>':'');
+      Array.prototype.forEach.call(optsBox.querySelectorAll('input[name=vn-opt]'),function(i){
+        i.addEventListener('change',function(){ if(i.checked) applyChoice(i.value); });
+      });
+      var start=(wanted==='bundle')?'bundle':'nights';
+      optsBox.querySelector('input[value='+start+']').checked=true;
+      applyChoice(start);
+    } else {
+      optsBox.hidden=true; optsBox.innerHTML='';
+      if(inner){
+        rateBox.className='vn-rate vn-rate-inner';
+        rateBox.innerHTML='<span class="vn-rate-label">YOUR INNER RING RATE</span>'+
+          '<span class="vn-rate-price"><s>$1,200</s> '+fmt(n.price)+'</span>'+
+          '<span class="vn-rate-note">Per couple. Your Inner Ring membership takes ten percent off.</span>';
+      } else {
+        rateBox.className='vn-rate';
+        rateBox.innerHTML='<span class="vn-rate-label">YOUR PLACE IS CONFIRMED</span>'+
+          '<span class="vn-rate-price">'+fmt(n.price)+'</span>'+
+          '<span class="vn-rate-note">Per couple.</span>';
+      }
+      if(wanted==='bundle'){
+        rateBox.innerHTML+='<span class="vn-rate-note">Damia reservations open shortly. Message Jenn in the Society to add it.</span>';
+      }
+      applyChoice('nights');
+    }
+  }
+  function open(e,want){
     if(e)e.preventDefault();
+    wanted=want||'nights';
     last=document.activeElement; m.classList.add('open'); document.body.style.overflow='hidden';
-    show(verified?'terms':'email');
+    if(results){ allBoxes.forEach(function(b){b.checked=false}); render(); show('terms'); }
+    else show('email');
   }
   function close(){m.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
 
-  function confirmRate(d){
-    verified=d;
-    go.href=d.link;
-    go.textContent='CONTINUE TO PAYMENT · '+fmt(d.price);
-    if(d.rate==='inner'){
-      rateBox.className='vn-rate vn-rate-inner';
-      rateBox.innerHTML='<span class="vn-rate-label">YOUR INNER RING RATE</span>'+
-        '<span class="vn-rate-price"><s>$1,200</s> '+fmt(d.price)+'</span>'+
-        '<span class="vn-rate-note">Per couple. Your Inner Ring membership takes ten percent off.</span>';
-    } else {
-      rateBox.className='vn-rate';
-      rateBox.innerHTML='<span class="vn-rate-label">YOUR PLACE IS CONFIRMED</span>'+
-        '<span class="vn-rate-price">'+fmt(d.price)+'</span>'+
-        '<span class="vn-rate-note">Per couple.</span>';
-    }
-    boxes.forEach(function(b){b.checked=false}); sync(); show('terms');
+  function check(email,ev){
+    return fetch(VN_CHECK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,event:ev})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});});
   }
 
   emailForm.addEventListener('submit',function(e){
@@ -573,20 +675,27 @@ var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
     var email=emailIn.value.trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent='Enter the email you use for the Society.'; return; }
     msg.textContent=''; emailGo.classList.add('busy'); emailGo.textContent='CHECKING';
-    fetch(VN_CHECK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,event:VN_EVENT})})
-      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+    var bundleCheck=check(email,VN_BUNDLE_EVENT).catch(function(){return null;});
+    check(email,VN_EVENT)
       .then(function(res){
         if(!res.ok||!res.d||!res.d.ok) throw new Error('check failed');
         if(!res.d.found){ msg.textContent='We do not see that email in the Society. Use the one you sign in with.'; return; }
         if(!res.d.link) throw new Error('no link');
-        confirmRate(res.d);
+        return bundleCheck.then(function(bres){
+          var b=(bres&&bres.ok&&bres.d&&bres.d.ok&&bres.d.found&&bres.d.link)?bres.d:null;
+          results={nights:res.d,bundle:b};
+          allBoxes.forEach(function(x){x.checked=false}); render(); show('terms');
+        });
       })
       .catch(function(){ msg.textContent='We could not confirm that just now. Try again in a moment, or DM Jenn in the Society.'; })
       .then(function(){ emailGo.classList.remove('busy'); emailGo.textContent='CONTINUE'; });
   });
 
-  req.removeAttribute('target'); req.setAttribute('href','#'); req.addEventListener('click',open);
-  boxes.forEach(function(b){b.addEventListener('change',sync)});
+  var req=document.getElementById('vn-request');
+  req.removeAttribute('target'); req.setAttribute('href','#'); req.addEventListener('click',function(e){open(e,'nights');});
+  var both=document.getElementById('vn-request-both');
+  both.setAttribute('href','#'); both.addEventListener('click',function(e){open(e,'bundle');});
+  allBoxes.forEach(function(b){b.addEventListener('change',sync)});
   m.querySelector('[data-vn-close]').addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
