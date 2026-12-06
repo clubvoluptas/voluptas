@@ -301,6 +301,8 @@ a{color:#d9bf6a}a:hover{color:#f3ead7}
 <a href="https://society.clubvoluptas.com/messages/" id="vn-request" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0 48px; background: #B8972A; color: #0b0907; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 600; font-size: 16px; letter-spacing: 0.2em">REQUEST YOUR INVITATION</a>
 <p style="margin: -12px 0 0; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.2em; color: #a99f8c">$1,200 PER COUPLE</p>
 
+<p style="margin: 10px 0 0; font-size: 18px; color: #d9cfbd">A $200 deposit holds your place. The balance is due by Tuesday, September 14, 2027.</p>
+
 <p style="margin: 8px 0 0; font-size: 17px; color: #a99f8c">A closer look first? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>. She reads every word.</p>
 </div>
 </div>
@@ -339,9 +341,10 @@ a{color:#d9bf6a}a:hover{color:#f3ead7}
 <label class="vn-check"><input type="checkbox" required> <span>We are a married couple, both members of the Society, and both 21 or older.</span></label>
 <label class="vn-check"><input type="checkbox" required> <span>We understand this is an adult evening with erotic elements, and each of us chooses our own level of participation.</span></label>
 <label class="vn-check"><input type="checkbox" required> <span>Discretion is absolute. Who we see and what we see stays with us. No photos, no names, no stories.</span></label>
-<label class="vn-check"><input type="checkbox" required> <span>After payment, we will both sign the participant agreement. Our place is held once it is signed.</span></label>
-<label class="vn-check"><input type="checkbox" required> <span>On the payment receipt, we will look for the link at the top that reads <strong class="vn-strong">Continue to sign the agreement</strong> and click it.</span></label>
-<a class="vn-go" id="vn-go" href="#" aria-disabled="true">CONTINUE TO PAYMENT</a>
+<label class="vn-check"><input type="checkbox" required> <span>After our $200 deposit, we will both sign the participant agreement. Our place is held once it is signed.</span></label>
+<label class="vn-check"><input type="checkbox" required> <span>We understand the balance of our rate is due by Tuesday, September 14, 2027.</span></label>
+<label class="vn-check"><input type="checkbox" required> <span>On the deposit receipt, we will look for the link at the top that reads <strong class="vn-strong">Continue to sign the agreement</strong> and click it.</span></label>
+<a class="vn-go" id="vn-go" href="#" aria-disabled="true">PAY THE $200 DEPOSIT</a>
 </form>
 </div>
 <p class="vn-foot">Questions first? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>.</p>
@@ -355,6 +358,8 @@ a{color:#d9bf6a}a:hover{color:#f3ead7}
                            -> the checklist -> the matching Authorize.net link from the server
    The payment links live on the server, never in this page. */
 var VN_EVENT = "manhattan-2027-11-13";
+var VN_DEPOSIT = 200;
+var VN_BALANCE_DUE = "Tuesday, September 14, 2027";
 var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
 (function(){
   var m=document.getElementById('vn-modal'), req=document.getElementById('vn-request');
@@ -384,17 +389,18 @@ var VN_CHECK_URL = "https://counter.clubvoluptas.com/api/nights-check";
   function confirmRate(d){
     verified=d;
     go.href=d.link;
-    go.textContent='CONTINUE TO PAYMENT · '+fmt(d.price);
+    go.textContent='PAY THE '+fmt(VN_DEPOSIT)+' DEPOSIT';
+    var bal='A '+fmt(VN_DEPOSIT)+' deposit holds your place today. The '+fmt(d.price-VN_DEPOSIT)+' balance is due by '+VN_BALANCE_DUE+'.';
     if(d.rate==='inner'){
       rateBox.className='vn-rate vn-rate-inner';
       rateBox.innerHTML='<span class="vn-rate-label">YOUR INNER RING RATE</span>'+
         '<span class="vn-rate-price"><s>$1,200</s> '+fmt(d.price)+'</span>'+
-        '<span class="vn-rate-note">Per couple. Your Inner Ring membership takes ten percent off.</span>';
+        '<span class="vn-rate-note">Per couple, ten percent off for the Inner Ring. '+bal+'</span>';
     } else {
       rateBox.className='vn-rate';
-      rateBox.innerHTML='<span class="vn-rate-label">YOUR PLACE IS CONFIRMED</span>'+
+      rateBox.innerHTML='<span class="vn-rate-label">YOUR RATE</span>'+
         '<span class="vn-rate-price">'+fmt(d.price)+'</span>'+
-        '<span class="vn-rate-note">Per couple.</span>';
+        '<span class="vn-rate-note">Per couple. '+bal+'</span>';
     }
     boxes.forEach(function(b){b.checked=false}); sync(); show('terms');
   }
