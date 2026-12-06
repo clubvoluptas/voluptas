@@ -64,36 +64,8 @@
     html { scroll-behavior: auto; }
   }
 
-  /* ============ PASSWORD GATE ============ */
-  #gate {
-    position: fixed; inset: 0; background: var(--linen); z-index: 1000;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px;
-  }
-  #gate .gate-logo { width: 100px; height: 100px; object-fit: contain; margin-bottom: 40px; opacity: 0.92; }
-  #gate .gate-label {
-    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.35em;
-    color: var(--dust); text-transform: uppercase; margin-bottom: 20px;
-  }
-  #gate input[type="password"] {
-    background: transparent; border: none; border-bottom: 1px solid var(--gold);
-    color: var(--tobacco); font-family: 'Cormorant Garamond', serif; font-size: 20px;
-    letter-spacing: 0.1em; text-align: center; width: 280px; padding: 12px 0; outline: none; transition: border-color 0.3s;
-  }
-  #gate input[type="password"]:focus { border-bottom-color: var(--gold-deep); }
-  #gate input[type="password"]::placeholder { color: var(--dust); font-size: 14px; letter-spacing: 0.2em; }
-  #gate .gate-error {
-    margin-top: 20px; font-size: 13px; letter-spacing: 0.15em; color: var(--oxblood);
-    opacity: 0; transition: opacity 0.3s; font-style: italic;
-  }
-  #gate .gate-error.visible { opacity: 1; }
-  #gate .gate-hint {
-    margin-top: 48px; font-size: 12px; letter-spacing: 0.12em; color: var(--dust);
-    font-style: italic; text-align: center;
-  }
-
   /* ============ MAIN CONTENT ============ */
-  #content { display: none; opacity: 0; transition: opacity 1.2s ease; }
-  #content.visible { display: block; opacity: 1; }
+  #content { display: block; }
 
   .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
   .fade-in.appeared { opacity: 1; transform: translateY(0); }
@@ -444,16 +416,6 @@
 </head>
 <body>
 
-<!-- ============================================================
-     PASSWORD GATE. Key set to: hiddentrack
-     ============================================================ -->
-<div id="gate">
-  <img class="gate-logo" src="https://clubvoluptas.com/images/Logo.png" alt="">
-  <div class="gate-label">Enter the Key</div>
-  <input type="password" id="keyInput" placeholder="&middot; &middot; &middot; &middot; &middot; &middot;" autocomplete="off" autofocus aria-label="Enter the key">
-  <div class="gate-error" id="gateError">This key does not fit this door.</div>
-  <div class="gate-hint">This page is private. It exists for you, and only you.</div>
-</div>
 
 <!-- ============================================================ MAIN CONTENT ============================================================ -->
 <div id="content">
@@ -779,37 +741,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-  /* ===== PASSWORD GATE ===== */
-  var CORRECT_KEY = 'hiddentrack';
-
-  var keyInput = document.getElementById('keyInput');
-  var gateError = document.getElementById('gateError');
-  var gate = document.getElementById('gate');
-  var content = document.getElementById('content');
-
-  keyInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') checkKey(); });
-  keyInput.addEventListener('input', function() {
-    gateError.classList.remove('visible');
-    if (this.value === CORRECT_KEY) checkKey();
-  });
-
-  function checkKey() {
-    if (keyInput.value === CORRECT_KEY) {
-      gate.style.opacity = '0';
-      gate.style.transition = 'opacity 0.8s ease';
-      setTimeout(function() {
-        gate.style.display = 'none';
-        content.style.display = 'block';
-        setTimeout(function() { content.classList.add('visible'); initFadeIns(); }, 50);
-      }, 800);
-    } else {
-      gateError.classList.add('visible');
-      keyInput.value = '';
-      keyInput.style.borderBottomColor = '#6b2c2a';
-      setTimeout(function() { keyInput.style.borderBottomColor = ''; }, 1000);
-    }
-  }
-
   /* ===== FADE INS ===== */
   function initFadeIns() {
     var els = document.querySelectorAll('.fade-in');
@@ -820,6 +751,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
     els.forEach(function(el, i) { el.style.transitionDelay = (i % 4) * 0.07 + 's'; obs.observe(el); });
   }
+  initFadeIns();
 
   /* ===== INNER RING CHECK + NDA / PAYMENT FLOW =====
      Accept Invitation -> Society email -> ring-check:
