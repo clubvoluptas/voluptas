@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://clubvoluptas.com/voluptas-nights-beverly-hills-2027.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#110807;      /* oxblood black */
@@ -143,22 +143,27 @@ img{display:block}
 .vn-watch p:nth-child(4){margin-left:15%}
 .vn-watch p:nth-child(5){margin-left:20%;color:var(--gold-hi)}
 
-/* Damia, the night before */
-.vn-damia{padding-top:130px}
-.vn-damia-card{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:linear-gradient(135deg,#21100d 0%,#170a08 60%)}
-.vn-damia-card .img{flex:2 1 340px;min-height:620px;position:relative;overflow:hidden}
-.vn-damia-card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.vn-damia-card .txt{flex:3 1 440px;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:20px}
-.vn-damia-card .label{color:#e3b9a8}
-.vn-damia-card h2{font-size:clamp(52px,6vw,84px);line-height:1;letter-spacing:.14em}
-.vn-damia-card .sub{margin:0;font-family:var(--italic);font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--ivory)}
-.vn-damia-card p{margin:0;color:var(--muted)}
-.vn-damia-card .price{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.26em;color:var(--gold-hi)}
-.vn-damia-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:6px}
-.vn-damia-actions .vn-cta{min-height:56px;padding:0 34px;font-size:13px}
-.vn-damia-actions a.more{color:var(--ivory);text-decoration:none;border-bottom:1px solid rgba(227,185,168,.6);padding-bottom:2px}
-.vn-damia-actions a.more:hover{color:#e3b9a8}
-.vn-damia-card .fine{font-size:16px;color:var(--dim)}
+/* Damia, the night before: a light coda in Damia's own palette */
+.vn-damia{--milk:#FBF8F3;--cream:#F4EDE3;--blush:#F2E1DA;--blush-deep:#E3C3B8;--rose:#A9746A;--honey:#B38546;--dink:#3B2B26;--dumber:#76615A;
+  background:linear-gradient(180deg,var(--cream) 0%,var(--milk) 55%,#fbf3ef 100%);color:var(--dink);padding:120px 0 128px;position:relative}
+.vn-damia::before{content:"";position:absolute;left:50%;top:0;width:1px;height:64px;background:var(--honey);opacity:.6}
+.vn-damia-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:center;max-width:1120px}
+.vn-damia .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 30px 70px rgba(118,97,90,.18);background:var(--blush)}
+.vn-damia .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.vn-damia .txt{display:flex;flex-direction:column;gap:20px}
+.vn-damia .dl{font-family:var(--label);font-weight:400;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--honey)}
+.vn-damia h2{margin:0;font-family:var(--italic);font-weight:300;font-size:clamp(56px,7vw,92px);line-height:1;letter-spacing:.22em;color:var(--dink)}
+.vn-damia .sub{margin:0;font-family:var(--italic);font-style:italic;font-size:clamp(23px,2.3vw,29px);line-height:1.3;color:var(--rose)}
+.vn-damia p{margin:0;color:var(--dumber)}
+.vn-damia .dprice{font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dink)}
+.vn-damia-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:6px}
+.vn-damia .dbtn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:var(--dink);color:var(--milk);text-decoration:none;font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.28em;border:1px solid var(--dink);transition:background .3s,color .3s}
+.vn-damia .dbtn:hover{background:transparent;color:var(--dink)}
+.vn-damia a.more{color:var(--dink);text-decoration:none;border-bottom:1px solid var(--blush-deep);padding-bottom:2px}
+.vn-damia a.more:hover{color:var(--rose)}
+.vn-damia .fine{font-size:16px;color:var(--dumber)}
+.vn-damia .fine a{color:var(--rose)}
+@media (max-width:860px){.vn-damia-grid{grid-template-columns:minmax(0,1fr);gap:48px}.vn-damia .arch{max-width:360px;width:100%;margin:0 auto}.vn-damia{padding:96px 0 104px}}
 
 /* Attire + hotels */
 .vn-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:130px;padding-bottom:130px}
@@ -240,9 +245,7 @@ img{display:block}
   .vn-band::before{background:linear-gradient(90deg,rgba(17,8,7,.9) 0%,rgba(17,8,7,.6) 70%,rgba(17,8,7,.35) 100%)}
   .vn-watch>img{width:100%;opacity:.4}
   .vn-watch .inner{padding-top:110px;padding-bottom:110px}
-  .vn-attire .txt,.vn-hotels .txt,.vn-damia-card .txt{padding:40px 26px 44px}
-  .vn-damia{padding-top:90px}
-  .vn-damia-card .img{min-height:440px}
+  .vn-attire .txt,.vn-hotels .txt{padding:40px 26px 44px}
   .vn-hotels .img{aspect-ratio:auto;min-height:260px}
   .vn-hotels .img img{object-position:62% 50%}
   .vn-book .frame{padding:56px 22px 48px}
@@ -447,24 +450,6 @@ img{display:block}
 </div>
 </section>
 
-<section class="wrap vn-damia" id="damia">
-<div class="vn-damia-card reveal">
-<div class="img"><img src="images/damia/hero.jpg" alt="A woman's bare back, a white sheet gathered at her waist, in warm low light" loading="lazy"></div>
-<div class="txt">
-<span class="label">The night before · For her</span>
-<h2 class="h-display">DAMIA</h2>
-<p class="sub">A Voluptas evening for women who desire women. Friday, January 15.</p>
-<p>Before the couples' night, the women's night. The door closes, the wine pours, and the evening belongs to the women of the Society. Arrivals between eight and nine. Carriages at two.</p>
-<span class="price">BOTH EVENINGS · $1,500 PER COUPLE</span>
-<div class="vn-damia-actions">
-<a href="#book" class="vn-cta" id="vn-request-both">RESERVE BOTH EVENINGS</a>
-<a class="more" href="damia.html" target="_blank" rel="noopener">Discover Damia &rarr;</a>
-</div>
-<p class="fine">Already reserved for Saturday? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">Message Jenn</a> to add Damia for $300. Questions about Damia? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>.</p>
-</div>
-</div>
-</section>
-
 <section class="wrap vn-cards">
 <div class="vn-card-row vn-attire reveal">
 <div class="img"><img src="images/nights-beverly-hills/attire.jpg" alt="A woman in a beaded backless gown, one hand in her hair, in warm golden light" loading="lazy"></div>
@@ -522,6 +507,24 @@ img{display:block}
 <a href="https://society.clubvoluptas.com/messages/" id="vn-request" class="vn-cta" target="_blank" rel="noopener">REQUEST YOUR INVITATION</a>
 <p class="vn-price">$1,200 PER COUPLE · WITH DAMIA, $1,500</p>
 <p class="vn-ask">A closer look first? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>. She reads every word.</p>
+</div>
+</div>
+</section>
+
+<section class="vn-damia" id="damia">
+<div class="wrap vn-damia-grid">
+<div class="arch reveal"><img src="images/damia/hero.jpg" alt="A woman's bare back, a white sheet gathered at her waist, in warm low light" loading="lazy"></div>
+<div class="txt reveal">
+<span class="dl">The night before · For her</span>
+<h2>DAMIA</h2>
+<p class="sub">A Voluptas evening for women who desire women. Friday, January 15.</p>
+<p>If she would like to begin a night early, the women gather first. The door closes, the wine pours, and the evening belongs to the women of the Society. Arrivals between eight and nine. Carriages at two.</p>
+<span class="dprice">Both evenings · $1,500 per couple</span>
+<div class="vn-damia-actions">
+<a href="#book" class="dbtn" id="vn-request-both">RESERVE BOTH EVENINGS</a>
+<a class="more" href="damia.html" target="_blank" rel="noopener">Learn more about Damia &rarr;</a>
+</div>
+<p class="fine">Already reserved for Saturday? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">Message Jenn</a> to add Damia for $300. Questions? <a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener">DM Jenn in the Society</a>.</p>
 </div>
 </div>
 </section>
