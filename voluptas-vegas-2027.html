@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Voluptas Experience · Las Vegas</title>
+<!-- share preview (iMessage, WhatsApp, Slack, social) -->
+<meta name="description" content="A private invitation. Las Vegas, September 2027.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Club Voluptas">
+<meta property="og:title" content="The Voluptas Experience · Las Vegas">
+<meta property="og:description" content="The House Always Wins. A private invitation for members of the Society. September 2027.">
+<meta property="og:url" content="https://clubvoluptas.com/voluptas-vegas-2027.html">
+<meta property="og:image" content="https://clubvoluptas.com/images/vegas-2027/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Las Vegas Strip at blue hour, seen from above.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://clubvoluptas.com/images/vegas-2027/share.jpg">
+<link rel="icon" type="image/png" href="images/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   THE VOLUPTAS EXPERIENCE · LAS VEGAS · THE HOUSE ALWAYS WINS
+   Palette: Las Vegas at blue hour. Champagne and ivory for the day,
+   dusk lavender and rose from the sky over Spring Mountain, a midnight
+   ink for the one dark room, gold from the Strip, and mask red.
+   ===================================================================== */
+:root{
+  --paper:#fbf8f3;      /* lifted surfaces */
+  --ivory:#f6f0e7;      /* page base */
+  --champagne:#eee4d4;  /* alternate band */
+  --dusk:#ebe3e5;       /* blue-hour blush */
+  --lav:#d8d0dc;        /* lavender line */
+  --ink:#191d2c;        /* midnight, the High-Limit Room */
+  --ink-2:#212638;
+  --ink-line:#353b52;
+  --text:#2b2630;
+  --muted:#6b6271;
+  --soft:#8f8794;
+  --gold:#a7843f;
+  --gold-deep:#86672c;
+  --gold-hi:#dcc08a;
+  --rose:#b07670;
+  --red:#a01e25;
+  --night-text:#e9e2d8;
+  --night-muted:#aaa4b6;
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --italic:"Cormorant Garamond",Garamond,Georgia,serif;
+  --body:"EB Garamond",Garamond,Georgia,serif;
+  --label:"Lato","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--text);font-family:var(--body);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:var(--gold-deep)}
+a:hover{color:var(--text)}
+.wrap{max-width:1320px;margin:0 auto;padding-left:32px;padding-right:32px}
+.narrow{max-width:720px;margin:0 auto;padding-left:28px;padding-right:28px}
+.label{font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.suit{font-family:var(--body);font-size:15px;letter-spacing:0;margin-right:12px;vertical-align:1px}
+.suit.r{color:var(--red)}
+.h-display{margin:0;font-family:var(--display);font-weight:400;font-variation-settings:'opsz' 28;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.h-italic{margin:0;font-family:var(--italic);font-style:italic;font-weight:400;color:var(--text)}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:22px}
+
+/* fade-in (content stays visible if JS is off) */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:min(100vh,1000px);display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:saturate(1.08) contrast(1.04)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(25,29,44,.62) 0%,rgba(25,29,44,.06) 16%,rgba(25,29,44,0) 34%,rgba(25,29,44,.5) 56%,rgba(25,29,44,.9) 80%,rgba(25,29,44,.97) 100%),
+  linear-gradient(90deg,rgba(25,29,44,.55) 0%,rgba(25,29,44,.22) 40%,rgba(25,29,44,0) 66%)}
+.hero-top{position:absolute;left:0;right:0;top:0;z-index:3}
+.hero-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:34px}
+.mark{display:inline-flex;flex-direction:column;align-items:center;gap:6px;line-height:1;text-decoration:none}
+.mark-word{font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:.42em;margin-right:-.42em;color:#fff}
+.mark-sub{display:flex;align-items:center;gap:10px;align-self:stretch}
+.mark-sub i{flex:1 1 auto;height:1px;background:rgba(220,192,138,.7)}
+.mark-sub span{font-family:var(--italic);font-style:italic;font-size:16px;letter-spacing:.24em;margin-right:-.24em;color:var(--gold-hi)}
+.hero-nav .label{color:#fff;opacity:.85}
+.hero-copy{position:relative;z-index:2;width:100%;padding-top:220px;padding-bottom:104px;display:flex;flex-direction:column;gap:24px}
+.kick{display:flex;align-items:center;gap:16px}
+.kick i{flex:0 0 48px;height:1px;background:var(--gold-hi)}
+.kick .label{color:var(--gold-hi)}
+.hero h1{margin:0;font-family:var(--display);font-weight:500;font-variation-settings:'opsz' 28;font-size:clamp(52px,9.6vw,152px);line-height:.92;letter-spacing:.05em;
+  background:linear-gradient(180deg,#fbf1dd 0%,#e7cd96 50%,#b38a48 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tagline{font-family:var(--italic);font-style:italic;font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.15;color:#fff}
+.hero .when{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:#fff;opacity:.85;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero .when b{width:5px;height:5px;transform:rotate(45deg);background:var(--gold-hi);display:inline-block}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);border-top:1px solid var(--ink-line);overflow:hidden;padding:20px 0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.track{display:flex;width:max-content;animation:marquee 70s linear infinite}
+.track span{white-space:nowrap;font-family:var(--display);font-size:15.5px;letter-spacing:.3em;color:var(--night-text);padding-right:0}
+.track b{font-weight:400;color:var(--gold-hi);padding:0 26px}
+.track b.r{color:#d0494f}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* ============ LETTER ============ */
+.letter{background:var(--ivory);padding:130px 0 120px}
+.letter .label{display:block;margin-bottom:34px}
+.letter p{font-size:20px;color:var(--text)}
+.letter p+p{margin-top:24px}
+.letter .first::first-letter{font-family:var(--display);float:left;font-size:76px;line-height:.82;padding:8px 14px 0 0;color:var(--gold)}
+.pull{margin:68px auto 0;max-width:900px;text-align:center;padding:0 28px}
+.pull .rule{display:block;width:1px;height:56px;background:var(--gold);margin:0 auto 36px}
+.pull p{font-family:var(--italic);font-style:italic;font-size:clamp(32px,4vw,52px);line-height:1.18;color:var(--text)}
+.pull small{display:block;margin-top:26px;font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
+
+/* ============ THE HAND (three cards) ============ */
+.hand{background:linear-gradient(180deg,var(--ivory) 0%,var(--dusk) 100%);padding:40px 0 140px}
+.hand-head{text-align:center;margin-bottom:56px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.hand-head h2{font-size:clamp(30px,3.4vw,44px);line-height:1.15}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pcard{position:relative;display:block;text-decoration:none;color:inherit;background:var(--paper);padding:14px;border-radius:14px;box-shadow:0 30px 60px rgba(43,38,48,.10),0 2px 0 rgba(255,255,255,.6) inset;transition:transform .6s ease,box-shadow .6s ease}
+.pcard:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 40px 70px rgba(43,38,48,.16)}
+.pcard .inner{position:relative;border:1px solid rgba(167,132,63,.45);border-radius:8px;overflow:hidden}
+.pcard .pic{position:relative;aspect-ratio:4/5;overflow:hidden}
+.pcard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease}
+.pcard:hover .pic img{transform:scale(1.05)}
+.pcard .pip{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;line-height:1;font-family:var(--display);font-size:22px;color:var(--text);background:rgba(251,248,243,.92);padding:10px 9px 8px;border-radius:4px}
+.pcard .pip span{font-family:var(--body);font-size:18px;margin-top:3px}
+.pcard .pip.tl{left:12px;top:12px}
+.pcard .pip.br{right:12px;bottom:12px;transform:rotate(180deg)}
+.pcard .pip.red{color:var(--red)}
+.pcard .cap{padding:26px 22px 26px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.pcard .cap h3{margin:0;font-family:var(--italic);font-style:italic;font-weight:400;font-size:32px;line-height:1.1}
+.pcard .cap p{font-size:17px;color:var(--muted)}
+
+/* ============ MOVEMENT (light) ============ */
+.move{padding:140px 0}
+.move.paper{background:var(--paper)}
+.move-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:88px;align-items:center}
+.move-grid.flip .media{order:2}
+.media{position:relative}
+.media .main{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.media .main.wide{aspect-ratio:3/2}
+.media .inset{position:absolute;width:44%;aspect-ratio:3/4;object-fit:cover;right:-36px;bottom:-56px;border:10px solid var(--paper);box-shadow:0 30px 60px rgba(43,38,48,.18)}
+.move-copy .label{margin-bottom:8px}
+.move-copy h2{font-size:clamp(34px,4vw,54px);line-height:1.08;margin-bottom:10px}
+.move-copy p{color:var(--text)}
+.move-copy .lead{font-family:var(--italic);font-style:italic;font-size:27px;line-height:1.3;color:var(--rose)}
+.move-copy .aside{font-family:var(--italic);font-style:italic;font-size:22px;color:var(--muted);padding-top:18px;border-top:1px solid var(--lav)}
+
+/* ============ THE HIGH-LIMIT ROOM (the one dark room) ============ */
+.room{background:var(--ink);color:var(--night-text)}
+.room-band{position:relative;min-height:760px;display:flex;align-items:center;overflow:hidden}
+.room-band>img{position:absolute;top:0;right:0;width:72%;height:100%;object-fit:cover;object-position:60% 50%;filter:saturate(1.1)}
+.room-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,29,44,.97) 0%,rgba(25,29,44,.93) 40%,rgba(25,29,44,.55) 60%,rgba(25,29,44,.1) 82%),linear-gradient(180deg,rgba(25,29,44,0) 70%,var(--ink) 100%)}
+.room-band .inner{position:relative;width:100%;padding-top:130px;padding-bottom:110px}
+.room-band .copy{max-width:600px}
+.room .label{color:var(--gold-hi)}
+.room h2{color:#fff;font-size:clamp(36px,4.4vw,58px);line-height:1.06;margin:10px 0 18px}
+.room p{color:var(--night-text)}
+.room .lead{font-family:var(--italic);font-style:italic;font-size:27px;line-height:1.3;color:var(--gold-hi)}
+.tiles{padding-top:30px;padding-bottom:40px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--ink-line);min-height:470px;background:var(--ink-2)}
+.grid-2 .tile{min-height:600px}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease}
+.tile:hover>img{transform:scale(1.04)}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,29,44,0) 30%,rgba(25,29,44,.55) 56%,rgba(25,29,44,.96) 84%);z-index:1}
+.tile .t{position:relative;z-index:2;padding:34px 34px 38px;display:flex;flex-direction:column;gap:10px}
+.grid-2 .tile .t{padding:42px 44px 46px;gap:12px}
+.tile h3{margin:0;font-family:var(--italic);font-style:italic;font-weight:400;font-size:36px;line-height:1.08;color:#fff}
+.grid-2 .tile h3{font-size:48px}
+.tile p{color:#e3dcd2;font-size:18px}
+.masks{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.masks div{display:flex;gap:12px;align-items:baseline;font-size:18px;color:#e3dcd2}
+.masks i{flex:0 0 11px;height:11px;border-radius:50%;transform:translateY(1px)}
+.masks i.k{background:#0b0c11;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.masks i.rd{background:var(--red);box-shadow:0 0 0 1px rgba(255,120,120,.35)}
+.masks b{font-weight:500;color:#fff}
+.room-close{padding-top:90px;padding-bottom:140px}
+.room-close p{font-size:20px}
+.room-close p+p{margin-top:22px}
+.room-close .last{font-family:var(--italic);font-style:italic;font-size:30px;line-height:1.3;color:#fff}
+
+/* ============ VOICES ============ */
+.voices{position:relative;overflow:hidden;padding:150px 0 140px;background:var(--dusk);text-align:center}
+.voices>img{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;object-fit:cover;object-position:50% 30%;opacity:.62}
+.voices::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--dusk) 0%,var(--dusk) 38%,rgba(235,227,229,.5) 60%,rgba(235,227,229,.12) 82%,rgba(235,227,229,.45) 100%)}
+.voices .wrap{position:relative}
+.voices .big{max-width:980px;margin:22px auto 0;font-family:var(--italic);font-style:italic;font-size:clamp(32px,4.2vw,56px);line-height:1.18;color:var(--text)}
+.voices .rule{display:block;width:1px;height:52px;background:var(--gold);margin:44px auto}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1160px;margin:0 auto}
+.q{background:rgba(251,248,243,.82);backdrop-filter:blur(4px);border:1px solid rgba(167,132,63,.28);padding:36px 32px;text-align:left}
+.q p{font-family:var(--italic);font-style:italic;font-size:24px;line-height:1.35;color:var(--text)}
+.voices .src{margin-top:40px;font-family:var(--label);font-weight:700;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+
+/* ============ INCLUDED ============ */
+.incl{background:var(--paper);padding:140px 0}
+.incl-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:88px;align-items:start}
+.incl h2{font-size:clamp(32px,3.6vw,48px);line-height:1.1;margin:10px 0 18px}
+.incl .sub{font-family:var(--italic);font-style:italic;font-size:23px;color:var(--muted)}
+.incl .pic{margin-top:44px;aspect-ratio:4/3;overflow:hidden}
+.incl .pic img{width:100%;height:100%;object-fit:cover}
+.incl ul{list-style:none;margin:0;padding:0}
+.incl li{display:flex;gap:18px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--lav);font-size:19px}
+.incl li:first-child{border-top:1px solid var(--lav)}
+.incl li i{font-style:normal;flex:0 0 18px;color:var(--gold);font-size:14px}
+.incl li i.r{color:var(--red)}
+.incl li small{display:block;font-family:var(--italic);font-style:italic;font-size:16px;color:var(--soft);margin-top:4px}
+.incl .note{margin-top:22px;font-family:var(--italic);font-style:italic;font-size:17px;color:var(--soft)}
+.takehome{max-width:760px;margin:110px auto 0;text-align:center;padding:0 28px}
+.takehome .rule{display:block;width:1px;height:52px;background:var(--gold);margin:0 auto 32px}
+.takehome h3{margin:0 0 18px;font-family:var(--italic);font-style:italic;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.15}
+.takehome p{font-family:var(--italic);font-style:italic;font-size:23px;line-height:1.45;color:var(--muted)}
+
+/* ============ THE CITY ============ */
+.city{position:relative;overflow:hidden;min-height:720px;display:flex;align-items:center}
+.city>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.city::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,29,44,.92) 0%,rgba(25,29,44,.8) 36%,rgba(25,29,44,.3) 62%,rgba(25,29,44,0) 84%)}
+.city .inner{position:relative;width:100%;padding-top:100px;padding-bottom:100px}
+.city .copy{max-width:600px}
+.city .label{color:var(--gold-hi)}
+.city h2{margin:12px 0 22px;font-family:var(--italic);font-style:italic;font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.08;color:#fff}
+.city p{color:#efe9e1;font-size:20px}
+.city p+p{margin-top:18px}
+
+/* ============ INVITATIONS (open soon) ============ */
+.invite{background:linear-gradient(180deg,var(--dusk) 0%,var(--ivory) 100%);padding:140px 0}
+.door{position:relative;max-width:860px;margin:0 auto;background:var(--paper);padding:14px;box-shadow:0 40px 80px rgba(43,38,48,.12)}
+.door-in{border:1px solid rgba(167,132,63,.5);padding:72px 56px 64px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+.door-in::before,.door-in::after{content:"\2665";position:absolute;font-size:16px;color:var(--red);top:18px;left:22px}
+.door-in::after{content:"\2660";color:var(--text);left:auto;right:22px;top:auto;bottom:18px}
+.door h2{margin:0;font-family:var(--italic);font-style:italic;font-weight:400;font-size:clamp(42px,5.6vw,72px);line-height:1.02}
+.door p{max-width:560px;color:var(--muted);font-size:19px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips span{border:1px solid rgba(167,132,63,.5);padding:9px 16px;font-size:16px;color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 38px;background:var(--ink);color:#fff;text-decoration:none;font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;border:1px solid var(--ink);transition:background .35s,color .35s}
+.btn:hover{background:transparent;color:var(--ink)}
+.door .fine{font-size:16px;color:var(--soft);font-family:var(--italic);font-style:italic}
+
+/* ============ BEYOND + DISCRETION ============ */
+.beyond{background:var(--champagne);padding:80px 28px;text-align:center}
+.beyond p{max-width:560px;margin:0 auto;font-family:var(--italic);font-style:italic;font-size:22px;line-height:1.5;color:var(--muted)}
+.discretion{background:var(--ivory);padding:110px 0 120px}
+.discretion .label{display:block;margin-bottom:28px}
+.discretion p{font-size:19px}
+.discretion p+p{margin-top:20px}
+.discretion .sign{margin-top:36px;font-family:var(--italic);font-style:italic;font-size:26px;color:var(--text)}
+.foot-band{height:300px;position:relative;overflow:hidden}
+.foot-band img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.9)}
+.foot-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,29,44,0) 40%,var(--ink) 100%)}
+footer{background:var(--ink);padding:56px 28px 70px;text-align:center}
+footer .f1{font-family:var(--label);font-weight:700;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--night-muted)}
+footer a{display:inline-block;margin-top:22px;font-family:var(--italic);font-style:italic;font-size:19px;color:var(--gold-hi);text-decoration:none;border-bottom:1px solid rgba(220,192,138,.4)}
+footer a:hover{color:#fff}
+
+
+/* stacking: photo under its gradient, copy above both */
+.hero>img,.room-band>img,.city>img,.voices>img{z-index:0}
+.hero::before,.room-band::before,.city::before,.voices::before{z-index:1}
+.room-band .inner,.city .inner,.voices .wrap{z-index:2}
+.hero h1{filter:drop-shadow(0 2px 22px rgba(10,12,22,.45))}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1000px){
+  .cards{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto}
+  .move-grid,.move-grid.flip,.incl-grid{grid-template-columns:minmax(0,1fr);gap:72px}
+  .move-grid.flip .media{order:0}
+  .media .inset{right:-8px;bottom:-40px;width:42%}
+  .grid-2,.grid-3,.qgrid{grid-template-columns:minmax(0,1fr)}
+  .grid-2 .tile,.tile{min-height:440px}
+  .grid-2 .tile h3{font-size:40px}
+}
+@media (max-width:640px){
+  body{font-size:18px}
+  .wrap{padding-left:22px;padding-right:22px}
+  .hero-nav .label{display:none}
+  .hero-copy{padding-bottom:72px}
+  .letter,.move,.incl,.invite{padding-top:96px;padding-bottom:96px}
+  .letter p{font-size:19px}
+  .room-band{min-height:640px}
+  .room-band>img{width:100%}
+  .room-band::before{background:linear-gradient(180deg,rgba(25,29,44,.55) 0%,rgba(25,29,44,.9) 55%,var(--ink) 100%)}
+  .city::before{background:linear-gradient(180deg,rgba(25,29,44,.35) 0%,rgba(25,29,44,.86) 70%)}
+  .city{align-items:flex-end}
+  .door-in{padding:56px 24px 48px}
+  .tile .t,.grid-2 .tile .t{padding:28px 26px 32px}
+  .voices{padding:110px 0 100px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=' js';document.body.className+=' js';</script>
+
+<!-- =====================================================================
+     DATE: Rob has September 2027 but no exact date yet.
+     When it is set, update: the hero .when line, the ticker, the
+     door label in Invitations, and the meta descriptions in <head>.
+     VENUE: never named on the page. "A penthouse above the Strip" only.
+     ===================================================================== -->
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <img src="images/vegas-2027/hero.jpg" alt="The Las Vegas Strip at blue hour, seen from high above, the fountains lit and the sky turning pink over the mountains." fetchpriority="high">
+  <div class="hero-top">
+    <div class="wrap hero-nav">
+      <span class="mark" aria-label="Voluptas Experience">
+        <span class="mark-word">VOLUPTAS</span>
+        <span class="mark-sub"><i></i><span>Experience</span><i></i></span>
+      </span>
+      <span class="label">For Members of the Society</span>
+    </div>
+  </div>
+  <div class="wrap hero-copy">
+    <div class="kick"><i></i><span class="label">The Voluptas Experience</span></div>
+    <h1>LAS VEGAS</h1>
+    <div class="tagline">The House Always Wins</div>
+    <div class="when"><span>September 2027</span><b></b><span>The Feminine Brunch</span><b></b><span>The Gathering</span><b></b><span>The Afterglow</span></div>
+  </div>
+</header>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>A PENTHOUSE ABOVE THE STRIP<b>&#9670;</b>THE FEMININE BRUNCH<b class="r">&#9829;</b>THE GATHERING<b>&#9824;</b>LIVE MUSIC<b>&#9670;</b>LIVING ART<b>&#9670;</b>BLACK OR RED<b class="r">&#9830;</b>THE SUNDAY AFTERGLOW<b>&#9827;</b>CHAMPAGNE<b>&#9670;</b>INNER RING<b>&#9670;</b>SEPTEMBER<b>&#9670;</b></span>
+    <span>A PENTHOUSE ABOVE THE STRIP<b>&#9670;</b>THE FEMININE BRUNCH<b class="r">&#9829;</b>THE GATHERING<b>&#9824;</b>LIVE MUSIC<b>&#9670;</b>LIVING ART<b>&#9670;</b>BLACK OR RED<b class="r">&#9830;</b>THE SUNDAY AFTERGLOW<b>&#9827;</b>CHAMPAGNE<b>&#9670;</b>INNER RING<b>&#9670;</b>SEPTEMBER<b>&#9670;</b></span>
+  </div>
+</div>
+
+<!-- ===== THE PRIVATE LETTER ===== -->
+<section class="letter">
+  <div class="narrow reveal">
+    <span class="label">The Private Letter</span>
+    <p class="first">Everything past this line is held between members. What the weekend is, where it happens, what waits inside, none of it lives anywhere but on this page. Read it that way.</p>
+    <p>Every casino in this city is built on a single promise. Stay long enough, and the house always wins.</p>
+    <p>We are coming back to Las Vegas to make you the same promise, with one change.</p>
+    <p>Not a weekend of bottle service and a crowd that forgets your name by midnight. Not a pool club. Not a show you watch from the cheap seats. One night high above the Strip, in a room the rest of the city will never see, with couples who carry themselves the way you do.</p>
+    <p>Couples leave here and stay gone for weeks. The flight home, already planning the next one. The Monday that refuses to feel like a Monday. A glance across the kitchen that carries a charge it did not have before.</p>
+    <p>If you were with us in May, you already know what this city can do to a marriage. This time we built it to go further.</p>
+    <p>This is not an invitation to a party. It is an invitation to put everything on the two of you, and win. Here is how the weekend is dealt.</p>
+  </div>
+  <div class="pull reveal">
+    <span class="rule"></span>
+    <p>In this city, the house always wins. For one weekend, the house is your marriage.</p>
+    <small>The Voluptas Experience &nbsp;&middot;&nbsp; Las Vegas</small>
+  </div>
+</section>
+
+<!-- ===== THE HAND: the weekend in three cards ===== -->
+<section class="hand">
+  <div class="wrap">
+    <div class="hand-head reveal">
+      <span class="label">The Hand You Are Dealt</span>
+      <h2 class="h-italic">Three cards. One weekend.</h2>
+    </div>
+    <div class="cards">
+      <a class="pcard reveal" href="#the-deal">
+        <div class="inner">
+          <div class="pic"><img src="images/vegas-2027/coupes.jpg" alt="Crystal coupes of champagne beside a bowl of strawberries." loading="lazy"></div>
+          <div class="pip tl red">Q<span>&#9829;</span></div>
+          <div class="cap"><span class="label">The Deal</span><h3>The Feminine Brunch</h3><p>Saturday. The women, first.</p></div>
+        </div>
+      </a>
+      <a class="pcard reveal" href="#the-high-limit-room">
+        <div class="inner">
+          <div class="pic"><img src="images/vegas-2027/cards.jpg" alt="Playing cards scattered across a dark table." loading="lazy"></div>
+          <div class="pip tl">A<span>&#9824;</span></div>
+          <div class="cap"><span class="label">The High-Limit Room</span><h3>The Gathering</h3><p>Saturday night. Above the Strip.</p></div>
+        </div>
+      </a>
+      <a class="pcard reveal" href="#the-comp">
+        <div class="inner">
+          <div class="pic"><img src="images/vegas-2027/sunday-aerial.jpg" alt="Las Vegas by day from high above, the lake and the tower under a bright sky." loading="lazy" style="object-position:55% 50%"></div>
+          <div class="pip tl red">K<span>&#9830;</span></div>
+          <div class="cap"><span class="label">The Comp</span><h3>The Afterglow</h3><p>Sunday. Sun, steam, and the people from last night.</p></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE DEAL · THE FEMININE BRUNCH (bright) ===== -->
+<section class="move paper" id="the-deal">
+  <div class="wrap move-grid">
+    <div class="media reveal">
+      <img class="main" src="images/vegas-2027/coupe-light.jpg" alt="A champagne coupe in soft daylight, a star of light glancing off the glass." loading="lazy">
+      <img class="inset" src="images/vegas-2027/mirror.jpg" alt="A woman reflected in a round mirror." loading="lazy">
+    </div>
+    <div class="move-copy stack reveal">
+      <span class="label"><span class="suit r">&#9829;</span>The Deal &nbsp;&middot;&nbsp; Saturday</span>
+      <h2 class="h-display">The Feminine Brunch</h2>
+      <p class="lead">The morning belongs to the women.</p>
+      <p>Before any of it begins, they gather privately over a long, luxurious brunch. Jenn hosts. Champagne poured like it matters, the desert bright beyond the glass, and not one ounce of performance at the table. The kind of conversation that only happens between women who already know why they came.</p>
+      <p>Each of them leaves with a gift, curated from names in feminine luxury you would recognize on sight. Feminine. Deliberate. Quiet enough to feel like something you are not supposed to have.</p>
+      <p>The morning does one job. She walks into the night already sovereign, already soft, already certain of herself. A woman who enters a charged room from that place changes everything that happens in it.</p>
+      <p class="aside">Husbands: the morning is yours. Lose a little at the tables. Spend it missing her.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE HIGH-LIMIT ROOM · THE GATHERING (the one dark room) ===== -->
+<section class="room" id="the-high-limit-room">
+  <div class="room-band">
+    <img src="images/vegas-2027/window-silhouette.jpg" alt="A figure in silhouette at a tall window, the city lit below." loading="lazy">
+    <div class="wrap inner">
+      <div class="copy stack reveal">
+        <span class="label"><span class="suit">&#9824;</span>The High-Limit Room &nbsp;&middot;&nbsp; Saturday Night</span>
+        <h2 class="h-display">The Gathering</h2>
+        <p class="lead">Every casino keeps a room most guests never see.</p>
+        <p>Higher stakes, softer light, a door with no sign on it. Ours is a penthouse high above the Strip, held entirely for the Society for a single night. Floor-to-ceiling glass, the whole city burning below, and not one person down there with the faintest idea what is happening above them.</p>
+        <p>No outside guests. No strangers. Only the couples who belong in the room.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap tiles">
+    <div class="grid-2">
+      <article class="tile reveal">
+        <img src="images/vegas-2027/window-city.jpg" alt="City lights through a dark window, warm light at the edge of the frame." loading="lazy">
+        <div class="t"><span class="label">I &nbsp;&middot;&nbsp; The Room</span><h3>Above it all</h3><p>The Strip spread out below you, end to end. Intimate corners, hidden moments, and open space to drift through. Built for encounters, never for a crowd.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="images/vegas-2027/masks-red.jpg" alt="A woman's face lit in deep red, eyes closed." loading="lazy" style="object-position:35% 40%">
+        <div class="t"><span class="label">II &nbsp;&middot;&nbsp; Your Masks</span><h3>Black or red</h3><p>Not costume. Language. A way to say what you want without saying a word, so nobody has to perform and desire can just move.</p>
+          <div class="masks">
+            <div><i class="k"></i><span><b>Black.</b> I am here to watch. Do not approach.</span></div>
+            <div><i class="rd"></i><span><b>Red.</b> I am open. To energy, to flirtation, to wherever the night goes.</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="grid-3">
+      <article class="tile reveal">
+        <img src="images/vegas-2027/music-red.jpg" alt="A woman in profile against glowing red light." loading="lazy" style="object-position:40% 40%">
+        <div class="t"><span class="label">III &nbsp;&middot;&nbsp; The Music</span><h3>She plays live</h3><p>No playlist, no filler. A soundscape built in the moment and never the same twice, each turn pulling the room a little further from where it started.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="images/vegas-2027/art.jpg" alt="A black and white study of a reclining figure in shadow." loading="lazy" style="object-position:60% 50%">
+        <div class="t"><span class="label">IV &nbsp;&middot;&nbsp; The Art</span><h3>Living, breathing</h3><p>Human tableaux move through the night around you. Erotic, unhurried, entirely indifferent to whether you are watching. Close enough to change the air.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="images/vegas-2027/bar.jpg" alt="A stemmed glass glowing in candlelight on a dark table." loading="lazy" style="object-position:50% 60%">
+        <div class="t"><span class="label">V &nbsp;&middot;&nbsp; The Bar</span><h3>Open from the first pour</h3><p>Champagne when you arrive. Cocktails made properly. Staff who know exactly when to disappear.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="narrow room-close reveal">
+    <p>You pick your mask. You change your mind whenever you like. Nothing is announced. Nothing is owed.</p>
+    <p>There is no signal and no announcement. You simply notice, at some point, that the rope is gone and the room has quietly opened. What happens after that is yours, at whatever speed the two of you decide.</p>
+    <p class="last">All in.</p>
+  </div>
+</section>
+
+<!-- ===== VOICES · from the couples who were there =====
+     Lines are from members' own posts in YOUR Experience on the Society.
+     Left unattributed on purpose. -->
+<section class="voices">
+  <img src="images/vegas-2027/horizon.jpg" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <span class="label reveal">From the Couples Who Were There</span>
+    <p class="big reveal">&ldquo;We pushed our boundaries into the unexpected, and we felt so deeply cared for. Vegas was pure magic.&rdquo;</p>
+    <span class="rule"></span>
+    <div class="qgrid">
+      <div class="q reveal"><p>&ldquo;Sexy, playful, respectful, and just a little dangerous in the best way.&rdquo;</p></div>
+      <div class="q reveal"><p>&ldquo;It was so much more than just a party, it truly was an experience, and now we understand why they call it that.&rdquo;</p></div>
+      <div class="q reveal"><p>&ldquo;Our marriage was strong before V, but we can honestly say that we&rsquo;ve reached a different level of strength and trust.&rdquo;</p></div>
+    </div>
+    <p class="src">In their own words &nbsp;&middot;&nbsp; Shared in the Society</p>
+  </div>
+</section>
+
+<!-- ===== THE COMP · THE SUNDAY AFTERGLOW (bright) ===== -->
+<section class="move" id="the-comp" style="background:var(--dusk)">
+  <div class="wrap move-grid flip">
+    <div class="media reveal">
+      <img class="main wide" src="images/vegas-2027/sunday-skyline.jpg" alt="The Strip by day, stretching toward the mountains under a big sky of cloud." loading="lazy" style="object-position:40% 50%">
+    </div>
+    <div class="move-copy stack reveal">
+      <span class="label"><span class="suit r">&#9830;</span>The Comp &nbsp;&middot;&nbsp; Sunday</span>
+      <h2 class="h-display">The Afterglow</h2>
+      <p class="lead">In this city, the best guests are given something they never asked for. They call it a comp.</p>
+      <p>Sunday is ours. The terrace is warm and wide open, the hot tub is running, and the September sun does what the desert sun does. This is the one place in Las Vegas where you can lie out completely bare under an open sky, unhurried, above everything, with no audience but the people you chose to spend the weekend with.</p>
+      <p>You talk with the couple you met last night. The two of you replay moments over coffee. You feel the particular kind of happy that only follows a night that beat every expectation you walked in with.</p>
+      <p>The morning after the best night of your marriage, spent exactly where it happened, with the people who were there for it.</p>
+      <p class="aside">* Terrace and hot tub, weather permitting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT IS INCLUDED ===== -->
+<section class="incl">
+  <div class="wrap incl-grid">
+    <div class="reveal">
+      <span class="label">What Is Included</span>
+      <h2 class="h-italic">Every Invitation is the whole weekend.</h2>
+      <p class="sub">No add-ons, no upgrades, nothing sold separately.</p>
+      <div class="pic"><img src="images/vegas-2027/rose-chips.jpg" alt="A deep red rose resting on a coil of silver coins." loading="lazy"></div>
+    </div>
+    <div class="reveal">
+      <ul>
+        <li><i class="r">&#9829;</i><span>A private, luxurious brunch for the women, hosted by Jenn</span></li>
+        <li><i class="r">&#9829;</i><span>A gift she takes home and keeps well past the weekend</span></li>
+        <li><i>&#9824;</i><span>The full run of the Saturday evening Gathering, in a penthouse above the Strip held for the Society alone</span></li>
+        <li><i>&#9824;</i><span>Your mask set, one pair to the Invitation</span></li>
+        <li><i>&#9824;</i><span>Premium open bar all night</span></li>
+        <li><i>&#9824;</i><span>Live music built in real time, never played the same way twice</span></li>
+        <li><i>&#9824;</i><span>Living erotic art through the evening</span></li>
+        <li><i class="r">&#9830;</i><span>Sunday: The Comp. The terrace, the sun, and the hot tub<small>Weather permitting</small></span></li>
+        <li><i>&#9827;</i><span>A priority arrival window<small>Every couple is given an arrival window, so the night opens with intention instead of a crowd at the door. Claim your place early and you choose first.</small></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="takehome reveal">
+    <span class="rule"></span>
+    <h3>What you take home is not on this list.</h3>
+    <p>It is the marriage on the far side of the weekend. The one you already have, playing for higher stakes, and winning. That is the actual thing you are choosing.</p>
+  </div>
+</section>
+
+<!-- ===== THE CITY ===== -->
+<section class="city">
+  <img src="images/vegas-2027/skyline-pink.jpg" alt="The Strip at dusk under pink and violet clouds." loading="lazy">
+  <div class="wrap inner">
+    <div class="copy reveal">
+      <span class="label">The City</span>
+      <h2>The city everyone knows. The hours nobody sees.</h2>
+      <p>Millions of people come here every year to become someone else for a weekend. You are coming to become more of who you already are, together.</p>
+      <p>Fly in Friday, stay through Sunday. Where you sleep is your own choice, and suggested hotels will be sent to you personally once your Invitation is secured.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INVITATIONS · OPEN SOON =====
+     No deposits are being taken yet. When pricing is set, replace the
+     .door block with the tier table, NDA modal, and Auth.net forms
+     (pattern from voluptas-nashville.html). Inner Ring only. -->
+<section class="invite" id="invitations">
+  <div class="wrap">
+    <div class="door reveal">
+      <div class="door-in">
+        <span class="label">The Voluptas Experience &nbsp;&middot;&nbsp; Las Vegas &nbsp;&middot;&nbsp; September 2027</span>
+        <h2>Invitations open soon.</h2>
+        <p>The table is being set. Inner Ring members will hear first, and when the door opens, the couples who claim early choose their arrival window first.</p>
+        <div class="chips"><span>Inner Ring</span><span>A penthouse above the Strip</span><span>Saturday &amp; Sunday</span><span>September</span></div>
+        <a class="btn" href="https://society.clubvoluptas.com" target="_blank" rel="noopener">Tell Jenn You&rsquo;re In</a>
+        <p class="fine">A message in the Society is all it takes. She reads every word.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE LEVEL BEYOND ===== -->
+<section class="beyond">
+  <p class="reveal">There is a level past the Inner Ring for couples who want further into the Society. It is not printed here. If it is meant for you, you already know how to find us.</p>
+</section>
+
+<!-- ===== DISCRETION ===== -->
+<section class="discretion">
+  <div class="narrow reveal">
+    <span class="label">A Note on Discretion</span>
+    <p>Before you are confirmed, you will sign a Society Agreement. Short, plain, mutual. It guards every couple in the room, yours included.</p>
+    <p>The address arrives the day of, with your arrival window. Not before.</p>
+    <p>No photography. No recording. No naming who was there or what happened. On your statement it reads June One LLC, and nothing else.</p>
+    <p class="sign">What happens here stays between members.</p>
+  </div>
+</section>
+
+<div class="foot-band"><img src="images/vegas-2027/fountains-blue.jpg" alt="" aria-hidden="true" loading="lazy"></div>
+<footer>
+  <div class="f1">Club Voluptas &nbsp;&middot;&nbsp; Private Society &nbsp;&middot;&nbsp; By Invitation Only</div>
+  <a href="https://society.clubvoluptas.com" target="_blank" rel="noopener">Inquire</a>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
