@@ -180,23 +180,26 @@
       linear-gradient(120deg, #1d2140 0%, #0d0b15 100%);
     background-size: cover; background-position: center 34%; background-repeat: no-repeat;
   }
-  /* loungers, coral towels, palms and water in daylight. before the Afterglow */
+  /* the house: lit pool, fire bowls, the sunken seat. before the Afterglow */
   .fullbleed.sunday {
+    background-color: #1b1830;
     background-image:
-      linear-gradient(180deg, rgba(43,35,48,0.06), rgba(43,35,48,0.02)),
-      url('https://images.unsplash.com/photo-1762778013619-ecae317e8858?auto=format&fit=crop&w=2400&q=80'),
-      linear-gradient(120deg, #cfe3e4 0%, #eef1ea 100%);
-    background-size: cover; background-position: center 42%; background-repeat: no-repeat;
-  }
-  /* fire bowls on lit water at dusk, palms on the horizon. before the Invitations */
-  .fullbleed.dusk {
-    background-color: #1a2034;
-    background-image:
-      linear-gradient(180deg, rgba(29,22,40,0.10), rgba(29,22,40,0.06)),
-      url('https://images.unsplash.com/photo-1789677802290-5c76499eb80f?auto=format&fit=crop&w=2400&q=80'),
-      linear-gradient(120deg, #2b3a5c 0%, #1a2034 100%);
+      linear-gradient(180deg, rgba(29,22,40,0.10), rgba(29,22,40,0.04)),
+      url('images/florida-2027/pool.jpg'),
+      linear-gradient(120deg, #2a2a5c 0%, #1b1830 100%);
     background-size: cover; background-position: center 55%; background-repeat: no-repeat;
   }
+  /* the house: the foyer at night, twin glass staircases, gold on the wall. before the Invitations */
+  .fullbleed.dusk {
+    background-color: #2a2420;
+    background-image:
+      linear-gradient(180deg, rgba(29,22,40,0.06), rgba(29,22,40,0.02)),
+      url('images/florida-2027/foyer.jpg'),
+      linear-gradient(120deg, #e9dccb 0%, #2a2420 100%);
+    background-size: cover; background-position: center 60%; background-repeat: no-repeat;
+  }
+  /* the house photos are wide strips. keep the panels shallow so nothing is blown up or cropped hard */
+  .fullbleed.strip { height: clamp(170px, 24vw, 400px); min-height: 0; }
   /* breadcrumb. a slice of something in the house, mirrored and graded. unexplained on purpose */
   .fullbleed.crumb {
     height: clamp(120px, 20vh, 220px); min-height: 120px;
@@ -210,6 +213,7 @@
 
   /* inset photograph inside a band */
   .inset { margin: 8px 0 40px; }
+  .inset--stair img { height: clamp(200px, 30vw, 300px) !important; object-position: center 50% !important; }
   .inset img { display: block; width: 100%; height: clamp(240px, 46vw, 400px); object-fit: cover; object-position: center 78%; }
 
   /* ============ BANDS ============ */
@@ -538,6 +542,9 @@
       <h2 class="movement-title fade-in">The Gathering</h2>
       <div class="movement-date fade-in">Saturday night, February 6</div>
       <p class="fade-in">Every fairy tale has a staircase. The one she comes down while the whole room forgets to breathe. Saturday night, she gets hers.</p>
+      <figure class="inset inset--stair fade-in" aria-hidden="true">
+        <img src="images/florida-2027/staircase.jpg" alt="" loading="lazy">
+      </figure>
       <p class="fade-in">A private residence, held entirely for the Society for one night. Marble underfoot, gold leaf overhead, crystal falling two stories through the air. Out back, palms lean over water lit violet, with fire burning right on its surface. No outside guests, no strangers, only the couples who belong in the room.</p>
       <p class="fade-in">Not far from here, the fireworks go up right on schedule. Thousands of families watch, applaud, and carry sleeping children back to the car. Not one of them has the faintest idea what is about to begin behind these doors. In the old stories, midnight is when the spell breaks. Here, it is when the spell begins. This is where we make our marriages elite.</p>
       <p class="fade-in"><em>The Music</em><br>No playlist, no filler. A sound built in the moment for this room and never played the same way twice, each turn pulling the night a little further from where it started, toward something slower and harder to step away from.</p>
@@ -554,7 +561,7 @@
     </div>
   </section>
 
-  <div class="fullbleed sunday fade-in" aria-hidden="true"></div>
+  <div class="fullbleed sunday strip fade-in" aria-hidden="true"></div>
 
   <!-- ===== THE AFTERGLOW. SUNDAY (bright) ===== -->
   <section class="band band--pearl">
@@ -598,7 +605,7 @@
     </div>
   </section>
 
-  <div class="fullbleed dusk fade-in" aria-hidden="true"></div>
+  <div class="fullbleed dusk strip fade-in" aria-hidden="true"></div>
 
   <!-- ===== INVITATIONS / PRICING =====
        ONE PRICE: Inner Ring, $2,400 per couple.
