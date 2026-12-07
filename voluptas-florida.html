@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Club Voluptas</title>
+<!-- share preview (iMessage, WhatsApp, Slack, social) -->
+<meta name="description" content="A private invitation. Weekend of February 5, 2027.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Club Voluptas">
+<meta property="og:title" content="The Voluptas Experience · Florida">
+<meta property="og:description" content="A private invitation. Weekend of February 5, 2027.">
+<meta property="og:url" content="https://clubvoluptas.com/voluptas-florida.html">
+<meta property="og:image" content="https://clubvoluptas.com/images/florida-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Palms against a coral and violet sky. Florida, Ever After.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://clubvoluptas.com/images/florida-share.jpg">
+<link rel="icon" type="image/png" href="https://clubvoluptas.com/images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* FLORIDA PALETTE. Ever After. Drawn from the house and the sky over it:
+       white marble, gold leaf, crystal, coral sunsets, and the violet of lit water after dark. */
+    --pearl:       #f5f0e9;  /* page base. polished marble                */
+    --pearl-2:     #ece4da;  /* alternate band                            */
+    --paper:       #fbf8f3;  /* lifted surfaces / cards                   */
+    --ink:         #2b2330;  /* primary text. aubergine ink               */
+    --ink-soft:    #51465a;  /* secondary text                            */
+    --mist:        #8c8193;  /* dim text / captions                       */
+    --gold:        #a8843f;  /* gold leaf                                 */
+    --gold-deep:   #876629;
+    --gold-lt:     #d6b574;
+    --coral:       #c4705a;  /* sunset. used sparingly                    */
+
+    /* the single dark room. the violet of a lit pool at night, not black */
+    --night:       #241e33;
+    --night-2:     #2d2640;
+    --night-text:  #ddd5e3;
+    --night-dim:   #9a90aa;
+    --night-cream: #f4ede6;
+
+    --hair:        rgba(43,35,48,0.12);
+    --hair-strong: rgba(43,35,48,0.21);
+    --hair-night:  rgba(214,181,116,0.17);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--pearl);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ============ PASSWORD GATE ============ */
+  #gate {
+    position: fixed; inset: 0; background: var(--pearl); z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px;
+  }
+  #gate .gate-logo { width: 100px; height: 100px; object-fit: contain; margin-bottom: 40px; opacity: 0.92; }
+  #gate .gate-label {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.35em;
+    color: var(--mist); text-transform: uppercase; margin-bottom: 20px;
+  }
+  #gate input[type="password"] {
+    background: transparent; border: none; border-bottom: 1px solid var(--gold);
+    color: var(--ink); font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    letter-spacing: 0.1em; text-align: center; width: 280px; padding: 12px 0; outline: none; transition: border-color 0.3s;
+  }
+  #gate input[type="password"]:focus { border-bottom-color: var(--gold-deep); }
+  #gate input[type="password"]::placeholder { color: var(--mist); font-size: 14px; letter-spacing: 0.2em; }
+  #gate .gate-error {
+    margin-top: 20px; font-size: 13px; letter-spacing: 0.15em; color: var(--coral);
+    opacity: 0; transition: opacity 0.3s; font-style: italic;
+  }
+  #gate .gate-error.visible { opacity: 1; }
+  #gate .gate-hint {
+    margin-top: 48px; font-size: 12px; letter-spacing: 0.12em; color: var(--mist);
+    font-style: italic; text-align: center;
+  }
+
+  /* ============ MAIN CONTENT ============ */
+  #content { display: none; opacity: 0; transition: opacity 1.2s ease; }
+  #content.visible { display: block; opacity: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade-in.appeared { opacity: 1; transform: translateY(0); }
+
+  .page-wrap { max-width: 720px; margin: 0 auto; padding: 0 32px; }
+
+  p { font-size: 19px; line-height: 2; color: var(--ink-soft); margin-bottom: 28px; }
+  p:last-child { margin-bottom: 0; }
+  em { color: var(--ink); font-style: italic; }
+
+  /* ============ HERO. a row of palms against a coral and violet sky ============
+     Real photograph (Unsplash, free licence) behind the title. Shaded violet on the type side so it reads.
+     One slow push-in on the photo; off under reduced motion. */
+  .hero {
+    position: relative; min-height: 92vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    text-align: left; padding: 96px max(7vw, 56px) 80px;
+    background: #1d1628; color: #f4ede6;
+    overflow: hidden;
+  }
+  .hero-photo {
+    position: absolute; inset: -2%; z-index: 0;
+    background: #1d1628 url('https://images.unsplash.com/photo-1523595857-fe9ee689f76f?auto=format&fit=crop&w=2600&q=82') 50% 60% / cover no-repeat;
+    animation: hero-drift 26s ease-in-out infinite alternate;
+  }
+  @keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-shade {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(29,22,40,0.90) 0%, rgba(29,22,40,0.70) 36%, rgba(29,22,40,0.16) 66%, rgba(29,22,40,0) 100%),
+      linear-gradient(180deg, rgba(29,22,40,0.35) 0%, rgba(29,22,40,0) 24%, rgba(29,22,40,0) 72%, rgba(29,22,40,0.55) 100%);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; }
+  .header-logo { width: 72px; height: 72px; object-fit: contain; margin-bottom: 40px; opacity: 0.95; display: block; }
+  .hero .eyebrow {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.5em;
+    color: var(--gold-lt); text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero .hero-rule { width: 46px; height: 1px; background: rgba(214,181,116,0.6); margin-bottom: 30px; }
+  .hero h1 {
+    font-family: 'Cinzel', serif; font-size: clamp(20px, 2.6vw, 30px); font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.3; margin-bottom: 8px;
+    color: #f4ede6;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.45);
+  }
+  /* the state, set big, in gold leaf */
+  .hero h1 .city {
+    display: inline-block; margin-top: 0.12em;
+    font-size: clamp(48px, 9vw, 118px); font-weight: 500; letter-spacing: 0.1em; line-height: 1.02;
+    background: linear-gradient(180deg, #7a5a1e 0%, #a07c38 34%, #c9a45e 66%, #ecd29a 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 3px 20px rgba(0,0,0,0.5));
+  }
+  .hero .hero-line {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(24px, 3vw, 34px);
+    color: #f4ede6; letter-spacing: 0.02em; margin: 18px 0 0;
+  }
+  .hero .event-dateline {
+    font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.36em; text-transform: uppercase;
+    color: rgba(244,237,230,0.74); margin-top: 34px;
+  }
+
+  /* ============ FULL-BLEED PHOTO PANELS ============
+     Stock photography from Unsplash (free license), served from their CDN.
+     To self-host later: download each, drop it in /images, and swap the url().
+     Each panel keeps a tuned gradient underneath so it never shows empty. */
+  .fullbleed { height: 44vh; min-height: 300px; width: 100%; position: relative; background-size: cover; background-position: center; }
+  /* champagne in daylight. after the letter, before Chapter One */
+  .fullbleed.brunch {
+    background-image:
+      linear-gradient(180deg, rgba(43,35,48,0.06), rgba(43,35,48,0.02)),
+      url('https://images.unsplash.com/photo-1767561070427-cbbc31c59091?auto=format&fit=crop&w=2400&q=80'),
+      linear-gradient(120deg, #ece2d3 0%, #d9c6a8 100%);
+    background-size: cover; background-position: center 50%; background-repeat: no-repeat;
+  }
+  /* fireworks over a lake, framed by dark trees. the hinge: our night starts after the fireworks */
+  .fullbleed.fireworks {
+    background-color: #12101e;
+    background-image:
+      linear-gradient(180deg, rgba(18,16,30,0.10), rgba(18,16,30,0.20)),
+      url('https://images.unsplash.com/photo-1562734041-a2d56f060a44?auto=format&fit=crop&w=2400&q=80'),
+      linear-gradient(120deg, #1d2140 0%, #0d0b15 100%);
+    background-size: cover; background-position: center 34%; background-repeat: no-repeat;
+  }
+  /* loungers, coral towels, palms and water in daylight. before the Afterglow */
+  .fullbleed.sunday {
+    background-image:
+      linear-gradient(180deg, rgba(43,35,48,0.06), rgba(43,35,48,0.02)),
+      url('https://images.unsplash.com/photo-1762778013619-ecae317e8858?auto=format&fit=crop&w=2400&q=80'),
+      linear-gradient(120deg, #cfe3e4 0%, #eef1ea 100%);
+    background-size: cover; background-position: center 42%; background-repeat: no-repeat;
+  }
+  /* fire bowls on lit water at dusk, palms on the horizon. before the Invitations */
+  .fullbleed.dusk {
+    background-color: #1a2034;
+    background-image:
+      linear-gradient(180deg, rgba(29,22,40,0.10), rgba(29,22,40,0.06)),
+      url('https://images.unsplash.com/photo-1789677802290-5c76499eb80f?auto=format&fit=crop&w=2400&q=80'),
+      linear-gradient(120deg, #2b3a5c 0%, #1a2034 100%);
+    background-size: cover; background-position: center 55%; background-repeat: no-repeat;
+  }
+  /* breadcrumb. a slice of something in the house, mirrored and graded. unexplained on purpose */
+  .fullbleed.crumb {
+    height: clamp(120px, 20vh, 220px); min-height: 120px;
+    background-color: #241e33;
+    background-image:
+      linear-gradient(180deg, rgba(36,30,51,0.40) 0%, rgba(36,30,51,0) 32%, rgba(36,30,51,0) 68%, rgba(36,30,51,0.50) 100%),
+      url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAEpBEwDASIAAhEBAxEB/8QAGgAAAwEBAQEAAAAAAAAAAAAAAAECAwUEBv/EAEAQAAICAQMDAgQDBwIEBgEFAAABAhEDBCExBRJBE1EiMmFxUoGRFCMzQqHB0XKxBhU1YiRDU5Lh8HM0RYKi8f/EABkBAQEAAwEAAAAAAAAAAAAAAAABAgMEBf/EACcRAQACAgICAgEFAQEBAAAAAAABAgMREiEEMSJBEzJCUWFxgSNS/9oADAMBAAIRAxEAPwDsAIZrZAAAAGIYAAAADEMBjEhgMpISGADEMAGIoAGgoz1GaOnwSyz4XC937D0PPr9ctN8GNXla/Q4zlKc3KbcpPlsieV5sssk3bk7ZSPMzZZvP9OulIrCy4maNE9jnbD80bJKEHOWyW7Ixq3ZUYvU5+1fwcT3/AO6X/wAGWOk3tqGNp020WGWSfqTXxz4X4UdbbHCuEjPDD042/mZ59VmbfZHhcnpWtGKjniJtKM2Xvk34MHkIk23sCjTPNm0zO5dERpaduiktyO2mapkFJDoaoAIYDaEwExWDE2AWTyDEYgaE9gZLCkwfABZBPc0HdsDFYVVgRe47CqBiUhd1gAxWKwGDALAkAYrKExWNksIYmFktlBZSMy4lFUPgENGIEwCqEwHYxJj5AQ0gsCh2FkgVFbMdIhFoygCGAL6lBVsBilwUJsVDSEAgSGuS0AuESymyGxITJBgQMBN0JyIpt7EWNskxBYmwsnllUWUlZJV7AOwEhkDE2DZ7Ol6R6rP3SX7qHL9/oZUrNp1CTOo26HR9H6eP15r4pL4U/COk35Y/ZLg8PUNWsGOl8z4R6caxVcnd5eHquq78npJ/Ct39Wc602KVzbk3bYkqPNvbnO5ddY4xprW1gmLwI1Kuw8klIACiqEwqd14FZbtomgBblcAlQUAw5EHkig6XTuouLWLM7XiRznuS9jZjyTSdwxtWLRqX1TVq4ng6ho1qId0VWRcGHTNd2tYcrtfytnVkvK4PSrauWrkmJpL5DJBxk01TXJmm4yTTprg7nVdHaebGt1yjiPg4b0mk6dVbco2+m6dqlqdMm/njsz2Lk+X6XqXp9VFN/DLZn00pqONz9kd2K/KvblyV4y8+VL1HRB59LqPWnlV/Kz0G2totG4YWjU6AAIyYgAAAAGIBgAAADEAAAAKgoYwrzgIYQAAAAAMAALABjEMAKENANDAAGADABoEMAOd1HC9XKMO9xhDwlyzfXa2OkjHbunLxfg8X/ADeXjEv1Nd8lI6tLOtbT3DJdLiv55foH/LKe2R/mjb/m0/8A0o/qUurL+bF+jNPLDLZq7zPQZFxNMh4M2PmLkvodCHUcE/mg1+R6ITwZPlmv9icMVvRytHtyVOWRLHiTU2638fU6uj08cUEkvhj/AFfuX+zq0019zWTjjhfCRsx4q44mWNrTZGoy+nGl8zPE1a38hKbnNyl5BvY4cuT8lt/TdWvGEqKBoZFs1MjstUZuxxsDZP6j3IRV0AXaJspyVEADEAgAKQiXIxVTogLAgmTomxyJdBTJbHZLATYAFFAOhO0CkBSQ6FYWRQ0IrwFATZLKrcTRUSJjbVCvYolgFkSnRQ+Cosw9Tc0hKyzA3SKSoy7q8j7jDQ0bFyQm2y47AFB4E5E22UO6BOxxjfI+1FAA6HRRJSFSHEyRVB5E2CAoVWAIoKE0VZNuwBA37AS2UPwS2JyFYDsTaE2S5IxmQxULu9hWzFVMRNsZFJgDEUMAABoYkOMXOSjFNyeyQFYMM9Tnjixrd+fZH1OnwQ02COKC2X9TDp2ijo8VvfJL5n/Y9M5xhByk0kj0cOPhG59uXJflOoZ6nPHT4nOTPnM2WWbI5z5f9DbW6p6nLf8AIvlR5tjkz5ec6j03Y6cY2Q0g5Gkc7aBNM0omREJFxM6NFshIGw5ExoAHQi0QCQpUVQmRUUCLfBHDKGSyvBLCkdzpms9WHpZH8a4+pwi8eSWPIpxdNG7FkmltsL15Q+mnFNNPhnzXUNM9PqHXyS3R9Fpc8dTgU1z5MOoaZajTtV8S3R3ZaxkruHPSeM6l8w1W5611TMtOsNJ1t3HnceU+TCWzOGJmOnTMRLp9E7pZ8vt22zrs5/QIXiz5PdpHQPRwRqkOPL+oAAG5rAAAAIYAAAAUAABAIoQUgHQUB5kMACAAAAGIYAAAgGMQwGkUhDAYxDAEUJFACFkyRxY5ZJuoxVsZjqcbzR9NxuPLA+c1Gr/ac8skvPC9kZqaZ31oILjHEb0MPMInHbx5mdzLojJEOCnZokmdaXTsX/p/oYy6dH+VyX3Nc+Pb6WMkPHCNG64G9Lmx8JTX0I7nH54uP3RovivX3DOLRLbHmy438MnXsbT1M8iSkuPYwi1V+CjHnbXHfS6je1KQ+6yaGtuCBU2UkyUVYDYyasa5ApMYkhtASA3sQ5ANuiWxirckgb2JKEyKlsFwDViV8AKRDKfImiBITRQnwFSNCsaKHVktUyibsKVjsTQmBaZVmadB3bgaMhjsHVBGfkGrKollGb2MMkidbqsemxuU3RwJ6zW65y/ZcUnBcyN+PFNu2M2iHZllUX8yNsWRS4Z81n0HU8KUs1Qvw5CxajVaSSm4ylFc0b5wbjqWHP8AmH18VaKo8vTtXHV6aOSP5ns5OO0TE6lsjsk2i0/cnhCZiq6Q6XgztpGkHtuNBJlJolteCTIapfUHIS4AACyWwRki1Q0TZXcAxWLuBtFUNisV2AA2LxuJtk9zGwNkuQmyasx2KciWVWwiKSApcEsB2DkTZJdCu4LSJQ6sA7h9wlEqMbYDVtn0HS9B6EfWyr94+F+FGfS+ndlZ8y35jF+PqdST8+DswYdfKznyX31Ak/L4OF1LXetP08b+Bcv3H1PqPqN4cL+HiUl5+hzDHPm38arjpruVoqiYlWcTedILJYIC7DexRRZAqQmUJkEgPgdFCRrFEpFIkiyGh3SFdmKkKin7ksoliY2TZkooQxJOUkoq29kiwOh0bJkWoljirg1b+h2pL9GefQaVaXAk675byZ6JyjGLlJ1FHqYqzWmpcV5ibdPm+qYPQ1TaT7ZbnNk7dnQ6lqpamd/yLhHPW+3LOG2ptOnVXeu30vRsfZ02L/E2zY10+P0tJjh+GKRkenSNREOK07nYAAMmJAMAEAwAAAQAMQwAQDCkADCPKMQwAAABgAAAwQwAaQkUgGhiGAwQDQDQ0CHtVvwB59dqVpNNKf8AM9or6nz71eolzmm/zNOo6l6vUtr+HDaP+TzxicGbLM21EunHTUdtY583/qz/APczSOozRe2Wf6mSgOjn5z/LZqHqhrtQv/Mb+6N31OWONzgpNukly2eKKSTcnSW5t0/C9RkWonGorbEn/ubcVslraiWForEOtCXqRT9OnXvwZ6jtx4/ipt7Jcm1xxY226S5OVmzSzZXJ7LwvodWbL+Ov9tVK7k4qlS4Dup8C3Ykjy4/t0rTTe5V1wQMoqxXuFk2VGlqgUqJQNAbKSodowiqZT4AuRDEpMba8AJcjbCxAIH9AbF3V4IqkrRIu4XcmQKTomwk7JAqxNNisLClQxN7CsBtisCWBVisRJRTYkG4ICrDuIYLgDTkmQu6hcgcDXaeWr1zeXu/Z4OvuzsdK/Z/Sz4Gkp9kowS+2zPJr8sk5adqo33xZ4unZnHW43fmjuifi0zHbzazNLI7cm/uzCEvhq7ses+HNlj7Sa/qTpccs2eGOPLNsRqqfbudGxRxQn2XTd/mdVbmGl0/7PhUFu+WbcHBeeVpluiNQqvqFpE22OjBQ9wsG1Q4qygW46K2SJtgNuhchQPYyQPZgKx2UMLFfuSQXYuSfuwsKrglyC2Ztk2L7hEDtsigL2E9ieQKcrBEjsCroQuQfAEtgJsEzIUirJRcIylJRim2+EiBK2d3pnTOys2oj8XMYvwadO6ZHAllzpPL4X4T3zmoxcpNKK9zsw4NfKznvk31Byltb4OF1LqXq3hwP4OHJefsR1LqMs94sVxxeX5kc9IxzZ9/Gq0x67k0qQBQ0rONuVHgaDtKSIpUOhpDVeSBxRVCRolsYyJURVRe4UNjNqwUTSkJqhtUFCAIUnZMWUwSKp3sS9yqEwIZD5KkT5LAp8HS6PpO6X7RkWy2iv7nk0unlqc8ca45k/ZH0cIRx41CKqMVSR1+Nj3PKWrLfUag2cXqur75/s+N/DH537/Q6Gu1S02F/jfCPnck3K23bbts2+Rk1HGGGKm+5Y5n8NGnTMPr6/FB8J9z+yMcm7O1/w9p+2GTO18z7Y/Y0Ya8rRDbknVXXn8rPIenK6gzA9NxSSQwAIBDABAAAKgGABQAxAAAMBDAVBXmGIAhgAAAxDAYxABQxIaAa4GCGAIpCRSAaRzusav0sXoQfxzW/0R7suWODDLJP5Yqz5jNllnzSyz5k7+xpz5ONdR7lsx13O0xWxpEmKKinZ5supY40Srb2HPvVQxq8knUf8kiNzqCThierzektsUd8j9/od7FBQitq22Xsjz6HSxwYoxW9ct/zP3HrM/avSi93z9D0axXDTcueZm86YavM80u2PyL+p5q3LJZ51rze3KW6I1Ggrs0Rmk/cv8zHSmAIqqKI5GGwJgNFpJkqQ0wHSExg6AlBaBguApMTKaJYEiG2FgFWQ0XvQiCGJ7IqTM/IUWMli3CKdCFTCmFFisGAACBBaQDqwqhW2S07KKJJdiVjQtclpmVlLYaCz4Meoh2zW/h+x87FPDrqfKkfSpnI6hhjj1nryaWNfEzfhn9rC8fbk9S21mZf97Pf/wAO4e7Nlyv+VUvzPF1DV6fU6zux4Z4/U33aZ3ujYP2fRfF805ORvyzxx6YV7l7qDYrlCo4G5L2Ei2tiGvYoZa2RlZSexRV2womJVlBwhNibbEWEMdiABMm2WJsm1TfuLuHYm0QHcKyWxWVV2DdE8DtUBNtjQKgAAsAAEwFaCwFIFEKZ7NFosurnUFUfMnwjKImeoSZ17Y4cE8+VQxxcpM+k0HT8ejj3S+LK+X7fY20ulxaPH241cnzLyzPWa3HpY3N3N8RXJ2Y8UY45Wc9rzbqGufPDDBzySqK/qfP67XZNVOvlxriP+TPUanJqcnfkf2XhGL2NGXPN+o9NlMeu5TTbKW2wLc0ikc0y2pjBstRooDHaBIdDQEEhV+ChpWNqUS0x9qontILsCSkQAUMAM5KmI0e5DVFUqsOABhA2JsLImyqT3EouTSirbdJDR2OlaPtSz5F8T+Ve31NuPHN7ahja3GNvXodKtNgp/O95M1y5I4scpydRSNGzgdS1n7TP08b/AHUf/wCzPRvaMVXNWJvLy6rUS1GaWSX5L2RjLgGJvY8yZmZ3LsiNM3FzyRhFW5Okj67TYVp9PjxR/lVHD6Lpnl1bzyj8GPZfc+hPQ8emq7cua250wzvZIyLyu5v6EHU0AB0ACAGACABhCAAABDABAAwpDEMDyjAAgABgIYDABoSKQAhrkENAMYhoBopCR59dqlpdNKf872ivqJnUblYjbm9Z1fqZVp4P4Yby+rOdFAvibb3b3bLR5eS82tt11jUaVFFLcXg0xo0sjVY4uT2SW7PboMDlWWaqUlsn/KjzYMP7TlV/w4P/ANzOyu3DjcpOklbZ2+Pi18paclvqEajNHT4dvm4ijmW5W5bt7tl5Zyz5HN7LwvZEtGnNk/JOo9QypXUEFWxK+CjRpmCrFQFDsLsSJbLoV+YNEq2WrIJumXESj5ZeyIATBiogClsifINlU5SIbBsmQDS3HdEoTAblYrEwCk3fJL2KZDd7EENlL6CoEUWQ3uDkKwCwtUSxpAMnZFtbEUA7sZA0/cEHsD4FYNgCQWJFUALcy1OkxauChkXHD9jZMpcoRMxO4HyGjwwl1fT4pq420/rVn1lUtlSPl9Jt1zB/rl/c+pb9kdPkT3DDGaY79iKYJM5marJbpjaZKTYFch2gk0PuooGxbA5J8EgNy9hAkF0XYYNk3YE2aDYEibAbZJLZNl0qmw7ibCmyh9wW2Ci7K44Am2hqQOyGBpYnIi15C0NB3ZcY3VHp0PT82sdwjUPM3wfQ6Pp2DRpOu/J+J/2N1MVr/wCMLZIq5mg6RPLWTUXCH4fLO5CMMONQxxUYr2MtVrMWnV5JU/EVyzh6zqWXU3GP7vH7Ll/c6N0wx/bTq2R7tf1aOK8enqc/MvCOLKcsk3OcnKT5bEojSOPJlm89t1aRX0RSVsaW5SNW2YSKSBKyqMQkUg4JV2QWh0JclpEE0UkOgSIAGikrCiCUFDewIoBFEtEDBiGFQ1RDZpLgyMoASxs9mg0j1MlKVrGnv9fobKVm06hJmIjcr6bofVay5F8C4T8nb4WwopQilFUlwjxdR1i02Nxg7yyW30+p6da1w17ckzN7PP1XW9t6fHLdr42vH0OPYSfL5b8kJnn5Lzedy66VisaOQoxlOUYxVyk6SE2dboml7pPUzXwx2j9X7lx0520Xtxjbq6XTrS6aGJbtcv3Zq32xv2H5Ms0tlH3PUiNdQ4Zn7YPdjADJAACsAYAAAAAAgGIIAAApAAwhAAAecAGAAAAAwGAIaAYDSGIYDGhIpAB891HUftWpbT/dw2j/AJOn1XU+lh9KL+PJz9EcRI5PJyfthvxV/ccUUhpUi0kcLeIRbZrHG5zUIcv+iJbWKFtW3sl7s6Og0zhHunvN7yf9jfhx8p3Pphe2oejTYY4saSVJLY8urzerPsj8kefqzXXan016cfmlz9EeNbL6m7Pk18IYUr9yrhC2ZLkw3Zx6bRV8AVQDQE0g5ChVRA6JoZNjYpIojuYW7ILsBBZFNisLJY2KJasLpDTsCbYXsUSyhIAohtgVIlsL9xNhSbEDF4KGBNsL2JoTJ0xWKTsm6KjRWWlsZdw1KwrRvYzbE2xXY0CxiC2Ax0xD7gGkykR3h3EGhKtNEObFKbUW1yk2i6Hzen/65g//ACS/ufUJ0z49Tl+16aafxOSba97Prjp8iPTXjaWO0Z2M5W1Q0zNukCk6A1k0ZNibbAACylv4FKIBaJciWgKKUgbIE2XQbfsL7hFjdALklpIbZL3KEFg6RNlF9wnNslIaQA22IuEHNpRTbfhHV0vRMmSPdnfpx9vJlWs29Qxm0R7cS22aQiz06nSy02SmrT4ZmkS246lYnbrdI6jLF26fK/3fEX+E7kk3HZ7nyET6HpOs9bH6M38cePqjpwZd/GWjJT90Of1PTShl9ZW1Ln6Hho+p1GJZISTVxfJ83nwywZpQl44fua/Ix8Z5Qyx33GmY0vcLY0re5yNxV7FRW5XaNKibDQxcFIgEhpIdDSomwki0JtIaIKqxJFIdGISQ0goaQEyjsQbvgykqESGkqJaKT2B8AQK6QyZGSk9zORob6TRy1U/bGnu/czpWbTqEmYiNynQ6SWpnvtjXLO9CEccFGKqK8IMcIYoKEElFeDz63WQ0sN/iyS+WP9z1MeOuKu5ctrTeek6/Wx0sNt8svlj/AHZwMmSWSTlNuUny2PLkllyOc3cnyzNs4suWck/06MdOMJkyQk7YLdqt34NTY302nlqc8MUOXy/ZH1GLHHFijjgqjFUjy9M0f7Jgua/ez3l9Poew9LBj4RufbjyX5SHtuzyyl3SbNc0tu1fmYnRDUAAAAQMAAAAAAAABDABAABCAAAAAAMABAADEMBjEhoAKSEikAAAwGLJOOLHKc3UYq2UjkdX1PdNaeD2jvL7mN7xSu5ZVrynTwZ80s+eWSXMnx7IUQjFmkYnlzO53Lr9FVmsIUrZcIj9N6jN6MfkW83/Yta8p1CTOmmhwvPlWaS+FfIv7nSzZFp8O28uIr3ZUIxwYrlskv0PFkk8s++X5L2R2WmMVdR7aYjnPbFR+Jym7m92yMkvEeS8r7UZ4V3tvwjib4OEWzVRGo1wN2AmhUMVsgQmUyGjGQmJKyhEBQA7FdBVCboTkT3EFdzDkmwIGMSQ6oAsPO4lsDkiiiWlYu76jvYCGiWjQl7FEL2bBwByVjsqocWiG37Gz3RDiBlyyu1MbjQgF2oaih0J2mAdonGmNWKTsBpIHSI4GgGq8ldqZmw3Atxd7BTCLaK7vcKmmKS+F7Xsad1rlGOZOWOcYuu5NX7CB8pGHp5seTHjWWMZfC3wtz6vBLJLEpZoRhPzFO6OH6bxZJaHFD1JPH2d3Hm7o7kE4xSbulVnV5E701Y40tsaYk0+BM5W1TYhDAYWiW0LuA0UtiXuS5EdzQ0LCiLkxVJF0KaQnsFuiHZYA2xWNfUmiof3GTQtwpsVDScnSTbOroui5s9SzfuofXlmVazbqGM2iPbmQhKUkoptvwjraPouXLUs79OHt5Z2dNo9PpI/u4Lu8yfJhquq4cNxg/Vn7LhfmdEYa1jd5apyTbqr0YNLp9JH93BJrmT5LhlhnUuycZJbOmfOajW59S2pyqH4Vsh6LUS0uZTjvF7SXuhHkVidRHSfinW59uxrNLHLBxa+zPnsmJ45uD5R9bGUM2JSi7jJWmcnqWl7l3xXxR5Ms+PlHKEx31OpcdI3xZJYpxnB1JMyoa5ODeu3Q+p0+aOpwRnHhrdex4epab1Mfcl8UTy9L1XoZ/Tk/gnt9mdvJG1welS0ZaduW0cLPlaLikenW4PSzOvlkedKjzL1ms6l1RO42tDEVRrVI0V2oKGwIbRSRSRjsZdo1sa0JxGwLgolKhogrwCGuAIGuCZId0HIRlwwuwyLclMyU5Gbe5bPVo9C8zU8iqHhe5sx45vOoSbRWNyy0eilqJKU7jj/3O3CEccFGKpLhIaSjGkqR4tfr46WPbGpZXwvb7nqUpXDXbltabyrXa6GlhW0srXwx/uzgTyTy5HPJJynLlszyZZZJynNuUpbtsIyt7HHmyzef6dFKRU3sS2OW7FRobUPk7HRtD3NanKtl8if+54+n6J6zUb2sUd5P3+h9KlGKUIpJJbJeDs8fFv5S0Zb6+MGKclGLbGYZZ9zpcI7nKhtydsQxFADAAEAAAAAAAAACAYgAAAIBDEAAAAYAAANAA0AxiQ0A0MAAY0CGgM883jwycFc+Ir6nDWhzyk5SlG3uz06jqjeWUccISjF0pS3syXUtQ+OxfZHLkvS06lvpW0QP2HUJbSgL9k1SfEH9max1+of8y/Q9OLVZmvjUX+Rr3iZfJ5I49RFV6VS9/B09Fplhxpvfzb8v3I/aIy5xr8i56juh2xTS8s2Utjr3DGYtKc8/UlS+SP8AVnmnKmknux5clbIzjvfuc17Tady2VjUJyRclXuXhh2RHTNEtjFkXixO6KYkrCIAtxIaMVSyW0xsT5IABWKyKdEtMdhZBm2wsslogQdwVsQ07INLH3GaTGwL7kS6ZI0UCv3HdA1XBP3KByFbf2HaQOqAVIezM265C/Yqqb8IV0STe40Kb9wsSob3KK7ieSdxWyBu0FpKwFIBOQWQ3TCy6GiYNhBWW0kQSJvcvYl0FSFlUhVuByIZ4f84eW7TbwrbzV3/Q6yZycc4RisErWb1nOmvHczrG7L9MKmttxt2Z9w1JmrTNbdEuREmT3MaGlhbQoyT2ZQCcxbMJInhlGiSQOSEmmJkClL2EAFBQUOrOho+lZ9RUmvTx+8v8GVazadQk2iPbnqFs6Gk6Nmz1LJ+7h9Vv+h29NoNPpFcY901/NIz1XVcOG4wfqT9o8L8zojDFe7y0zkmeqtdLodPpI/BG5Lmct2Y6nquHDcYP1Z+y4/U4+o1uo1TanKo/hjsjBR9yW8iI6pBGPfdno1Otz6l1OXbH8MdkedRKoEclrTbuW6IiPQUaKr2BFGKvf0rU+lP0Zv4JPb6M62aClFnzSO/oNR+0YPifxx2f1O7xsu44S58tdfKHF1uB4crpfCzzqjv6/TrJiarflHD7a2a3NPkY+Ftx9s8dtwSR9F0/P6+mTbuUdmcBJns6dm9HUK/llszHx8nC+vqVyV3D3a/B6mJpcrdHGPpciuJxNTh9PO0ls90b/Lp1zhrxW+nnijRRGol0ebMuhHaHazSth0TYiKoqi0h9pNolIrstFKNFIaGLjQuDSZkwpoG6EmNgC3GJkxlzYBPgz4ZolLJLtxq2dHS6JYqlP4p/7HRhwWyf4wteKsdJoe5rJmXHEf8AJ0kklSQWkvZHK13UlTx6d78Of+D0o4Yauf5ZJa6/qCw3jxb5PL/CcKbc5OUnbfLZV877mcmcOTJOSdy6a1isJa3LjSWxn9QTaNbNo3uaabTz1WdY8f5v2RGDDk1OVY8atv8AofTaPSw0mHshu380vdm/Dhm87n015MnH/V4MMNNijixqkv6mi2AjJPsj9XwejEa6hybTlnXwr8zEPO4GTExDEAAABQAAAgGIAAGAAIYAIAAAAQBAAABggAYAhoBgBSEUgAYDSAEZ6iLnhcE2u7ZtPwXOcccJTk6UVbPnc+eebNKbbpvZXwjXkyRSGdK8nQj03Tx5a/ORf7DpfxQ/9xyoq2eiEd0cv5Y/+W7hP8vcunYJfLJflIP+X5F/DnL+jPO2+5YofPLl/hXudTTwjp8KvZJf0N1NXjcwwtuv28DwZ8cl3STj9VTN1sq5HPJLLPufHhENnPfjv4tkb12HG/AqS8Bdi3MGSuQBMYEvcBu7EyBNkNlMhmKpfBDspk3RNBWxpBYWYqUiRti5IGpbbitMQiKpyRm3uD5Ja9gNEDM02uR9/ugGwuhdyY000UUnaFwxcA5AN0xNewrQnKgJnwZpstyM5WZxCKvYOSVbLirAXa2FtM0XsKlZFQ2/Ym2vBpIPAGXc2OVmmyRk5bgS0wSKcvZE2UVGVF91mXI065GhovuOyBpmKr2BtUSkn5FW4HP7XLrffdxUHFfR7HQo4nppYXqO6XqvVXz/AN1f7HYt2bskemFVNIm6ExGtkfLBxYIruCpUWh20NvYmrAaaCW4qDeghJUx9zewUz36Ppeo1FPt7IfikZRWbTqCZiPbw02e/SdJz6mpNenD3l5Ozpum6bS/E13zX80vBOq6rhw3GD9SftHj9TojDFY3eWmckz1VppenafSK1Hvn+KXgjU9Uw4m4wfqSXiPC/M4+o1ufUv45dsfwx2RgjG3kRWNUhYx77s9Op1ubUWpyqP4Y7I81FLcKo5bWm3ctsREeiSGhjSMVCVh2lJblJE2ISKSKUWWok2MqPTo8z0+ojLw9n9jJr2GkWtprO4YzG+n0MkpR2+6OHq8Pp5218stzp9Py+pg7X80NvyJ12Luxulut0epeIzY9w5qzws5KQ0gouKPInp1Ozo8vq6dN8rZnm1+L4e78L/oZ9Py9mbsfEj354d0KfD2PWx2jNi1LltHCzj0NIqqbT8OhpWePaJiZh1bJIqhoaGgorfdDezBvcht2PQ0GthIbaoqIyPYwb3NZuzKSoiwa2QNklRi5SqKtiImZ1CpuuTbDpZ59/lh7+56tPokqll3ft4R7UklSPQw+J93aL5fqrPDghhjUUVlywxY3PJJRijzavqGPTpxj8eT2XC+5xM2oyaifdkk39PCN+TNXHGqsa45t3L0a7qMs9whccft5f3PBYnsLuOG1ptO5dEREdQpvYj5mEuAWyMVDL0+DJqsyx4lb8vwl7laTTZdZl7Ma2/ml4R9LpdLi0uJY8S+8ny2dGLDN+59Nd8nHr7TpNLj0eJQxq5PeUvLPQFVYSkoq2ehEREahyzO+5KUlFWzztuTt8jlJylbJMkAwEEMQAFAAAAAAACBgAAAAAhiAAAQAAAEAxAFYDAYQDAYAihIoAQwRlqc60+BzfPCXuxvUbk1t4Oq5+5rBF7LeX+DnKG5e8pNt227ZpGK8nnXvynbrrXjGhGFLgtPsXc/y+pUUzXS4XmzKb+WPy/wCRSvKdFp09Gg0zV5J7yk7b/sXqc3fPtXyp/qy9RlWHH6cPmf8AQ8aZuy34xwhhSN9y1ToHuQpB3HO2HtZaojt8gkwNE0DozqmX22tmVBwSxte7EySqWyGinyS2YqzkSW6JZBNhYMlmMqYmS2FmOhQuSbdg5MmlMCO6yXJjQ2b+xLp+CFIpST5RQnBVsxdn1LbpCW6AmpLhhu+R8C7twFIlfUcpLwS02WIDbVEXZcYr2G0jLaIRUXuS0GxRdicvYkSJpVP6kjbIdjQvejNq2NS9xtrmgEkKmUmmMCaKULW4Whd7SpAXslyTa8ENt8h4GhVjRmO64Ghy8mHHPrUYJVGMe9pN03ydO75OXFZJ5Xqbj/Hqkt6W1HTrc3ZPpjU20Iaoo1MyV2U3sLhCsgKGthU3wezSdN1GpacY9sPxS2RlETPUJMxHt5lyevS9Pz6ppwj2w/FLZHa0vS9Pplc/3s15fCFqeq4MC7YfvJLxHj9TfGCK93lqnJM9VhWl6bp9NUpL1Jry+ELVdUw4bjB+pP2jwvzOLqdfqNS33S7YfhjwYR+pLZ4rGscJGOZ7s9Op1+bU7Tk1D8K4PM6G0ioxXk5rWm07luiIj0lWykihqJhsJIqgRSRAkikhpWUomO1SkUolKI6JtCUR8FIGiBVYUOhpAbaPL6WeL/lezOrljcGcWtzsaefqYIt8rZnoeHk3E0loyx9uPmx9mSS/NCij166HbJS8J0zyrk5vJpxv/rZSdwuDcZprlM7MWsmFNeUcXydPQTvE4+Ys2+FfVpr/ACwyx1t480e3O/aSsVG+uhVS/DL+jPO3Rr8qvHJv+WWOd1NCb3Egvc5tszXI63DYTkFNsTlsQ3uKKbZNg5YTSo1jBt1FWz1YtIvmybv2N2LBfJPXpja8VeTBpp5nfyx9zo4cEMSqKNEklSPDq+owwpxx1Of9EelTHjwRuWibWvOoevLlhhh35JKKORq+pTyJxxfBB+fLPHm1E80nKcm2Yp2c+TyLW6r1DbTFEdybYIQOSRzNzPI9yUVPd2IygDe56NDocmtnt8ONfNP/AAerQdJlnrJnuGLlR8yO7CEccFCEVGK4SOrFg33Zpvk11CdPgx6bEseJVFfq/uaiFKagt+fY7ojXUOYSkoq2eeUnJ2wbcnbAqEAAAAABAAAFAAAAAgAAAAAAEEMQCAYCAKAAAgAACshiQwhjQhoBjQDQDo4mv1Hr52o/JDZf5Pf1HP6WHsi6nP8Aojkwj+ZzZ7/thuxV+zgqNklRK2KT3pK5PhHLEbnTeuEe+XZH8zpRUdLgt8+39jPR4Fih3y+7f9zzarO82Tb5Fwjq6xV/tp/XKZSc5OUnbY1wZWUmcnttXY1uQi0wNFY9ybCyimxBuAClfgm2WyWyCGxMoiVEVIqsGybIHJEDcnRLYUbCoNhX9SaA9hXYNr3Ja25MdKGheSG6e5Pe72GhsqGoqRj3Pyx+pXA0N6pE2Zeo3yxby2Gho5Ily9hKLB1FfUuglyX3UZ21ugV+So0t0NUZ3sPu2CqdIlpB33sIoT34BR9x8CCHSCkPYTlRiqXFEMpysiyhqh7kjKHz5FVC4CwLTE3sKwdsBCafuOikgOW1PHrI6fHOMoSvJJNU47nSv3Rz3nh+3PL2TqE/Scq238/rsdHstmzJ9bSqbtjUqK7a43PXo+m59W04QqH4nwYRG+oWZ17ePuKx9rklJ0n5fg9+s6Rk09yhL1IrmlweBQ7WW1Zr1KRaJ9PpND07SwxrJ3LUN7p+DfW639lxd0ccp+KXC+589pdRl0uTvxOl5i+GfQaXUYtdibjtNfNF+DrxXraONepaL1mJ3Pbg6nXajU2pyqH4Y7I80Tp9R6d6TeTEvg5cfY56jRyZYtE/JupMa6NIKLQmadsjSBoaLSJsQuC42HbbNFExmVT2lKJSRSJtCSKoRcTGQLgVFuIUQTRVAABSAEVRBJ7enz3ljfndHko0wz7MkZezNuHJwvEsLRuNPbq8ffja90cyPFnZyLug/wBUcqUe3LOP5o7/ADabrFv4asU96SlfB69DLtzdv4keXgvHLsyQl7M8/DbjeJbrRuNPfq4d+Nr3Rz1vFNnVybxs5Ul2znH2Z3+bXdYs04p+hdE2Fis8x0HbAmzbDgnk4VR9zKtLXnVYSZiPbNLfc9WHTylu12r+p6MOmjjV8v3NpSjCNyaSXlnoYvEiO7tNsu+oTjxRxqkic+ox4I3kkl9PJ4NX1Srhp1b/ABM4+XK5NylJyk+WzZfyK16olcUz3L26zqU8ycYfBD+rOf3OXJO8nuVsjjtabTuXRFYj0aG1RLlRLlbMWQlJt0tkCoT5N9LpMuqyduOOy5k+EZRWZ6hJmI9slGU5KMIuUnwkdzp/So4e3JqKlk5UfET1aPRYtHD4V3ZHzN8npO7Fgivdvbnvl31AADKeTxH9TpaVTyKOy5Md27YgKxMQAAAFAAAABQAAEAAAUCAAAQAAAAghiAAAAAKAEAQAABWYyRhDKRKKQFIJzjjg5y4Stgjya2GXPWPHSgt5P3ZLTqNwsRuXNy5JZ80sk3u+F7IceD0rp8vOSKLWha/86P8AQ4ZxXnuXTzrDyNVuz16DTuT9Sa3f9ENaFucXKfdFPg9OpyrTYVGHzy4/ybaU4Ryswtbl1DDXam36MHsua/2PDe4IGc97Tady2RGo0pMpMzSLW2xiqkaRJSY0qYGvgORDAYxCsAaIY3ySyKTZEvuNshsBMlsp8Gcr9gG5Et+wmybQ0Biug2JbAbaJlsF0RKQXbOUmiFJtk5J78kxmkyxA9C3HVIj1fCQW5LfYx0Ki7lvuappHnVp0jS2thMDX1FfANp+DLlFxe9E0KilZdLyFUKrIpunwZ8DnstmRTZYGidrYTTohNr6EvJvuyipEPu9yk73TBsISbSFfuNMpJMis27AqUUEeKookaQ2kNNJEEtCaG2K7KHEolIfa6AQ6oN/B6dJoc+qkljg68yeyQiJnqCZiPbh5JOEf2Vwl6mTL3xdbV3Hf02gz6p/u4VH8T2Rnh02m0v8AxRjhmyY8kexwft6jV0/yR3dT1XBgThirJJbVHhHVOOut3nTTzn1UabpOn067sv7yS9+EPVdWwYF24v3klwo8L8zjanW59S6nOo/hjsjCMUYTnisapCxjme7S+g0PUMesXZkShl9vD+xhr+m23kwpd3Lj4ZyI7O1afuju9O161C9HM/3i4f4v/kypkjJHC7G1Zp3Vw2t2mmmvBphlPBkWTG6kjq9S0HfeXGvjXK9zkpPzyc+SlsVm2tovD6LS6jHrcHcqUltKPscjX6N4JucV+7f9GY6fNPTZllg/uvdH0H7vV6dTj8UZI6qzGemp9tMxOO249PmkikrN9Rp3hyuD3Xh+6M4x3PPtE1nUuiJ32lRLUS+0aRhsJRSGyqKUTHYzSZSiaKJVJIbERiUA0YgbEMVAIpCoYQABVEUg3KSH2l0joaeXfgjfK2PHqoduRP8AI30T+aP5k6+PwOS8bnr1n8uD/jm/Td5JIXI27SYHjul1MT79PF/Q52qXbqL/ABI9mhl3YWvwsy1mGU3BwVtNnsXj8mFz1+N3jKx45ZHUUerDouHkd/Q9kYqCpKjmxeHM93Z2yxHp5sOjjGnPdnqSUV7Hm1GuxYLXd3S9kcnU9QyZrV9sfZHVOTHhjVWEVtfuXS1XUsWG1H45fTg5Go1mXUSuUqj7Hnk73IOO+W1/bfWkVW2Z/cp+xP3NbYbexLY2xMol2yop7Jcm2l0mbVTrHHbzJ8I7+j6fh0vxfPk/E/H2N2PDa/8AjXfJFXO0PSZZGp6m4Q8R8v8AwdvHjhigoY4qMVwkUI7qY60jpzWtNvZilJRVsieRR2W7Mm23bNjA5zcvoiUAFQwAAEAxAMQAFAAAAIACGIBBTEMQQAAAAAAAIAsKBAIB2AgAAALAzGSikENDQhrbkCc05wxSeNd0+Ejnfs2tyL4slfmzLU6/LPNJYpduNbKjB5skvmySf3Zy5MtZnTfWkxD2f8tyvnLH9B/8uyrjLF/keHu2tt7HV6bp3CDyZFUpbu/H0JSK3n0tt1+3mnps+KLk5Rpezozty3k2/uejWalZcnbF/BF/qea74NV4jeqsq712dAye5XW9jX0MGRqx7j4QrIKjJo0UzG6KUgN1K/oNMyvbYFfuQbdy8iZKb9x2UDexm78MpkMCRA7JuuQpv7kMbIbIJkiFIpsXd7lA2IdkOwJkeHXa2Gkiu5NylxFeT2yjkl8OJJzeyTMtZoMkMXqtxzZIbtJVt9DKvHccknf05OPV6rPP93pJP6dyIWuUcjjmhPE7p3wavWL0LhFKSa3/APv3PPLM82sytxU3Kbaj4bZ08a/w18pdjB2uKkt78mm7MtPjeLDCDq0vBvG6OSfbdBxSSKTQqdCi9zFV7DtNGb+4WNDRSa87D9QyVsaVcjQpysqMkjPuXArYDySMJbs3dSW5m8e+25YQ8exqZxg0U+OSSp3fAcIjcLfuNC7F3V5Jf3JQ0KtD7iaGgDYCkevS9Oz6t/BCo/ieyLETM6gmde3kW569L0/UaquyHw/ilsjs6XpGm0y78zWSS99kh6nq2HCu3CvUa9too3xhivd501TkmeqjS9I02nXdlfqzXLe0V+QanquDCu3FWRrhR2SOPqtbn1VrJJ9v4VsjzqJJzxWNUjRGPfdngnkhm/ack+xZpZ5S+vJ7jw5sMJ9XxXjXwwbtLl/U6KRqyTvUtlUpMuC9ykh1W5p2yJRGk4yUk6a4ZSQU/BNjvdP1a1WHtnSyxW/1+p4epaR45+rBfC+V7HjwZJ4csZw2aPoYShq9OppbSW6O7HaM1OFvbntHCdx6fPdux7+mZvRyenJ/BP8AozLPi9HI4+PBBxRa2K/+NsxFodTX6f1MbaXxLdHIqzt6PL6+nqXzR2Zz9ThWPO/aW6/udXk1i9Iy1asc6njLCK2LUASrgo85vKgaGMISQND4FZFIAY0AMQxpBCRVAi+EXQitykK9yhpAir2J4CyzKtdNLtzL67Hq1EO/G177HgUqkmuUzozd47/M9HwrbpMNGWO4lyofw17rYVhJ9uTJH2kQ2efkrq8w317h7enT/eTj7qz31vfk4mHULBlU+a8C1HUsmS1F9kfZHdgz1pj1PtqvjmbdOrn1eLB80rl7Lk5Or6lPJcYvtj7I8Esjl5IdGF89r/1DOuOIOWRyE/uQ9xpGpsC5KtCdcIQDbsQJttJW2zp6TpWXKlLM/Sh7fzP/AAZVpa3UJNoj250ISyzUIRcpPwjraPo6VT1Tv/sX9zp6fT4tNDtww7b5fl/manbj8eK927c9ssz6KMYwiowioxXCQwM5ZEto7nS1NG0lbZjPI3stkS227YioACh0EIYAAAIYCYAAAAAFAAIAAACAAAKQWABAIAAYhiYUgAAAQxAAhiAAAYGaGAwgPD1TU+li9KD+OfP0R7cuSOHFLJPaMVZ81mzT1GaWWfMnx7I05r8a6j7bMddyFKhq5EI3xwlOcceNfHL+i8s44jfUOiW/TsL1OobSuGN19HL/AODqa7MsWL0YfM1v9EVFYunaLZK62j7s5ne8knOfLOm08K8Y9tURynaVH3H2+w6sq9jnbWcoX9yba5NWKVPwQSnZSJ4fAXuQUhiSsKrgirTVFpmNlJgbBRCZSlY0BsWwULdFA47cGbRp3MmyDJolouVrgm/dAZtEtGra8Gbe+4CoTG2LuAhykpJrlcNFPPNr4gbIlwSRwJ6eazajFCLaTtUadLwuWunKS+S/14N+sYv/AA3qRcoyi/D5Nul4oQ0eOVylKcVJtnTN/hthEfJ7NhMTdE96/M5mxUm+Bx2XJPcmDarYCxKmyO4ae40NtlwTJk8kt0NKqkyaaYKQN2EXHkvurwYpu9i4v3JMKq7RNtPgb45IdpgPZjujO9wteWXQp2JJlKUa2TYu9+Y7AUkezSdPz6t/u4/B5k+D3dJwdPyxi5S783mEtv8A/Tpa7U5dNg/cYO6vbZR/I30w7jlaemq2TvUMdN0rTaVepmaySXLltFGeq63hx/Bp16j8NbRRxs+rzap/vZtr8PhfkYdrsk5ojqkaIx77s9OfW6jUy/eTtfhWyRn4I4NItHPaZnuW2I16SUkNFJGGxyMscjWo1HqtenmXal4rb9KZ1qOZqMEpdQjp4ZZRx5bnOLVp7+P0Oskbcs9QxqStlJXyUolKJo2zSo0WlsNRZcYGMyI7dj3dNzvDl7JP4J/7mCgNRplpkmlomGNo3GnS1+Dvh3Jbrc50Yo62nyevp1fzLZnPy4/Tyyj45X2OvyqxasZatWOdTxlekyelmX4ZbM9Wvxd2LuS3jujwuPwnSwT9fTJ/zLZjxLxaJxymSNTFoclcbFDyQ9PJKPhcfYl+5xXrNLTWW6J3GwMVNlJGITRJoSkNBUNIPIcIApA2JsAGthtk2kOMJzfwxbLWtrdVhJ1HtXgLrk2hpZtfG6+iPRDT44eLf1Oqnh3t+rphOSI9PHGEp8Rf5m8NLJ7zZ6JTx418TUTzZdfjivgXc/0R0Rhw4u7MOVrenohhhDhDyZceKLU5qP0OTm12WapS7V/2njc3KVtkt5VY6pCximfcvVnyReecoO4ujCU2ye5GM8i9zjtM2tMy3xGo0JzpmUp2wlJMkyiFUrY+NiU9gvcB2PutUZpTnPthFyk/CVnU0vRs2SpZ5LFH8K3l/wDBnXHa3qGM3iPbmO7Sju3wl5OjpekZ81SzfuY+z+b9Ds6fR4NKv3UEpfie7N7OunjxH6mm2WZ9MNNosGlj+7gu7zJ7tnoEJyUTpiIjqGmZ37UTKaj9WZym39ESZJs5ScueBAAQBQAAAAAACHYAIYgAAAAABBTEAAAgAIYCAAABAAAAAAgAAAQUAAAAAIAAAARSQluZ6nK8OCUoxcp8RS9wOX1jVd01poP4Y7z+/sc1UeqOg1WRuUo7vdts2h03N57f1OG9bXnenRXVY08cau3wjudN0vp43myKm/fwvY8+m6dNZovJ29q32PT1HUqCWmxS/wBRspXhHKUtPKdQ8Ou1Pr5tvljtFGEMknLxQZMSlwx44ONGmZmZ3LZEaehLbhiaGpfUuNPkDLYTa9zWcYvjZmTiQJsVJg9gUqMZDS3KJT9x2iKdIdE91B3MC7oalRC3L4KNFbCiLa4Y1N1ugG0vYzcbNL2IbAzaolqy5OjJsCZJx4IbNCGBPcFiaCn7AJitIb25ROxFeLq3xaDJ+X+4+m79O0/+hE9WajoJt7K1Zn0mff0+FPaLcUbNf+f/AFjv5PbK0+aIa35HVh2t8GtkX2HGLb3H2tPahq/YbA4L3F2spv6AmTYh2hVZclZFblDfHI1uhUNbBVw+w29yFKg7vZGOhXBDlb2Hu+TbT6TNqZ9uHG5fXwjKI2TLCjfTaPLqp9uHG5vy/C/M7el6LhwR9TWTU2t+1Oor7svP1fBgj6ekxqTXFKor/JujFqN3nTVN99VRpOh4cK79VLva/lTpfmTqejY8ke/SySvhXaZzdRq9TqX++yOvwrZFaPW5tJO4O4+YPhj8mP1ro4297YzwTwZHGacZI6mh6q4Vj1Vyhwp+V9/c9y/Zuq4H27TXK8xOLqtJk0uTtmrj4kvJJi2P5VncETF+p9ulrumRyr1tNVvelxI41OEnGSaa2afg9mg189JJRlcsL5j7fVHT1ejxa7Cs+BrufEvf6MTWuWN19kTNJ1Ppwe290HbRq8csc3GSpofZsck9dNyIxbLSY4o1UbMZlHGyvJLWy1MIfDgkoN3yvP8AVo6/bxRy8/r4c89JHB3/ALVNzjJS448HdjjSqzZlnqGMMljbRShRunEUt3aOfbJKSQwRTIEhklog9OiyenmSfyy2Nddj2U0uP9jw7rdHVi1n0yb9tz0PFtzpOKWjJGpi0Od9DfQT7Mrg+JcGEl2yp8p0OPwTUk+GcmOZxZNz9Nkxyhr1DH2yU19meWK9zp6qCy6d15Wxy0/hs6vMrq0Wj7YYp60oYk9gs4m06EJypBHuk/hi2WIm3UQhS5CzeGkyT+Z0j0Q0mOHO50U8S9vfTCckQ8EVKfyps3hpJy3k6R7JPHiVtxijz5Nfij8qcn+h0RgxY/1yw52t6aY9Ljh4t+7NHKGONtqKOXl1+WfDUF9DyyyN7ybb+onya1jVIWMcz7l1smvxx+VOX9DyZuoTlsmor6HPc2zOTZotnyW+2yMdYeiWdvduzP1LZl4KijVpmtzbRHcU0vJNpBR9zOSVlORnJ2yxAmTpk273Pdg6Zqc9Pt9OPvP/AAdTT9I0+KnkvNL/ALuP0OimG1mu2SsOFhwZtTLtwY5TflrhfmdXTdE86nJ//GH+TsRSjFRilFLwhnVTBWPfbTbLM+meHBi08O3DjjBfRbs1ES5pfU3xDUslzS+rM3JvyIopzb+iJAYQCAAGIAABiAAABAAAAAACAYgYAACABiAQDAQAOwEAAAAAWAgAAAAAAEFAAAAIYgAAEA0eLUvUTyPty48ONcXyyOsa39nxeljdZZ+V/KjhJuW825P6s0ZckR8WylN9uu4Qb/e9Rb+0ioafTzkox1TlJ+LORsvB1+lafsg8+RU3xfhGuk8p9M5jUFq9P+y4e/1ZN+F7nix5JTbbNNZqnqM7afwR2ijKDfgwvMb6ZVjrtupPyV3GV/kUmYMj7ne5rGX3MbcXaKWTw40Bq5EtgnflCk17gLkTRNh3MxVV+4bE9yYyCkNtEfmCe+4G0NzVK0ZQkbrgsCHB+Cd0b1ZLjZRl3bEuRpONGMgJbsiTKf0I3IE1fBDTNOEK15Azbofeq3HJrwZu2A+5PwS2vAnaXJDkB5+oLv06j8O8kviVp7i0cXjxO3GXdK/h4HrJf+HlPzD4/wBA0sXHTw7kra7tvrv/AHM9/DSfba/bYTbXNMTf0ZLs1sld/sgU5XuSm0PkovvC17kV9QSJoVY+76EuS8sXeNKpNoLsV34N9LpM+rlWDG5LzLhL8yxEz6SZ17Y3R6dNpc2qko4Mbn7vhL8zsafomn08fV1uRTrxdRX+Q1HW8OGPp6PGpVw6qKNv4oju8tc5N/pVpui4cEe/VzU63aW0UPUdZwYI+lpIKVeUqiv8nE1Gqz6p3lyOX08foZw+onLFY1SCKTPdnp1Goz6uV5puS/CtkvyJSolFN7HNa0zPbbEa9B7icaEty/m2RiHiyTw5Y5McnGS4Z39NqMXUsDx5YpZEvij7/VHBUGa4XLFkU4NxlHdM2483CdT6YWpter0U9Nmp7xfDNen6qWlyU98Uvmj/AHOvF4+o6N2qlw17M488MsWRxkt0ZZInHMXp6Ss8o42dLqGkWbGs2Ld1dryjmRhZ1OmZtvQm9n8tmGswehntL4ZDNEZKflr/ANSkzWeMvMsW5agkacoXBxS2uJl1WNdaWWTqGD91Kl5le/2s7TR87LPhw6TW4cslHPkyScU1u90fRR+VXzRtzRqIYwVUUhMpbnPLImhcluIVQEUUlsOtxmUQgVHt0E95Q8co8P1NNPk7M8H4ujbhtwyRLG8bhrq4duX/AFGEltZ79dG8fd5juc/uVGzzKccm/wCWOOdw6Gmn6mmXutjmZo+nlnHwpbfZns6dP+JD7M2emxyyOclbZ1cJz4asN8LS5cFKW0U2emGkyS+b4Ue5+nhjb7Yr6nlydRwx2gnN/ojCPHxY+7yvO1v0wuGkxx53Zs3jxLdxivqcrN1DNPhqC+h5JTcnbbb+rLPkUr1SD8cz+qXXy9QxQ2jc39ODyZOoZZfLUF9Dw39SXI0Wz5LfbOKVhrPI5O5Nt+7Ic/qZ91iNOma+6wZF0FjSmwIcqEp2+2KcpPwlbMoiRdLyPuSNceh1WXf0+xe83R7MXR4rfNllL6R2Rtrgvb6YTkrDlynXLLx6fUZ3+7wya/E9l/U72LS6fD/DxRT96tmzZ0V8WP3S1zm/hyMPR5vfNlSXlQ/ydLT6PBpv4eNd34nu/wBTZD2o6K4619Q1TeZ9nYhOS+5Lk39DYxXaXInP2IAobbfLEABAACsBgKwsBgKwAfkBAAWFgIBiAAGIBWAwEFgMQAACAAAAAAAAAAEAAAAACYxMAABBTAQAAAAAIAABDDYD5HNmnqc88s3vJ39voLcyTkuCo905JVu3VHnTuZdfp7NDgeozqPMI7yf9jpdV1HpY1psbpv5n9CsEcfTdC8kua/VnCnnnmyyyTdyk7Zun4V1HthHynbROjaMtjzxdmiZo2zbqSNIyR5lRrEo3TRaSaM40WvuFPsQnHbkar3E2QQ4sVMpsXcQKmCDuDuTIHQUJEybXkDeBvGS8mGF2jdbFgapr3JlNIm0/A6TMtjKeW1SRi22eiUUZtUyDK2vAm37FN/mR3IgVp8idIbJaAT5CqRMmS39QpSMyn9yGwjHVb4e3hSaT+wtLNywRbadWl9k6Q9TJrDKuX8K2vdk4GvQh21SXb+a2Mv2n233F+ZFvwwdryY6VdDaryZNtfQpJtAP7gpfUOw20+jy6qfbhxuT8vwhEbNsOfqJx48H0Wm6Lh08fU1mROvF1H9Ss3UenTawPD3YVtajsv7m38ev1Tpr579Q8HScGgnvqpy9S9oS2j+p29ZnzaXTr9k08ZRrxxFfY5efo6lj9fQTWSD/lu/0MdFr82kl2NNxTp45+P8GcW4dTH/WMxy7h59Rnz6l3mm5V48L8jBRo7+XS6fqWN5tK1DKvmj/k5GTHLFkePJFxkvBoyVtHfuGytonpikNV5RVD7bNW2RJtfY0irW4orwawjToxmVJQouMN9jSMLNIwSMJsJhBvwarF7jjs9jRUzFNttHk9DMn/ACvaX2PT1HAnFZY/n9jw8HS0eRZsDxS3cV/Q7MExaJxW+2u8anlDlxbjJNbNbpnVypazR9y+b+5zc+N4srj+h6enZe3I8cvlnx9zHBbheaW++i8bjlDywbSpje5vrcXp5u5LaX+5nHg0ZKcLTVnWdxtxtXCC63pHOKcWnd8KT4/2OtRxsuGGT/mGed98MtJ3xSVf7s7Kdxi/dFyR1BB1Y+ATFJpGrSqcrRLkS5E23tuBo2TJ7mmPS5sr+VxX1PXj6fFb5JOX08G+nj5LfTGb1h4FJy2im39D0YtHlm7l8C/qe/tw4I79sEvc82XqeGG2NOb/AER0R4+PH3klr52t+mHqyxc8Li+ao4TyVsbZ+o58iai1BeyPBKTv3bNfkZK5Na+mVKzX29um1S0+Vzack1VFZepZpv4agvoeGyHI1VyXivGJZ8Ymdy2nklOVyk2/dk9xk2JySMNbVcmT3EOewu5F0NLEQ5xXk0xYs+f+DilJe9Uv1MorM+oJnREymke7H0nLLfLljD6R3Z7MPTNLi3cHkl7zd/04N9fGvPtrnJWHEj35ZVjhKb/7VZ7MPS9Tk3n24l9Xb/Q7SSiqikl7IdnRXxqx7a5yz9PBi6Rp4b5HLK/rsj24sWPCqxQjBf8AaqKsVm+tYr6hhNpn2qwJsDLTEwEBdAuhN2ABAAAAAAmAwEICgJABgIAGAgAdhYgAAsBAOwsBAMQAAAAAAAIBgIAGAgAAAAALEADsQhhQDAQAAAAAArXuAxAH32+4AAnOC82R6qvYIvd+AI75PiP6iayP+dr6IDlxjgX8Pp2aS95bFXGDTXTMkWuGmjs+CfJo4t3J8t1TqD1M1iUJY4Q5jLmzxxaRp1T/AKnn/wBR54mi3cttfT0KRSkYrgpcGuYZPSt+GaRb9zCHBcOTEehTaK9RmUSvJNi/VYeoyGTHljY1eT6C772M2JE2rVWU0yPA4jYpJmGbJ2zSPQjwan+IzKO0e/BO0ejubR4tL8q+x7IFFptrca/NDXAATK0ubJchvglkEuS9jOST8FSJfBFZh3e4SM/JRTJdjfIibEtfYiS+qKkQ+AMtQqwyl+D4l+RnpoyWni3Vzubr67mmf+BP7MIfwYf6UbN/FPsu0Nk9xgzFTbi+TXS6bNqZ9uCEp/VcI88vJ9f0T/peM2Y6RadML24w8mn6Ph08PU1uROv5bpL8/IajrOHTw9PRY1t5qor/ACR/xD8+E4pne/CeNYY1ry7ltm1ObUy7s2Ry+nhEqKIjyWuDmmZn22w9Gl1OXST7sUtvMfDOv26bq2O0vS1CX/37o4S4PZ0z/qGD/UZ47zvjPpjav3AUc+h1HmGRefDR1aw9W09SShniv/v5E9b/APK+7PP0r/qEPz/2M/0ZPx+4lh+qvL7eHLhngyPHkjUl/UShTOn1v+Pj/wBP9zwxOfLXhaYhsrO42Sxm0YKgXBcDTMsj7SlEbBcsxQ0vYpKmKPkYQ+S8GX0c0Zrxz9iV4JlyzOJmJ3B76dDX41PEssd63/I5qk4yTXKdnV//AG6P/wCM5Pg6PK91tH2wx+ph1tSlqNIskea7kc1S2Olpf+nx+zOWuWXye4rf7kx9TMOR1LTY8nVdLj7pxWZylPtls6XsddypUjlan/r+l/0P/aR0vJoyTOq/4zg1JvZcm8NLmycRr6svp/zs6y4OjD41b15WlrvkmJ1DwYumxVPJK37LY9Kx4cEbfbFe7NkcTqv/AOr/ACOm0Vw13WGuN3nUy9uXqeDGqjc39ODxZep5p/LWNfTk8D5JZx38i9vvTdGOsNZ5HOVyk5P6sju9hEfzGj22Lcvclz9heCJcF0iu78ye4kceS6A3RndypJtvwh5OGdToHyTNuLHznSWtxjbyYtBqsq2x9q95uj24ejRq8+Vt/hgq/qdZiO2uCkOectpefFotNhrsxRv3e7PQ2IDdERHphvYsVgDKhWFh5EXQYCGACGACGLyDAAAAgAQAFhYmADAAYAIAAADwHhAMBeQ8hTpvgUqirk1H7s1X8JnznUf4v5gduObFNuOPJGUvZMSyK+2ScZezOHH+Np/9SO1r/wCDD/UgjULFHgApgIAHYWIACwsAAAAGAAAMAAQAAAAAAAAAIYCABeQBvb6nh1Wo1GnS7VCvMmj2vg8es/hgeLJqss3vqpNe0Il6TL2z+L1FB8ymytH/AAF/qOZrv45Udyes0mP5ssX9tzCfV9PH5ITm/oqOGikQdKfWcr/h4YR/1OzF9S1jd+pFfRRPIMD/2Q==');
+    background-size: cover; background-position: center 40%; background-repeat: no-repeat;
+    border-top: 1px solid var(--hair-night);
+  }
+
+  /* inset photograph inside a band */
+  .inset { margin: 8px 0 40px; }
+  .inset img { display: block; width: 100%; height: clamp(240px, 46vw, 400px); object-fit: cover; object-position: center 78%; }
+
+  /* ============ BANDS ============ */
+  .band { padding: 62px 0; border-bottom: 1px solid var(--hair); }
+  .band--pearl  { background: var(--pearl); }
+  .band--paper  { background: var(--paper); }
+  .band--pearl2 { background: var(--pearl-2); }
+
+  /* the one dark room */
+  .band--night  { background: var(--night); border-bottom: 1px solid var(--hair-night); border-top: 1px solid var(--hair-night); }
+  .band--night p { color: var(--night-text); }
+  .band--night em { color: var(--night-cream); }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.5em;
+    color: var(--gold-deep); text-transform: uppercase; margin-bottom: 36px;
+  }
+  .movement-label {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.5em;
+    color: var(--gold-deep); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .band--night .movement-label { color: var(--gold-lt); }
+  h2.movement-title, h2.block-title {
+    font-family: 'Cinzel', serif; font-size: clamp(17px, 3vw, 24px); font-weight: 400;
+    color: var(--ink); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 14px; line-height: 1.45;
+  }
+  h2.block-title { margin-bottom: 40px; }
+  .band--night h2.movement-title { color: var(--night-cream); }
+  .movement-date {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px;
+    color: var(--mist); letter-spacing: 0.06em; margin-bottom: 40px;
+  }
+  .band--night .movement-date { color: var(--night-dim); }
+
+  .letter-band { padding: 52px 0 62px; }
+
+  /* three words that close the book */
+  .storybook {
+    text-align: center; margin: 8px 0 36px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(26px, 4.2vw, 36px); line-height: 1.3; color: var(--ink);
+  }
+  .storybook::before, .storybook::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.8; margin: 0 auto;
+  }
+  .storybook::before { margin-bottom: 22px; }
+  .storybook::after  { margin-top: 22px; }
+
+  .weather-note { font-size: 14px; color: var(--mist); font-style: italic; letter-spacing: 0.05em; margin-top: -14px; margin-bottom: 28px; }
+  .band--night .weather-note { color: var(--night-dim); }
+
+  /* ============ INCLUSIONS ============ */
+  .inclusion-list { list-style: none; }
+  .inclusion-list li {
+    display: flex; align-items: flex-start; gap: 18px; padding: 18px 0;
+    border-bottom: 1px solid var(--hair); font-size: 18px; color: var(--ink-soft); line-height: 1.65;
+  }
+  .inclusion-list li:last-child { border-bottom: none; }
+  .inclusion-list li::before { content: '\00B7'; color: var(--gold); flex-shrink: 0; margin-top: -4px; font-size: 26px; line-height: 1; }
+
+  .closing-quote { text-align: center; max-width: 600px; margin: 56px auto 0; padding: 0 8px; }
+  .closing-quote .cq-mark { display: block; width: 46px; height: 1px; background: var(--gold); opacity: 0.85; margin: 0 auto 34px; }
+  .closing-quote .cq-lead {
+    font-family: 'Cormorant Garamond', serif; font-weight: 400;
+    font-size: clamp(27px, 4.6vw, 39px); line-height: 1.32; color: var(--ink);
+    letter-spacing: 0.008em; margin: 0 0 22px;
+  }
+  .closing-quote .cq-body {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(18px, 2.5vw, 22px); line-height: 1.7; color: var(--ink-soft); margin: 0;
+  }
+
+  /* ============ PRICING ============ */
+  .tier-row {
+    display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 24px;
+    padding: 28px 20px; border-bottom: 1px solid var(--hair-strong);
+  }
+  .tier-row:first-child { border-top: 1px solid var(--hair-strong); }
+  .tier-name { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.12em; color: var(--ink); }
+  .tier-name .remaining {
+    display: block; font-family: 'Cormorant Garamond', serif; font-size: 13px;
+    letter-spacing: 0.1em; color: var(--gold-deep); font-style: italic; margin-top: 4px;
+  }
+  .tier-price { font-family: 'Cormorant Garamond', serif; font-size: 23px; color: var(--gold-deep); white-space: nowrap; font-weight: 400; }
+  .tier-price .inst-label { display: block; font-size: 13px; font-style: italic; letter-spacing: 0.06em; color: var(--mist); margin-bottom: 2px; text-transform: none; white-space: nowrap; }
+
+  /* ===== Tier states =====
+     Current release gets class "active": full colour, price and button shown.
+     Every other tier gets "inactive": greyed, price and button hidden.
+     Sold tier gets "committed": visible, "Fully Committed", no price, no button. */
+  .tier-row.active { background: rgba(168,132,63,0.06); }
+  .tier-price .total { display: block; font-size: 30px; line-height: 1.1; color: var(--ink); }
+  .pay-schedule { list-style: none; margin: 28px 0 8px; border-top: 1px solid var(--hair); }
+  .pay-schedule li {
+    display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline;
+    padding: 14px 4px; border-bottom: 1px solid var(--hair); font-size: 17px; color: var(--ink-soft);
+  }
+  .pay-schedule .when { font-style: italic; }
+  .pay-schedule .amt { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--gold-deep); white-space: nowrap; }
+  .tier-row.inactive { opacity: 0.4; }
+  .tier-row.inactive .tier-price,
+  .tier-row.inactive .tier-cta { display: none; }
+  .tier-row.committed { opacity: 0.7; }
+  .tier-price .committed-label {
+    display: inline-block; font-family: 'Cinzel', serif; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); white-space: nowrap;
+  }
+
+  /* whole-event sold banners. hidden until the event is fully committed (add class "show") */
+  .top-committed, .committed-banner { display: none; }
+  .top-committed.show, .committed-banner.show { display: flex; }
+  .top-committed {
+    background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 60%, var(--gold-lt) 100%);
+    border-top: 1px solid var(--gold-deep); border-bottom: 1px solid var(--gold-deep);
+    text-align: center; padding: 18px 24px; flex-direction: column; gap: 5px; align-items: center;
+  }
+  .top-committed .tc-label { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--paper); font-weight: 500; }
+  .top-committed .tc-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; letter-spacing: 0.04em; color: rgba(251,248,243,0.92); }
+  .committed-banner {
+    text-align: center; flex-direction: column; align-items: center;
+    background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 55%, var(--gold-lt) 100%);
+    border: 1px solid var(--gold-deep); padding: 32px; margin-bottom: 44px;
+  }
+  .committed-banner .cb-label { font-family: 'Cinzel', serif; font-size: clamp(16px, 3.2vw, 22px); font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--paper); margin: 0; }
+  .committed-banner .cb-rule { width: 44px; height: 1px; background: rgba(251,248,243,0.5); margin: 16px auto; }
+  .committed-banner .cb-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: rgba(251,248,243,0.92); letter-spacing: 0.04em; margin: 0; }
+
+  .cta-btn {
+    background: transparent; border: 1px solid var(--gold); color: var(--gold-deep);
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    padding: 12px 20px; cursor: pointer; transition: all 0.3s; white-space: nowrap;
+  }
+  .cta-btn:hover { border-color: var(--gold-deep); background: rgba(168,132,63,0.1); color: var(--ink); }
+  .cta-btn:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+
+  .auth-form { display: none; }
+
+  .refund-section { padding: 24px 0; border-top: 1px solid var(--hair); }
+  .refund-section p { font-size: 14px; color: var(--mist); font-style: italic; }
+
+  .deeper-section { padding: 62px 0; text-align: center; border-bottom: 1px solid var(--hair); background: var(--pearl-2); }
+  .deeper-section p { font-size: 17px; color: var(--mist); font-style: italic; max-width: 480px; margin: 0 auto; }
+
+  .discretion-section { padding: 62px 0; border-bottom: 1px solid var(--hair); background: var(--pearl); }
+  .discretion-section .section-label {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.5em; color: var(--gold-deep);
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .discretion-section p { font-size: 16px; color: var(--ink-soft); }
+
+  /* ============ NDA MODAL. stays dark, the private back room ============ */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(29,22,40,0.93);
+    z-index: 500; align-items: flex-start; justify-content: center; padding: 0; overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-panel { width: 100%; max-width: 680px; margin: 0 auto; background: var(--night-2); border: 1px solid var(--hair-night); display: flex; flex-direction: column; min-height: 100vh; }
+  .modal-head { padding: 40px 48px 32px; border-bottom: 1px solid var(--hair-night); display: flex; align-items: flex-start; justify-content: space-between; flex-shrink: 0; }
+  .modal-kicker { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.5em; color: var(--gold-lt); text-transform: uppercase; margin-bottom: 12px; }
+  .modal-title { font-family: 'Cinzel', serif; font-size: clamp(18px, 3vw, 26px); color: var(--night-cream); letter-spacing: 0.08em; line-height: 1.3; }
+  .modal-close { background: none; border: none; color: var(--night-dim); font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0.15em; font-style: italic; cursor: pointer; padding: 8px 0; flex-shrink: 0; margin-left: 24px; }
+  .modal-intro { padding: 32px 48px 0; flex-shrink: 0; }
+  .modal-intro p { font-size: 16px; color: var(--night-dim); font-style: italic; line-height: 1.9; margin-bottom: 0; }
+  .modal-terms { padding: 24px 48px; flex: 1; }
+  .term { padding: 20px 0; border-bottom: 1px solid var(--hair-night); }
+  .term-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.4em; color: var(--gold-lt); text-transform: uppercase; margin-bottom: 8px; }
+  .term p { font-size: 16px; color: var(--night-text); line-height: 1.85; margin: 0; }
+  .term-note { margin-top: 32px; padding: 28px 32px; border: 1px solid var(--hair-night); background: #3a3150; }
+  .term-note p { color: var(--night-cream); line-height: 1.9; }
+  .modal-foot { padding: 28px 48px 40px; border-top: 1px solid var(--hair-night); flex-shrink: 0; }
+  .modal-foot label { display: flex; align-items: flex-start; gap: 14px; cursor: pointer; margin-bottom: 28px; }
+  .modal-foot input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
+  .modal-foot label span { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--night-text); font-style: italic; line-height: 1.7; letter-spacing: 0.04em; }
+  .modal-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  /* ===== Inner Ring check (first step of the modal) ===== */
+  .modal-step[hidden] { display: none !important; }
+  .modal-step { display: flex; flex-direction: column; flex: 1; }
+  .ring-body { padding: 40px 48px 48px; flex: 1; }
+  .ring-body p { font-size: 17px; color: var(--night-text); line-height: 1.9; }
+  .ring-body p.ring-lead { font-size: 19px; color: var(--night-cream); font-style: italic; }
+  .ring-field { margin: 36px 0 12px; }
+  .ring-field label {
+    display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.4em;
+    color: var(--gold-lt); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .ring-field input {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--gold-lt);
+    color: var(--night-cream); font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    letter-spacing: 0.04em; padding: 10px 0; outline: none; border-radius: 0;
+  }
+  .ring-field input::placeholder { color: var(--night-dim); font-style: italic; }
+  .ring-field input:focus { border-bottom-color: var(--night-cream); }
+  .ring-msg { min-height: 28px; font-size: 15px; font-style: italic; color: #e3a08e; letter-spacing: 0.03em; margin: 6px 0 24px; }
+  .btn-sign.busy { opacity: 0.6; pointer-events: none; }
+  .btn-link {
+    display: inline-block; text-decoration: none; background: transparent; border: 1px solid var(--gold-lt); color: var(--gold-lt);
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    padding: 16px 32px; transition: all 0.3s;
+  }
+  .btn-link:hover { background: rgba(214,181,116,0.12); }
+
+  .btn-sign {
+    background: transparent; border: 1px solid var(--gold-lt); color: var(--gold-lt);
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    padding: 16px 32px; cursor: pointer; transition: all 0.3s;
+  }
+  .btn-sign:hover { background: rgba(214,181,116,0.12); }
+  .btn-sign.disabled { opacity: 0.35; pointer-events: none; }
+  .btn-cancel {
+    background: transparent; border: none; color: var(--night-dim);
+    font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic;
+    cursor: pointer; padding: 16px 24px; transition: color 0.2s; letter-spacing: 0.08em;
+  }
+  .btn-cancel:hover { color: var(--night-text); }
+
+  /* ============ FOOTER ============ */
+  .site-footer { padding: 64px 0 80px; border-top: 1px solid var(--hair-night); text-align: center; background: var(--night); }
+  .site-footer p {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.4em;
+    color: var(--night-dim); text-transform: uppercase; line-height: 2.2;
+  }
+  .site-footer .inquire { margin-top: 16px; font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.08em; text-transform: none; font-style: italic; }
+  .site-footer a {
+    color: var(--gold-lt); text-decoration: none; border-bottom: 1px solid rgba(214,181,116,0.3);
+    transition: color 0.2s; font-family: 'Cormorant Garamond', serif; font-size: 14px;
+    letter-spacing: 0.1em; font-style: italic; text-transform: none;
+  }
+  .site-footer a:hover { color: var(--night-cream); }
+
+  @media (max-width: 600px) {
+    .hero { min-height: 88vh; padding: 72px 24px 64px; align-items: center; text-align: center; }
+    .hero-photo { background-position: 50% 30%; }
+    .hero-shade { background: linear-gradient(180deg, rgba(29,22,40,0.74) 0%, rgba(29,22,40,0.55) 50%, rgba(29,22,40,0.80) 100%); }
+    .header-logo { margin: 0 auto 32px; }
+    .hero .hero-rule { margin: 0 auto 26px; }
+    .hero .event-dateline { letter-spacing: 0.26em; }
+    .hero .eyebrow { font-size: 10px; letter-spacing: 0.3em; }
+    .page-wrap { padding: 0 20px; }
+    .tier-row { grid-template-columns: 1fr; gap: 10px; }
+    .modal-head, .modal-intro, .modal-terms, .modal-foot, .ring-body { padding-left: 24px; padding-right: 24px; }
+    .term-note { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PASSWORD GATE. Key set to: midnight
+     ============================================================ -->
+<div id="gate">
+  <img class="gate-logo" src="https://clubvoluptas.com/images/Logo.png" alt="">
+  <div class="gate-label">Enter the Key</div>
+  <input type="password" id="keyInput" placeholder="&middot; &middot; &middot; &middot; &middot; &middot;" autocomplete="off" autofocus aria-label="Enter the key">
+  <div class="gate-error" id="gateError">This key does not fit this door.</div>
+  <div class="gate-hint">This page is private. It exists for you, and only you.</div>
+</div>
+
+<!-- ============================================================ MAIN CONTENT ============================================================ -->
+<div id="content">
+
+  <!-- top-of-page sold banner. add class "show" when the event is fully committed -->
+  <div class="top-committed">
+    <span class="tc-label">Fully Committed</span>
+    <span class="tc-sub">Every place for this experience has been claimed</span>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <img class="header-logo" src="https://clubvoluptas.com/images/Logo.png" alt="Club Voluptas">
+      <div class="eyebrow fade-in">Club Voluptas Private Society</div>
+      <div class="hero-rule fade-in"></div>
+      <h1 class="fade-in">The Voluptas Experience<br><span class="city">Florida</span></h1>
+      <p class="hero-line fade-in">Ever After</p>
+      <div class="event-dateline fade-in">Weekend of February 5, 2027</div>
+    </div>
+  </header>
+
+
+  <!-- ===== THE PRIVATE LETTER ===== -->
+  <section class="band letter-band band--pearl">
+    <div class="page-wrap">
+      <div class="section-eyebrow fade-in">The Private Letter</div>
+      <p class="fade-in">Everything past this line is held between members. What the weekend is, where it happens, what waits inside, none of it lives anywhere but on this page. Read it that way.</p>
+      <p class="fade-in">Every fairy tale ends in the same place. A wedding, a kiss on the stairs, a carriage pulling away into the dark, and three words to close the book.</p>
+      <p class="storybook fade-in">Happily ever after.</p>
+      <p class="fade-in">Nobody ever writes the next chapter. We have always thought it was the best one.</p>
+      <p class="fade-in">Not far from here, the most famous castle in the world lights up every night. Fireworks, music, thousands of upturned faces, and then everyone files back to the hotel to put the children to bed. Our night starts after the fireworks.</p>
+      <p class="fade-in">Not a theme park. Not a resort pool full of strangers. Not a weekend you need a vacation to recover from. One night in a private residence, with couples who understand the wedding was only the prologue.</p>
+      <p class="fade-in">You are saying yes to the chapter after happily ever after. The one the storybooks left out, because it was never written for children.</p>
+      <p class="fade-in">And in February, while most of the country is scraping ice off a windshield, the air here is soft and warm, and the palms do not care what month it is.</p>
+      <p class="fade-in">Couples leave here and stay gone for weeks. The flight home, already planning the next one. The Monday that refuses to feel like a Monday. A glance across the kitchen that carries a charge it did not have before.</p>
+      <p class="fade-in">And if this is not your first, you already know the weekend is only the surface of it. This one is built to go further than the last.</p>
+      <p class="fade-in">This is not an invitation to a party. It is an invitation to take the marriage you already have somewhere it has not been. Here is how the story goes.</p>
+    </div>
+  </section>
+
+  <div class="fullbleed brunch fade-in" aria-hidden="true"></div>
+
+  <!-- ===== CHAPTER ONE. THE FEMININE BRUNCH (bright) ===== -->
+  <section class="band band--paper">
+    <div class="page-wrap">
+      <div class="movement-label fade-in">Chapter One</div>
+      <h2 class="movement-title fade-in">The Feminine Brunch</h2>
+      <div class="movement-date fade-in">Saturday, February 6</div>
+      <p class="fade-in">The morning belongs to the women.</p>
+      <p class="fade-in">Before any of it begins, they gather privately over a long, elegant brunch. Jenn hosts. Florida light through tall glass, champagne poured like it matters, and not one ounce of performance at the table. The kind of conversation that only happens between women who already know why they came.</p>
+      <p class="fade-in">Each of them leaves with a gift, curated from names in feminine luxury you would recognize on sight. Feminine. Deliberate. Quiet enough to feel like something you are not supposed to have.</p>
+      <p class="fade-in">Every story has the scene where she gets ready for the ball. Later, as the evening comes on, this is that scene. A suite set aside for exactly that. Mirrors, warm light, something cold in a glass, and nobody rushing the slow pleasure of becoming the version of herself she is bringing into the night.</p>
+      <figure class="inset fade-in" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1607700706870-1a7faade6f5d?auto=format&fit=crop&w=1600&q=80" alt="" loading="lazy">
+      </figure>
+      <p class="fade-in">The day does one job. She walks into the evening already sovereign, already soft, already certain of herself. A woman who enters a charged room from that place changes everything that happens in it.</p>
+      <p class="fade-in"><em>Husbands: the morning is yours. Play eighteen holes and spend every one of them missing her.</em></p>
+    </div>
+  </section>
+
+  <div class="fullbleed fireworks fade-in" aria-hidden="true"></div>
+
+  <!-- ===== CHAPTER TWO. THE GATHERING (the one dark room) ===== -->
+  <section class="band band--night">
+    <div class="page-wrap">
+      <div class="movement-label fade-in">Chapter Two</div>
+      <h2 class="movement-title fade-in">The Gathering</h2>
+      <div class="movement-date fade-in">Saturday night, February 6</div>
+      <p class="fade-in">Every fairy tale has a staircase. The one she comes down while the whole room forgets to breathe. Saturday night, she gets hers.</p>
+      <p class="fade-in">A private residence, held entirely for the Society for one night. Marble underfoot, gold leaf overhead, crystal falling two stories through the air. Out back, palms lean over water lit violet, with fire burning right on its surface. No outside guests, no strangers, only the couples who belong in the room.</p>
+      <p class="fade-in">Not far from here, the fireworks go up right on schedule. Thousands of families watch, applaud, and carry sleeping children back to the car. Not one of them has the faintest idea what is about to begin behind these doors. In the old stories, midnight is when the spell breaks. Here, it is when the spell begins. This is where we make our marriages elite.</p>
+      <p class="fade-in"><em>The Music</em><br>No playlist, no filler. A sound built in the moment for this room and never played the same way twice, each turn pulling the night a little further from where it started, toward something slower and harder to step away from.</p>
+      <p class="fade-in"><em>The Art</em><br>Human tableaux move through the night around you. Erotic, unhurried, entirely indifferent to whether you are watching. Not a show, not a performance. Real desire staged close enough to change the air in the room, until the nervousness you walked in with is simply gone and the only thing left is how awake you feel.</p>
+      <p class="fade-in"><em>The Bar</em><br>Open and premium from the first pour. Champagne when you arrive. Cocktails made properly. Staff who know exactly when to disappear.</p>
+      <p class="fade-in"><em>Your Masks</em><br>Not costume. Language. A way to say what you want without saying a word, so nobody has to perform and desire can just move.</p>
+      <!-- MASK COLORS NOT CHOSEN YET. When they are, swap the two lines below for:
+           <span class="mask mask-X">Color</span>: I am here to watch. Do not approach.  (and the same for the open mask)
+           and delete the "colors are revealed" sentence. -->
+      <p class="fade-in">One mask says: I am here to watch. Do not approach.<br>
+      The other says: I am open. To energy, to flirtation, to wherever the night goes.<br><br>
+      Their colors are revealed closer to the weekend. You pick. You change your mind whenever you like. Nothing is announced. Nothing is owed.</p>
+      <p class="fade-in">There is no signal and no announcement. You just notice, at some point, that the rope is gone and the room has quietly opened. What happens after that is yours, at whatever speed the two of you decide. All the way.</p>
+    </div>
+  </section>
+
+  <div class="fullbleed sunday fade-in" aria-hidden="true"></div>
+
+  <!-- ===== THE AFTERGLOW. SUNDAY (bright) ===== -->
+  <section class="band band--pearl">
+    <div class="page-wrap">
+      <div class="movement-label fade-in">The Afterglow</div>
+      <h2 class="movement-title fade-in">Sunday</h2>
+      <div class="movement-date fade-in">Sunday, February 7</div>
+      <p class="fade-in">This one is a bonus. It is built for the couples who booked the extra night, or whose flight out is not until later. Nothing about it is required. If you are still in town, it is yours to take slow.</p>
+      <p class="fade-in">The house opens again in daylight. The February sun is warm enough to make its point. Steam lifts off the hot tub. The sauna is there for anyone who wants to sweat out the last of the night. Someone is in the water before noon and refuses to apologize for it. The couple you met in the dark last night, across from you now in daylight, both of you a little rearranged by it.</p>
+      <p class="fade-in">By early afternoon it feels less like a morning after and more like a reunion. No rope, no schedule, no audience but the people you chose to spend the weekend beside.</p>
+      <p class="fade-in">The night was the fairy tale. This is the ever after.</p>
+      <p class="weather-note fade-in" style="margin-top: 0;">* Outdoor areas weather permitting.</p>
+    </div>
+  </section>
+
+  <!-- ===== WHAT IS INCLUDED ===== -->
+  <section class="band band--paper">
+    <div class="page-wrap">
+      <h2 class="block-title fade-in">What Is Included</h2>
+      <p class="fade-in">Every Invitation is the whole weekend. No add-ons, no upgrades, nothing sold separately.</p>
+      <ul class="inclusion-list">
+        <li class="fade-in">A private, elegant brunch hosted by Jenn</li>
+        <li class="fade-in">A gift she takes home and keeps well past the weekend</li>
+        <li class="fade-in">A suite set aside for the women to get ready together</li>
+        <li class="fade-in">The full run of the Saturday evening Gathering</li>
+        <li class="fade-in">Your mask set, one pair to the Invitation</li>
+        <li class="fade-in">Premium open bar all night</li>
+        <li class="fade-in">Live music built in real time, never played the same way twice</li>
+        <li class="fade-in">Living erotic art through the evening</li>
+        <li class="fade-in">Sunday: The Afterglow. The pool, the hot tub, the sauna, and the run of the house<span class="weather-note" style="margin:0;">&nbsp;* Outdoor areas weather permitting</span></li>
+        <li class="fade-in">A priority arrival window</li>
+        <li class="fade-in" style="border-bottom: none; padding-top: 4px;">
+          <span style="font-size: 15px; color: var(--mist); font-style: italic; letter-spacing: 0.06em; line-height: 1.8;">Every couple gets an arrival window, so the night opens with intention instead of a crowd at the door. Secure your place earlier and you get more say over when your evening starts.</span>
+        </li>
+      </ul>
+      <div class="closing-quote fade-in">
+        <span class="cq-mark"></span>
+        <p class="cq-lead">What you take home is not on this list.</p>
+        <p class="cq-body">It is the marriage on the far side of the weekend. The one you already have, with a new chapter only the two of you get to read. That is the actual thing you are choosing.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="fullbleed dusk fade-in" aria-hidden="true"></div>
+
+  <!-- ===== INVITATIONS / PRICING =====
+       ONE PRICE: Inner Ring, $2,400 per couple.
+       $500 today reserves. Balance of $1,900 in two charges of $950,
+       two weeks and four weeks after each couple reserves (the weekend is too close for 30 / 60).
+       Payment is NOT wired yet: see the note above the script. -->
+  <section class="band band--pearl">
+    <div class="page-wrap">
+      <div class="committed-banner fade-in">
+        <p class="cb-label">Fully Committed</p>
+        <div class="cb-rule"></div>
+        <p class="cb-sub">Every place for this experience has been claimed.</p>
+      </div>
+      <h2 class="block-title fade-in" style="text-align:center; margin-bottom: 48px;">Invitations</h2>
+      <div class="fade-in">
+
+        <div class="tier-row active" id="tier-inner">
+          <div class="tier-name">Inner Ring<span class="remaining">Per couple &middot; the whole weekend</span></div>
+          <div class="tier-price"><span class="inst-label">Reserve today with $500</span><span class="total">$2,400</span></div>
+          <div class="tier-cta"><button class="cta-btn" onclick="openNDA('inner')">Accept Invitation</button></div>
+        </div>
+
+      </div>
+
+      <ul class="pay-schedule fade-in">
+        <li><span class="when">Today, to reserve your place</span><span class="amt">$500</span></li>
+        <li><span class="when">Two weeks after you reserve</span><span class="amt">$950</span></li>
+        <li><span class="when">Four weeks after you reserve</span><span class="amt">$950</span></li>
+      </ul>
+
+      <div class="refund-section fade-in">
+        <p>Every claim is final. Your place is held for you and no one else, which means we cannot move it or refund it. In the rare case of a real, documented emergency, we will carry your Invitation to the next gathering at our discretion.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== THE LEVEL BEYOND ===== -->
+  <section class="deeper-section">
+    <div class="page-wrap">
+      <p class="fade-in">There is a level past the Inner Ring for couples who want further into the Society. It is not printed here. If it is meant for you, you already know how to find us.</p>
+    </div>
+  </section>
+
+  <!-- ===== DISCRETION ===== -->
+  <section class="discretion-section">
+    <div class="page-wrap">
+      <div class="section-label fade-in">A Note on Discretion</div>
+      <p class="fade-in">Before you are confirmed, you will sign a Society Agreement. Short, plain, mutual. It guards every couple in the room, yours included.</p>
+      <p class="fade-in" style="margin-top: 20px;">The address arrives the day of, with your arrival window. Not before. Where you stay is your own choice, and suggested hotels will be sent to you personally once your Invitation is secured.</p>
+      <p class="fade-in" style="margin-top: 20px;">No photography. No recording. No naming who was there or what happened. On your statement it reads June One LLC, and nothing else.</p>
+    </div>
+  </section>
+
+  <div class="fullbleed crumb" aria-hidden="true"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="page-wrap">
+      <p class="fade-in">Club Voluptas &nbsp;&middot;&nbsp; Private Society &nbsp;&middot;&nbsp; By Invitation Only</p>
+      <p class="fade-in inquire"><a href="mailto:jenn@clubvoluptas.com">Inquire</a></p>
+    </div>
+  </footer>
+
+</div><!-- /content -->
+
+<!-- ============================================================ NDA MODAL ============================================================ -->
+<div class="modal-overlay" id="ndaModal" role="dialog" aria-modal="true" aria-label="Before you proceed">
+  <div class="modal-panel">
+
+    <!-- STEP 1. Inner Ring check. Email is looked up in the Society by
+         counter.clubvoluptas.com/api/ring-check (server-side, Circle token never in this page). -->
+    <div class="modal-step" id="stepVerify">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">The Inner Ring</div>
+          <div class="modal-title">First, Confirm<br>Your Membership.</div>
+        </div>
+        <button class="modal-close" onclick="closeNDA()">close</button>
+      </div>
+      <form class="ring-body" id="ringForm" novalidate>
+        <p class="ring-lead">In-person experiences are held for Inner Ring members.</p>
+        <p>Enter the email you use for the Society and we will confirm your place.</p>
+        <div class="ring-field">
+          <label for="ringEmail">Society Email</label>
+          <input type="email" id="ringEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        </div>
+        <div class="ring-msg" id="ringMsg" role="status" aria-live="polite"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-sign" id="ringBtn">Continue</button>
+          <button type="button" class="btn-cancel" onclick="closeNDA()">Not yet</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 1b. Society member, but not Inner Ring. -->
+    <div class="modal-step" id="stepDenied" hidden>
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">The Inner Ring</div>
+          <div class="modal-title">This Weekend Is<br>for the Inner Ring.</div>
+        </div>
+        <button class="modal-close" onclick="closeNDA()">close</button>
+      </div>
+      <div class="ring-body">
+        <p class="ring-lead">Your Society membership is confirmed. In-person experiences, this one included, are reserved for Inner Ring members.</p>
+        <p>When you are ready to step further in, the way is inside the Society.</p>
+        <div class="modal-actions" style="margin-top: 36px;">
+          <a class="btn-link" href="https://society.clubvoluptas.com">Return to the Society</a>
+          <button type="button" class="btn-cancel" onclick="closeNDA()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2. Inner Ring confirmed: the conditions and the checkbox. -->
+    <div class="modal-step" id="stepTerms" hidden>
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">Before You Proceed</div>
+        <div class="modal-title">A Few Things to Consider<br>Before Accepting Your Invitation.</div>
+      </div>
+      <button class="modal-close" onclick="closeNDA()">close</button>
+    </div>
+
+    <div class="modal-intro">
+      <p>The items below are the conditions of your invitation. Your agreement to them is required before payment is accepted.</p>
+    </div>
+
+    <div class="modal-terms">
+
+      <div class="term">
+        <div class="term-label">01 &middot; Private Gathering</div>
+        <p>The Voluptas Experience is a private, invitation-only social gathering of Club Voluptas members, not a ticketed event. The venue, schedule, and guest list are confidential and disclosed to registered members only. The address is released the day of the Gathering.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">02 &middot; Married Couples Only</div>
+        <p>Club Voluptas is exclusively for married couples. Both spouses must attend together. Membership may be revoked if this is found to be misrepresented at any time.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">03 &middot; Absolute Confidentiality</div>
+        <p>You will not identify, photograph, tag, or discuss any other member, in person, online, or anywhere else, without their explicit written consent. This obligation has no expiration date.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">04 &middot; No Recording. Ever.</div>
+        <p>Phones are collected at The Gathering. No photography or recording of any kind is permitted at any Voluptas experience, and the venue location may never be shared publicly. These rules are absolute.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">05 &middot; Consent Is the Architecture</div>
+        <p>Everything at Voluptas is built around choice. Nothing is expected. Nothing is required. Consent is ongoing and reversible at any time. Anyone who disregards another member's boundaries is permanently removed.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">06 &middot; Attire Matters</div>
+        <p>Appropriate attire is required for entry to The Gathering. A style reference is available in the member society. Entry may be denied for attire that does not meet the standard, for either spouse.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">07 &middot; Reservation and Payment Schedule</div>
+        <p>Your Invitation is $2,400 per couple. A $500 reservation is charged today and holds your place. The remaining $1,900 is charged in two equal payments of $950: the first two weeks after you reserve, the second four weeks after you reserve. By accepting, you authorize both scheduled charges. If the weekend is fewer than four weeks away when you reserve, the remaining payments are moved up so your balance is complete before you arrive. Every payment is non-refundable, and the invitation reflects creation, coordination, and access held exclusively for you. If a scheduled payment fails, you have five days to resolve it. After that your place is released and payments made are forfeited. If Voluptas cancels, you choose between a full refund or credit. If force majeure intervenes, a 24-month credit is issued.</p>
+      </div>
+
+      <div class="term">
+        <div class="term-label">08 &middot; Exterior Cameras at the Venue</div>
+        <p>Private residences often keep their own exterior security cameras at entrances and outdoor areas, operated by the owner for insurance and property protection. They are the property's systems, not ours, and they do not reach the private spaces where the evening happens. Everything above about no recording inside still stands. By accepting, you acknowledge such exterior cameras may be in place.</p>
+      </div>
+
+      <div class="term-note">
+        <div class="term-label" style="margin-bottom: 14px;">One More Thing Before You Pay</div>
+        <p>After payment is confirmed, you will receive a private Participant Agreement by email. Both spouses sign individually before your arrival window is released. It is the agreement that protects the atmosphere of discretion and the trust the Society is built on.</p>
+      </div>
+
+    </div>
+
+    <div class="modal-foot">
+      <label>
+        <input type="checkbox" id="signedConfirm" onchange="togglePaymentBtn()">
+        <span>We have read and understood the above. We are accepting this invitation freely and agree to be bound by these terms. We authorize the $500 reservation today and the two scheduled payments of $950, two and four weeks from today. We understand a full Participant Agreement will follow and that we will both sign before we are able to select our arrival window.</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn-sign disabled" id="paymentBtn" onclick="submitPayment()">Proceed to Payment</button>
+        <button class="btn-cancel" onclick="closeNDA()">Not yet</button>
+      </div>
+    </div>
+    </div><!-- /stepTerms -->
+
+  </div>
+</div>
+
+<!-- ============================================================
+     PAYMENT FORMS. NOT WIRED YET.
+     Before release: add ONE hidden Auth.net form here, class="auth-form", id="form-inner",
+     for the $500 reservation. Name both $950 charges (two and four weeks out) in the item description.
+     The two $950 charges are collected manually, two and four weeks after each reservation.
+     submitPayment() below posts form-inner. Until that form exists, the button does nothing.
+     ============================================================ -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* ===== PASSWORD GATE ===== */
+  var CORRECT_KEY = 'midnight';
+
+  var keyInput = document.getElementById('keyInput');
+  var gateError = document.getElementById('gateError');
+  var gate = document.getElementById('gate');
+  var content = document.getElementById('content');
+
+  keyInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') checkKey(); });
+  keyInput.addEventListener('input', function() {
+    gateError.classList.remove('visible');
+    if (this.value === CORRECT_KEY) checkKey();
+  });
+
+  function checkKey() {
+    if (keyInput.value === CORRECT_KEY) {
+      gate.style.opacity = '0';
+      gate.style.transition = 'opacity 0.8s ease';
+      setTimeout(function() {
+        gate.style.display = 'none';
+        content.style.display = 'block';
+        setTimeout(function() { content.classList.add('visible'); initFadeIns(); }, 50);
+      }, 800);
+    } else {
+      gateError.classList.add('visible');
+      keyInput.value = '';
+      keyInput.style.borderBottomColor = '#c4705a';
+      setTimeout(function() { keyInput.style.borderBottomColor = ''; }, 1000);
+    }
+  }
+
+  /* ===== FADE INS ===== */
+  function initFadeIns() {
+    var els = document.querySelectorAll('.fade-in');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('appeared'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function(el, i) { el.style.transitionDelay = (i % 4) * 0.07 + 's'; obs.observe(el); });
+  }
+
+  /* ===== INNER RING CHECK + NDA / PAYMENT FLOW =====
+     Accept Invitation -> Society email -> ring-check:
+       not found             -> ask them to use their Society email
+       found, not Inner Ring -> "This Weekend Is for the Inner Ring" + link back to the Society
+       Inner Ring            -> conditions + checkbox -> payment
+     A confirmed Inner Ring email is remembered for this visit only. */
+  var RING_CHECK_URL = 'https://counter.clubvoluptas.com/api/ring-check';
+  var currentTier = null;
+  var verifiedEmail = null;
+  var modal = document.getElementById('ndaModal');
+  var confirmBox = document.getElementById('signedConfirm');
+  var payBtn = document.getElementById('paymentBtn');
+  var steps = { verify: document.getElementById('stepVerify'), denied: document.getElementById('stepDenied'), terms: document.getElementById('stepTerms') };
+  var ringForm = document.getElementById('ringForm');
+  var ringEmail = document.getElementById('ringEmail');
+  var ringMsg = document.getElementById('ringMsg');
+  var ringBtn = document.getElementById('ringBtn');
+
+  function showStep(name) {
+    Object.keys(steps).forEach(function(k) { steps[k].hidden = (k !== name); });
+    modal.scrollTop = 0;
+    if (name === 'verify') setTimeout(function() { ringEmail.focus(); }, 50);
+  }
+
+  window.openNDA = function(tier) {
+    currentTier = tier;
+    confirmBox.checked = false;
+    payBtn.classList.add('disabled');
+    ringMsg.textContent = '';
+    showStep(verifiedEmail ? 'terms' : 'verify');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  ringForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = ringEmail.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      ringMsg.textContent = 'Enter the email you use for the Society.';
+      return;
+    }
+    ringMsg.textContent = '';
+    ringBtn.classList.add('busy');
+    ringBtn.textContent = 'Checking';
+    fetch(RING_CHECK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+      .then(function(res) {
+        if (!res.ok || !res.d || !res.d.ok) throw new Error('check failed');
+        if (!res.d.found) {
+          ringMsg.textContent = 'We do not see that email in the Society. Use the one you sign in with.';
+        } else if (!res.d.innerRing) {
+          showStep('denied');
+        } else {
+          verifiedEmail = email;
+          showStep('terms');
+        }
+      })
+      .catch(function() {
+        ringMsg.textContent = 'We could not confirm that just now. Try again in a moment, or write to jenn@clubvoluptas.com.';
+      })
+      .then(function() {
+        ringBtn.classList.remove('busy');
+        ringBtn.textContent = 'Continue';
+      });
+  });
+
+  window.closeNDA = function() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  window.togglePaymentBtn = function() {
+    payBtn.classList.toggle('disabled', !confirmBox.checked);
+  };
+
+  window.submitPayment = function() {
+    if (!verifiedEmail || !confirmBox.checked || !currentTier) return;
+    var form = document.getElementById('form-' + currentTier);
+    if (form) form.submit(); /* no form yet = no charge possible */
+  };
+
+  modal.addEventListener('click', function(e) { if (e.target === modal) window.closeNDA(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') window.closeNDA(); });
+
+}); // end DOMContentLoaded
+</script>
+</body>
+</html>
