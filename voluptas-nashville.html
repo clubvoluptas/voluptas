@@ -544,7 +544,7 @@
        $500 today reserves. Balance of $1,700 in two charges of $850,
        February 20, 2027 (90 days before) and March 22, 2027 (60 days before).
        If the event date moves, update these dates in the schedule, term 07 and the checkbox.
-       Payment is NOT wired yet: see the note above the script. -->
+       Payment: $500 Auth.net link, see PAY_LINK_ID in the script. -->
   <section class="band band--linen">
     <div class="page-wrap">
       <div class="committed-banner fade-in">
@@ -722,7 +722,7 @@
         <span>We have read and understood the above. We are accepting this invitation freely and agree to be bound by these terms. We authorize the $500 reservation today and the two scheduled payments of $850 on February 20 and March 22, 2027. We understand a full Participant Agreement will follow and that we will both sign before we are able to select our arrival window.</span>
       </label>
       <div class="modal-actions">
-        <button class="btn-sign disabled" id="paymentBtn" onclick="submitPayment()">Proceed to Payment</button>
+        <button class="btn-sign disabled" id="paymentBtn" onclick="submitPayment()">Proceed to Payment &middot; $500</button>
         <button class="btn-cancel" onclick="closeNDA()">Not yet</button>
       </div>
     </div>
@@ -732,11 +732,10 @@
 </div>
 
 <!-- ============================================================
-     PAYMENT FORMS. NOT WIRED YET.
-     Before release: add ONE hidden Auth.net form here, class="auth-form", id="form-inner",
-     for the $500 reservation. Name both $850 charges and their dates in the item description.
-     The two $850 charges are collected manually on February 20 and March 22, 2027.
-     submitPayment() below posts form-inner. Until that form exists, the button does nothing.
+     PAYMENT. Proceed to Payment sends the couple to the $500 Auth.net SimpleCheckout
+     link (PAY_LINK_ID in the script, Item ID NSH2027-RES). Only after the Inner Ring
+     check passes and the agreement box is ticked. The two $850 charges are collected
+     manually on February 20 and March 22, 2027.
      ============================================================ -->
 
 <script>
@@ -761,6 +760,8 @@ document.addEventListener('DOMContentLoaded', function() {
        Inner Ring         -> conditions + checkbox -> payment
      A confirmed Inner Ring email is remembered for this visit only. */
   var RING_CHECK_URL = 'https://counter.clubvoluptas.com/api/ring-check';
+  /* $500 reservation: Auth.net SimpleCheckout link, Item ID NSH2027-RES */
+  var PAY_LINK_ID = '9078762b-d0cf-4e93-9b59-fb22a6629f38';
   var currentTier = null;
   var verifiedEmail = null;
   var modal = document.getElementById('ndaModal');
@@ -835,8 +836,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   window.submitPayment = function() {
     if (!verifiedEmail || !confirmBox.checked || !currentTier) return;
-    var form = document.getElementById('form-' + currentTier);
-    if (form) form.submit(); /* no form yet = no charge possible */
+    window.location.href = 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=' + encodeURIComponent(PAY_LINK_ID);
   };
 
   modal.addEventListener('click', function(e) { if (e.target === modal) window.closeNDA(); });
