@@ -542,7 +542,8 @@
   <!-- ===== INVITATIONS / PRICING =====
        ONE PRICE: Inner Ring, $2,200 per couple.
        $500 today reserves. Balance of $1,700 in two charges of $850,
-       60 days and 90 days after each couple reserves.
+       February 20, 2027 (90 days before) and March 22, 2027 (60 days before).
+       If the event date moves, update these dates in the schedule, term 07 and the checkbox.
        Payment is NOT wired yet: see the note above the script. -->
   <section class="band band--linen">
     <div class="page-wrap">
@@ -564,8 +565,8 @@
 
       <ul class="pay-schedule fade-in">
         <li><span class="when">Today, to reserve your place</span><span class="amt">$500</span></li>
-        <li><span class="when">60 days after you reserve</span><span class="amt">$850</span></li>
-        <li><span class="when">90 days after you reserve</span><span class="amt">$850</span></li>
+        <li><span class="when">February 20, 2027 &middot; 90 days before the weekend</span><span class="amt">$850</span></li>
+        <li><span class="when">March 22, 2027 &middot; 60 days before the weekend</span><span class="amt">$850</span></li>
       </ul>
 
       <div class="refund-section fade-in">
@@ -700,7 +701,7 @@
 
       <div class="term">
         <div class="term-label">07 &middot; Reservation and Payment Schedule</div>
-        <p>Your Invitation is $2,200 per couple. A $500 reservation is charged today and holds your place. The remaining $1,700 is charged in two equal payments of $850: the first 60 days after you reserve, the second 90 days after you reserve. By accepting, you authorize both scheduled charges. If the weekend is fewer than 90 days away when you reserve, the remaining payments are moved up so your balance is complete before you arrive. Every payment is non-refundable, and the invitation reflects creation, coordination, and access held exclusively for you. If a scheduled payment fails, you have five days to resolve it. After that your place is released and payments made are forfeited. If Voluptas cancels, you choose between a full refund or credit. If force majeure intervenes, a 24-month credit is issued.</p>
+        <p>Your Invitation is $2,200 per couple. A $500 reservation is charged today and holds your place. The remaining $1,700 is charged in two equal payments of $850: the first on February 20, 2027, 90 days before the weekend, and the second on March 22, 2027, 60 days before. By accepting, you authorize both scheduled charges. If you reserve after February 20, the first $850 is charged with your reservation; after March 22, the full balance is. Every payment is non-refundable, and the invitation reflects creation, coordination, and access held exclusively for you. If a scheduled payment fails, you have five days to resolve it. After that your place is released and payments made are forfeited. If Voluptas cancels, you choose between a full refund or credit. If force majeure intervenes, a 24-month credit is issued.</p>
       </div>
 
       <div class="term">
@@ -718,7 +719,7 @@
     <div class="modal-foot">
       <label>
         <input type="checkbox" id="signedConfirm" onchange="togglePaymentBtn()">
-        <span>We have read and understood the above. We are accepting this invitation freely and agree to be bound by these terms. We authorize the $500 reservation today and the two scheduled payments of $850, 60 and 90 days from today. We understand a full Participant Agreement will follow and that we will both sign before we are able to select our arrival window.</span>
+        <span>We have read and understood the above. We are accepting this invitation freely and agree to be bound by these terms. We authorize the $500 reservation today and the two scheduled payments of $850 on February 20 and March 22, 2027. We understand a full Participant Agreement will follow and that we will both sign before we are able to select our arrival window.</span>
       </label>
       <div class="modal-actions">
         <button class="btn-sign disabled" id="paymentBtn" onclick="submitPayment()">Proceed to Payment</button>
@@ -733,8 +734,8 @@
 <!-- ============================================================
      PAYMENT FORMS. NOT WIRED YET.
      Before release: add ONE hidden Auth.net form here, class="auth-form", id="form-inner",
-     for the $500 reservation. Name both $850 charges (60 and 90 days out) in the item description.
-     The two $850 charges are collected manually, 60 and 90 days after each reservation.
+     for the $500 reservation. Name both $850 charges and their dates in the item description.
+     The two $850 charges are collected manually on February 20 and March 22, 2027.
      submitPayment() below posts form-inner. Until that form exists, the button does nothing.
      ============================================================ -->
 
