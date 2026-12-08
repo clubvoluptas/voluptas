@@ -190,6 +190,11 @@ p{max-width:34em;}
 .suite-feat{display:block;font-size:16.5px;line-height:1.5;color:var(--umber);margin-bottom:12px;}
 .suite-price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--stone);padding-top:12px;font-size:19px;}
 .suite-price small{font-family:var(--label);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--umber);}
+.suite.reserved{cursor:default;}
+.suite.reserved .ph,.suite.reserved .suite-tag,.suite.reserved .suite-name,.suite.reserved .suite-feat{opacity:.5;}
+.suite.reserved .ph img{filter:grayscale(.4);}
+.suite.reserved:hover .ph img{transform:none;}
+.reserved-stamp{font-family:var(--label);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ember);}
 .suites-note{margin-top:48px;font-size:17px;color:var(--umber);}
 
 /* ── CASITA (deliberately secondary) ── */
@@ -599,13 +604,13 @@ const SUITES = [
     feats:['Wrap-around windows','Freestanding soaking tub','Panoramic hill views','Private corner terrace','Separate marble shower','Expansive dressing suite','King bed'],
     desc:['Set at the corner of the villa with wrap-around windows, the Premier Corner Suite is the most spacious and light-filled room on the property. From the king bed, the Hill Country unfolds in every direction, and a freestanding soaking tub sits beside the view.',
           'Just beyond the glass, a private corner terrace gives you a place for slow mornings and late evenings. A separate marble shower and an expansive dressing suite complete it. One suite, one couple.'] },
-  { id:'terrace', tag:'Soaking tub', name:'The Terrace Suite', price:'$10,500',
+  { id:'terrace', reserved:true, tag:'Soaking tub', name:'The Terrace Suite', price:'$10,500',
     thumb:'images/room-overlook.thumb.jpg', photos:range('room-overlook',4),
     feat:'A freestanding soaking tub, a dual-head marble shower, and direct terrace access.',
     feats:['Freestanding soaking tub','Dual-head marble shower','Built-in shower seating','Direct terrace access','Expansive bath suite','King bed'],
     desc:['Just off the estate’s main gathering spaces, the Terrace Suite moves easily between private retreat and the energy of the house. Direct terrace access lets you drift indoors and out all weekend.',
           'Inside, a freestanding soaking tub, an expansive bath suite, and a dual-head marble shower make it a room built for lingering.'] },
-  { id:'veranda', tag:'Double doors to a deck', name:'The Veranda Suite', price:'$9,500',
+  { id:'veranda', reserved:true, tag:'Double doors to a deck', name:'The Veranda Suite', price:'$9,500',
     thumb:'images/room-threshold.thumb.jpg', photos:range('room-threshold',4),
     feat:'A private ensuite bath and double doors to the shared terrace, with elevated hill views.',
     feats:['Private ensuite bath','Double doors to terrace','Shared outdoor deck','Hill Country views','King bed'],
@@ -617,7 +622,7 @@ const SUITES = [
     feats:['Private ensuite bath','Double doors to terrace','Outdoor hanging swings','Shared outdoor deck','King bed'],
     desc:['Opening directly onto the upper terrace, the Cypress Suite is the quieter, more playful side of the house.',
           'Just beyond its double doors, suspended swings give you a place to slow down and take in the Hill Country.'] },
-  { id:'horizon', tag:'Unobstructed views', name:'The Horizon Suite', price:'$9,500',
+  { id:'horizon', reserved:true, tag:'Unobstructed views', name:'The Horizon Suite', price:'$9,500',
     thumb:'images/room-vista.thumb.jpg', photos:range('room-vista',4),
     feat:'A private ensuite bath and some of the clearest views on the property.',
     feats:['Private ensuite bath','Double doors to terrace','Unobstructed hill views','Shared outdoor deck','King bed'],
@@ -668,12 +673,12 @@ const ALL = [...SUITES, ...CASITA];
 
 // Render main house suites
 document.getElementById('suiteGrid').innerHTML = SUITES.map(s => `
-  <button type="button" class="suite" data-id="${s.id}">
+  <button type="button" class="suite${s.reserved ? ' reserved' : ''}" data-id="${s.id}"${s.reserved ? ' disabled aria-disabled="true"' : ''}>
     <span class="ph"><img src="${s.thumb}" alt="${s.name}" loading="lazy"></span>
     <span class="suite-tag">${s.tag}</span>
     <span class="suite-name">${s.name}</span>
     <span class="suite-feat">${s.feat}</span>
-    <span class="suite-price">${s.price}<small>per couple</small></span>
+    <span class="suite-price">${s.reserved ? '<span class="reserved-stamp">Reserved</span>' : `${s.price}<small>per couple</small>`}</span>
   </button>`).join('');
 
 // Render casita rooms (compact)
