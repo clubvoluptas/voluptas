@@ -598,7 +598,7 @@ p{max-width:34em;}
 const range = (key, n) => Array.from({length:n}, (_, i) => `images/${key}-${i + 1}.jpg`);
 
 const SUITES = [
-  { id:'corner', tag:'The signature suite', name:'The Premier Corner Suite', price:'$12,500',
+  { id:'corner', reserved:true, tag:'The signature suite', name:'The Premier Corner Suite', price:'$12,500',
     thumb:'images/room-corner.thumb.jpg', photos:range('room-corner',6),
     feat:'Wrap-around windows, a freestanding soaking tub with hill views, and a private corner terrace.',
     feats:['Wrap-around windows','Freestanding soaking tub','Panoramic hill views','Private corner terrace','Separate marble shower','Expansive dressing suite','King bed'],
