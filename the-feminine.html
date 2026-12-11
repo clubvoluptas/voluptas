@@ -173,6 +173,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .cabin-cta { margin-top: auto; padding-top: 22px; }
 .cabin-cta a { font-family: 'Lato', sans-serif; font-weight: 400; font-size: 10px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--forest); text-decoration: none; border-bottom: 1px solid rgba(28,43,30,0.3); padding-bottom: 3px; transition: color 0.25s ease, border-color 0.25s ease; }
 .cabin-cta a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.cabin.reserved, .founder.reserved { background: rgba(237,229,216,0.5); border-color: rgba(123,45,45,0.22); }
+.cabin.reserved:hover { box-shadow: none; transform: none; border-color: rgba(123,45,45,0.22); }
+.cabin.reserved .cabin-name, .cabin.reserved .cabin-line, .cabin.reserved .cabin-amen,
+.founder.reserved .cabin-name, .founder.reserved .cabin-line, .founder.reserved .cabin-amen { opacity: 0.55; }
+.reserved-stamp { display: inline-block; margin-top: auto; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--maroon); border-left: 3px solid var(--maroon); padding: 4px 0 4px 14px; }
+.urgency { display: inline-block; margin-top: 14px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--maroon); border-left: 3px solid var(--maroon); padding: 3px 0 3px 12px; }
 .founder { margin-top: 32px; border: 1px dashed rgba(196,146,42,0.45); padding: 26px 30px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 24px 48px; align-items: center; }
 .founder .cabin-name { font-size: 19px; margin-bottom: 0; }
 .founder .cabin-line { margin-bottom: 0; }
@@ -435,19 +441,12 @@ footer { background: var(--forest-deep); padding: 58px 0; text-align: center; }
 
     <div class="cabin-grid">
 
-      <article class="cabin premium fade-up">
+      <article class="cabin reserved fade-up">
         <span class="cabin-badge">Premium · Private hot tub</span>
         <h3 class="cabin-name">Hot Springs Cabin<br>The Pines</h3>
         <p class="cabin-line">Drop your robe. Slide in. The mountain watches and says nothing.</p>
         <p class="cabin-amen">King bed · Separate bedroom · Living area · Kitchenette · Wood burning fireplace · Private bath · Back deck with forest views · <strong>Private hot tub</strong></p>
-        <div class="prices">
-          <div class="price-row"><span class="price-label">Solo</span><span class="price-value">$6,900</span></div>
-          <div class="price-sub">Entire cabin. Yours alone.</div>
-          <div class="price-or">or</div>
-          <div class="price-row"><span class="price-label">With a Society Woman</span><span class="price-value">$4,400 each</span></div>
-          <div class="price-sub">Reserve with a fellow Society woman.</div>
-        </div>
-        <div class="cabin-cta"><p class="cabin-hold">A $1,000 deposit holds this cabin.</p><a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" aria-label="Message Jenn to request Hot Springs Cabin, The Pines">Request this cabin</a></div>
+        <span class="reserved-stamp">Reserved</span>
       </article>
 
       <article class="cabin premium fade-up delay-1">
@@ -493,7 +492,7 @@ footer { background: var(--forest-deep); padding: 58px 0; text-align: center; }
       </article>
 
       <article class="cabin fade-up delay-1">
-        <span class="cabin-badge">Studio · Two cabins</span>
+        <span class="cabin-badge">Studio · One remaining</span>
         <h3 class="cabin-name">The Aspen Cabins</h3>
         <p class="cabin-line">The forest so close you can hear it from your bed.</p>
         <p class="cabin-amen">Queen bed · Kitchenette · Wood burning fireplace · Private bathroom · Forest views</p>
@@ -501,7 +500,7 @@ footer { background: var(--forest-deep); padding: 58px 0; text-align: center; }
           <div class="price-row"><span class="price-label">Solo</span><span class="price-value">$5,200</span></div>
           <div class="price-sub">Her own cabin. Her own door.</div>
         </div>
-        <div class="cabin-cta"><p class="cabin-hold">A $1,000 deposit holds this cabin.</p><a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" aria-label="Message Jenn to request an Aspen Cabin">Request this cabin</a></div>
+        <div class="cabin-cta"><p class="cabin-hold">A $1,000 deposit holds this cabin.</p><a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" aria-label="Message Jenn to request the last Aspen Cabin">Request this cabin</a><br><span class="urgency">Only one remaining</span></div>
       </article>
 
       <article class="cabin fade-up delay-2">
@@ -520,15 +519,17 @@ footer { background: var(--forest-deep); padding: 58px 0; text-align: center; }
 
     </div>
 
-    <article class="founder fade-up">
+    <article class="founder reserved fade-up">
       <div>
-        <span class="cabin-badge">Not Listed Publicly</span>
-        <h3 class="cabin-name">The Friends Cabin</h3>
+        <span class="cabin-badge">Triple Occupancy</span>
+        <h3 class="cabin-name">The Camel Cabin</h3>
       </div>
-      <p class="cabin-line">A bunk in a shared cabin, for the women who belong here and need a different way in, should capacity be met. The same table, the same fires, the same nights, every inclusion. Bring a friend, or leave with one.</p>
       <div>
-        <div class="price-row" style="margin-bottom:10px;"><span class="price-label">Price</span><span class="price-value" style="font-size:19px;font-style:italic;color:var(--warm-gray);">By conversation</span></div>
-        <div class="cabin-cta" style="padding-top:6px;"><a href="https://society.clubvoluptas.com/messages/" target="_blank" rel="noopener" aria-label="Message Jenn about the Friends Cabin">Reach out to Jenn</a></div>
+        <p class="cabin-line" style="margin-bottom:10px;">Three women, one cabin, and the kind of late night conversations that only happen from a bunk bed.</p>
+        <p class="cabin-amen" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">King bed in the main living area · Bunk beds, top and bottom · Triple occupancy</p>
+      </div>
+      <div>
+        <span class="reserved-stamp">Reserved</span>
       </div>
     </article>
   </div>
