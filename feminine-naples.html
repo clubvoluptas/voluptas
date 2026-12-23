@@ -96,7 +96,11 @@ a { color: inherit; }
 .hero-headline { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(26px, 4.4vw, 52px); color: var(--cream); line-height: 1.2; margin: 0 auto 30px; max-width: 760px; text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
 .hero-rule { width: 48px; height: 1px; background: var(--flamingo-soft); margin: 0 auto 22px; opacity: 0.9; }
 .hero-subhead { font-family: 'Lato', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0.42em; text-transform: uppercase; color: rgba(251,244,236,0.95); line-height: 2.3; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
-.committed-banner { font-family: 'Lato', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.45em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,0.72); display: inline-block; padding: 12px 28px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.15); }
+.committed-wrap { margin-bottom: 34px; }
+.committed-banner { font-family: 'Lato', sans-serif; font-weight: 400; font-size: clamp(16px, 2.4vw, 26px); letter-spacing: 0.42em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,0.72); display: inline-block; padding: clamp(16px, 2vw, 24px) clamp(28px, 4.5vw, 64px) clamp(16px, 2vw, 24px) calc(clamp(28px, 4.5vw, 64px) + 0.42em); margin: 0; border: 1px solid rgba(244,166,196,0.55); box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+.waitlist-link { display: block; width: max-content; margin: 18px auto 0; font-family: 'Lato', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: #fff; text-decoration: none; background: var(--flamingo); border: 1px solid var(--flamingo); padding: 14px 34px 14px calc(34px + 0.36em); transition: all 0.35s ease; }
+.waitlist-link:hover { background: var(--flamingo-deep); border-color: var(--flamingo-deep); }
+@media (max-width: 600px) { .committed-banner { letter-spacing: 0.3em; } .waitlist-link { font-size: 10px; letter-spacing: 0.28em; padding: 13px 24px; } }
 .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 2; width: 1px; height: 52px; background: linear-gradient(to bottom, rgba(244,166,196,0), rgba(244,166,196,0.9)); animation: cue 2.4s ease-in-out infinite; }
 @keyframes cue { 0%,100% { opacity: 0.25; transform: translate(-50%, -6px); } 50% { opacity: 1; transform: translate(-50%, 4px); } }
 
@@ -435,7 +439,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--flamingo-soft);
   </div>
   <div class="hero-gradient" aria-hidden="true"></div>
   <div class="hero-content">
-    <p class="committed-banner" id="committedBanner" hidden>Fully Committed</p>
+    <div class="committed-wrap" id="committedBanner" hidden>
+      <p class="committed-banner">Fully Committed</p>
+      <a class="waitlist-link" id="waitlistLink" href="#" target="_blank" rel="noopener">Get on the Waitlist</a>
+    </div>
     <div class="hero-script script" aria-hidden="true">With Love, Naples<svg class="heart" style="fill:var(--flamingo-soft)"><use href="#heart"/></svg></div>
     <h1 class="hero-headline">This Valentine&#8217;s Day,<br>be your own.</h1>
     <div class="hero-rule"></div>
@@ -807,7 +814,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--flamingo-soft);
      count: how many of that bed exist. left: how many are still open
      (0 shows "Reserved", 1 shows "1 remaining"). price works like above.
    ═════════════════════════════════════════════════════════════ */
-const FULLY_COMMITTED = false;
+const FULLY_COMMITTED = true;
 const DM_LINK = 'https://society.clubvoluptas.com/messages/';
 const PRICE_NOTE_PRIVATE = 'per woman · all-inclusive';
 const PRICE_NOTE_SHARED  = 'per woman · shared · all-inclusive';
@@ -1017,7 +1024,12 @@ document.addEventListener('keydown', e => {
 
 // config wiring
 $('#ctaMain').href = DM_LINK; $('#ctaClose').href = DM_LINK;
-if (FULLY_COMMITTED) $('#committedBanner').hidden = false;
+$('#waitlistLink').href = DM_LINK;
+if (FULLY_COMMITTED) {
+  $('#committedBanner').hidden = false;
+  $('#ctaMain').textContent = 'DM Jenn to Join the Waitlist';
+  $('#ctaClose').textContent = 'Join the Waitlist';
+}
 renderRooms();
 
 // fade-up
